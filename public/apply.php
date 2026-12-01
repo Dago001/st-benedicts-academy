@@ -354,7 +354,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <ol style="margin:0; padding-left:20px; font-size:0.88rem; color:#334155; line-height:1.65;">
                         <li>Click <strong>Print Official Admission Application Slip</strong> below and print or save the PDF slip.</li>
                         <li>Take the printed slip to St. Benedict's Early Years British Academy Admissions Office (Plot 560 A A Ngbowo street New G.R.A TRANS- EKULU, Enugu.).</li>
-                        <li>Pay the <strong>&#8358;15,000</strong> fee via POS / Cash at the bursary or via bank transfer to Zenith Bank: <strong>1310057496</strong> (St. Benedict's Early Years British Academy).</li>
+                        <li>Pay the <strong>&#8358;<?php echo number_format(ApplicationHelper::APPLICATION_FEE, 0); ?></strong> form fee via POS / Cash at the bursary or via bank transfer to Zenith Bank: <strong>1310057496</strong> (St. Benedict's Early Years British Academy).</li>
                         <li>The Admissions Office validates the application and confirms the child's entrance interview schedule with teachers.</li>
                     </ol>
                 </div>
@@ -380,6 +380,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <ul style="margin:0;padding-left:18px"><?php foreach (explode("\n", $message) as $line): ?><li><?php echo e($line); ?></li><?php endforeach; ?></ul>
         </div>
         <?php endif; ?>
+
+        <?php renderAdmissionFeeScheduleCard(true); ?>
 
         <div class="application-progress">
             <div class="progress-step active">
@@ -1212,7 +1214,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 e.preventDefault();
                 const choice = confirm(
                     "Online Payment Required Before Submission:\n\n" +
-                    "You have selected online payment via Paystack, but payment of ₦15,000 has not been made or verified yet.\n\n" +
+                    "You have selected online payment via Paystack, but payment of ₦<?php echo number_format(ApplicationHelper::APPLICATION_FEE, 0); ?> has not been made or verified yet.\n\n" +
                     "• Click 'OK' to switch to 'Pay at School & Print Application Slip' now so you can submit immediately and pay at the school.\n" +
                     "• Click 'Cancel' to pay online with Paystack before submitting."
                 );

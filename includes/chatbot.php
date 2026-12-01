@@ -170,8 +170,8 @@ class SchoolBot
                     ['To apply you will need:'],
                     [self::link('Start the online application', '/public/apply'), self::link('Admission page', '/public/admissions')],
                     ['How to apply', 'School fees', 'Age requirements']
-                ) + ['list' => ['Birth certificate (required)', 'Passport photographs (required)', 'Immunisation record (optional)', 'Previous school report, if your child has attended school (optional)', 'A completed application form and the non-refundable application fee'],
-                     'note' => 'Documents can be uploaded online as PDF, JPG or PNG (max 5MB each). Please ask the office for the current application fee amount.'];
+                ) + ['list' => ['Birth certificate (required)', 'Passport photographs (required)', 'Immunisation record (optional)', 'Previous school report, if your child has attended school (optional)', 'Completed application form (₦2,000 form fee)'],
+                     'note' => 'Documents can be uploaded online as PDF, JPG or PNG (max 5MB each). Full admission fees (Registration ₦10,000, Tuition ₦45,000, Development ₦2,000, PTA ₦2,000, Exam ₦2,000) and Pupils\' Needs (₦68,000; Sub-Total ₦142,000) are listed on the Admissions page.'];
 
             case 'admission':
                 return self::r(['Admission is simple:'],

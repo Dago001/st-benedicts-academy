@@ -980,7 +980,7 @@ $businessHours = school_hours();
                     <i class="fas fa-chevron-down"></i>
                 </div>
                 <div class="faq-answer">
-                    <p>Admission requirements include: completed application form, birth certificate, immunization records, recent passport photographs, and previous school reports (if applicable). Please visit our Admissions page for more details.</p>
+                    <p>Admission requirements include: completed application form (&#8358;2,000), birth certificate, immunization records, recent passport photographs, and previous school reports (if applicable). Please visit our <a href="<?php echo BASE_URL; ?>/public/admissions#admission-fee-schedule">Admissions page</a> for the full fee &amp; pupils' needs schedule.</p>
                 </div>
             </div>
 
@@ -990,7 +990,7 @@ $businessHours = school_hours();
                     <i class="fas fa-chevron-down"></i>
                 </div>
                 <div class="faq-answer">
-                    <p>Our fee structure varies by class and includes tuition, development levy, sports fee, and other applicable charges. Please contact our admissions office for detailed fee information or download our prospectus.</p>
+                    <p>Admission fees include Form (&#8358;2,000), Registration (&#8358;10,000), Tuition (&#8358;45,000), Development fee (&#8358;2,000), PTA levy (&#8358;2,000), and Exam fee (&#8358;2,000), plus Pupils' Needs (uniforms, stockings, P.E. uniform, Friday wear, outing polo, tie, and textbooks/writing materials — &#8358;68,000 total; Sub-Total &#8358;142,000). Visit our <a href="<?php echo BASE_URL; ?>/public/admissions#admission-fee-schedule">Admissions page</a> for the complete breakdown.</p>
                 </div>
             </div>
 

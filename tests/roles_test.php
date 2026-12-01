@@ -437,6 +437,31 @@ test('admissions-enquiry.php calls syncAdmissionsTables', strpos($admEnqContent,
 $newAdmContent = file_get_contents(__DIR__ . '/../admin/new-admission.php');
 test('new-admission.php supports prefill from admissions and applications', strpos($newAdmContent, 'normalizeAdmissionRow') !== false);
 
+echo "\n=== 16. OFFICIAL ADMISSION REQUIREMENTS & FEE SCHEDULE INTEGRATION ===\n";
+require_once __DIR__ . '/../includes/ApplicationHelper.php';
+test('ApplicationHelper::APPLICATION_FEE is 2000.00', ApplicationHelper::APPLICATION_FEE === 2000.00);
+$feeSched = ApplicationHelper::getAdmissionFeeSchedule();
+test('Fee schedule has 6 admission fee items', count($feeSched['admission_fees']) === 6);
+test('Fee schedule has 7 pupils needs items', count($feeSched['pupils_needs']) === 7);
+test('Pupils needs total equals 68000', (float)$feeSched['pupils_needs_total'] === 68000.0);
+test('Admission fees total equals 74000', (float)$feeSched['admission_fees_total'] === 74000.0);
+test('Admission fee schedule sub-total equals 142000', (float)$feeSched['subtotal'] === 142000.0);
+
+$appCompContent = file_get_contents(__DIR__ . '/../includes/application-components.php');
+test('application-components.php defines renderAdmissionFeeScheduleCard', strpos($appCompContent, 'function renderAdmissionFeeScheduleCard') !== false);
+test('application-components.php has no hardcoded 15,000 fee', strpos($appCompContent, '15,000') === false);
+
+$pubAdmContent = file_get_contents(__DIR__ . '/../public/admissions.php');
+test('public/admissions.php renders renderAdmissionFeeScheduleCard', strpos($pubAdmContent, 'renderAdmissionFeeScheduleCard') !== false);
+test('public/admissions.php has no hardcoded 15,000 fee', strpos($pubAdmContent, '15,000') === false);
+
+$pubApplyContent = file_get_contents(__DIR__ . '/../public/apply.php');
+test('public/apply.php renders renderAdmissionFeeScheduleCard', strpos($pubApplyContent, 'renderAdmissionFeeScheduleCard') !== false);
+test('public/apply.php has no hardcoded 15,000 fee', strpos($pubApplyContent, '15,000') === false);
+
+$pubReceiptContent = file_get_contents(__DIR__ . '/../public/application-receipt.php');
+test('public/application-receipt.php has no hardcoded 15,000 fee', strpos($pubReceiptContent, '15,000') === false);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

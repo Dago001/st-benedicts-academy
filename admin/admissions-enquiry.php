@@ -218,7 +218,7 @@ render_alert($message, $messageType);
                             $stClass = ['pending' => 'warning', 'reviewing' => 'info', 'accepted' => 'success', 'rejected' => 'danger'][$enq['status']] ?? 'info';
                             $pStatus = strtolower($enq['payment_status'] ?? 'pending');
                             $pBadge = $pStatus === 'paid' ? 'success' : ($pStatus === 'pay_offline' ? 'info' : 'warning');
-                            $pLabel = $pStatus === 'paid' ? 'Paid (₦' . number_format((float)($enq['amount_paid'] ?? 15000)) . ')' : ($pStatus === 'pay_offline' ? 'Pay at School' : 'Pending');
+                            $pLabel = $pStatus === 'paid' ? 'Paid (₦' . number_format((float)($enq['amount_paid'] ?? ApplicationHelper::APPLICATION_FEE)) . ')' : ($pStatus === 'pay_offline' ? 'Pay at School' : 'Pending');
                             $dobText = !empty($enq['date_of_birth']) ? date('d M Y', strtotime($enq['date_of_birth'])) : '';
                             $genderText = !empty($enq['gender']) ? ucfirst($enq['gender']) : '';
                             $submittedDate = !empty($enq['submitted_at']) ? date('d M Y', strtotime($enq['submitted_at'])) : 'Recent';

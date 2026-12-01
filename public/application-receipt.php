@@ -527,7 +527,7 @@ if ($application) {
                     <strong style="color:#92400e; font-size:1.05rem;">Admissions Office Action Required: Complete Payment to Validate Application</strong>
                 </div>
                 <p style="color:#78350f; font-size:0.88rem; line-height:1.6; margin-bottom:12px;">
-                    This is your official <strong>Admission Application Slip</strong>. Please present this printed slip at St. Benedict's Early Years British Academy Admissions Office along with payment of <strong>&#8358;15,000.00</strong> to complete your payment, validate the application, and confirm your child's entrance assessment / teacher interview schedule.
+                    This is your official <strong>Admission Application Slip</strong>. Please present this printed slip at St. Benedict's Early Years British Academy Admissions Office along with payment of <strong>&#8358;<?php echo number_format((float)($application['amount_paid'] ?: ApplicationHelper::APPLICATION_FEE), 2); ?></strong> to complete your payment, validate the application, and confirm your child's entrance assessment / teacher interview schedule.
                 </p>
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; background:#fff; border:1px solid #fcd34d; border-radius:8px; padding:12px 16px;">
                     <div>
@@ -685,7 +685,7 @@ if ($application) {
                 <div class="receipt-note" style="max-width:520px;">
                     <strong>Admissions Office Instructions:</strong><br>
                     1. Present this official slip at St. Benedict's Academy Admissions Office or Bursary.<br>
-                    2. Complete fee payment of &#8358;15,000 via POS, Cash, or Zenith Bank Transfer (1310057496).<br>
+                    2. Complete fee payment of &#8358;<?php echo number_format((float)($application['amount_paid'] ?: ApplicationHelper::APPLICATION_FEE), 0); ?> via POS, Cash, or Zenith Bank Transfer (1310057496).<br>
                     3. The Admissions Office validates payment and issues your confirmed official receipt &amp; interview appointment.
                 </div>
                 <div class="signature-block">

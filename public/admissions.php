@@ -702,7 +702,7 @@ if (empty($classes)) {
                     <li>Immunization / health records - <strong>Recommended</strong></li>
                     <li>Previous school report (if applicable)</li>
                     <li>Parent / Guardian Valid ID Card</li>
-                    <li>Application &amp; assessment fee (&#8358;15,000)</li>
+                    <li>Admission form fee (&#8358;<?php echo number_format(ApplicationHelper::APPLICATION_FEE, 0); ?>)</li>
                 </ul>
             </div>
 
@@ -733,6 +733,8 @@ if (empty($classes)) {
                 </a></p>
             </div>
         </div>
+
+        <?php renderAdmissionFeeScheduleCard(false); ?>
     </div>
 </section>
 

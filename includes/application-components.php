@@ -193,7 +193,7 @@ function renderOnlinePaymentSection(): void
                     <ol style="margin:0; padding-left:20px; font-size:0.86rem; color:#334155; line-height:1.6;">
                         <li><strong>Submit &amp; Print:</strong> Submit this form to generate your printable <strong>Official Admission Application Slip</strong>.</li>
                         <li><strong>Present at School:</strong> Bring the slip to St. Benedict's Academy Admissions Office (Plot 560 A A Ngbowo street New G.R.A TRANS- EKULU, Enugu.).</li>
-                        <li><strong>Complete Payment:</strong> Pay the <strong>&#8358;15,000</strong> application fee in person via POS / Cash, or transfer to the official Zenith Bank Account: <strong style="color:#660033;">1310057496</strong> (St. Benedict's Early Years British Academy).</li>
+                        <li><strong>Complete Payment:</strong> Pay the <strong>&#8358;<?php echo number_format($fee, 0); ?></strong> application form fee in person via POS / Cash, or transfer to the official Zenith Bank Account: <strong style="color:#660033;">1310057496</strong> (St. Benedict's Early Years British Academy).</li>
                         <li><strong>Validation &amp; Interview:</strong> The Admissions Office validates the payment on the portal, issues your official payment receipt, and confirms your child's teacher assessment schedule.</li>
                     </ol>
                 </div>
@@ -262,12 +262,289 @@ function renderOnlinePaymentSection(): void
     <?php
 }
 
+function renderAdmissionFeeScheduleCard(bool $collapsible = false): void
+{
+    $schedule = ApplicationHelper::getAdmissionFeeSchedule();
+    $formFee  = number_format($schedule['form_fee'], 0);
+    ?>
+    <?php if ($collapsible): ?>
+    <details class="adm-fee-schedule-details" open>
+        <summary class="adm-fee-schedule-summary">
+            <span class="adm-fee-sum-title"><i class="fas fa-file-invoice-dollar"></i> Admission Requirements &amp; Fee Schedule</span>
+            <span class="adm-fee-sum-pill">Form Fee: &#8358;<?php echo $formFee; ?> &bull; Sub-Total: &#8358;<?php echo number_format($schedule['subtotal'], 0); ?></span>
+        </summary>
+    <?php endif; ?>
+    <div class="adm-fee-schedule-card" id="admission-fee-schedule">
+        <div class="adm-fee-header">
+            <div>
+                <h3><i class="fas fa-clipboard-list"></i> Admission Requirements &amp; Fees</h3>
+                <p>Complete breakdown of admission fees and pupils' needs. Only the <strong>&#8358;<?php echo $formFee; ?> Form fee</strong> is payable now to submit your online application.</p>
+            </div>
+            <div class="adm-fee-badge">
+                <span>Form Fee Payable Now</span>
+                <strong>&#8358;<?php echo $formFee; ?></strong>
+            </div>
+        </div>
+
+        <div class="adm-fee-grid">
+            <div class="adm-fee-col">
+                <div class="adm-fee-col-head">
+                    <i class="fas fa-graduation-cap"></i> Admission &amp; Term Fees
+                </div>
+                <table class="adm-fee-table">
+                    <tbody>
+                        <?php foreach ($schedule['admission_fees'] as $item): ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8'); ?></td>
+                            <td class="adm-fee-amt">&#8358;<?php echo number_format($item['amount'], 0); ?></td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th>Total</th>
+                            <th class="adm-fee-amt">&#8358;<?php echo number_format($schedule['admission_fees_total'], 0); ?></th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="adm-fee-col">
+                <div class="adm-fee-col-head">
+                    <i class="fas fa-tshirt"></i> Pupils Needs
+                </div>
+                <table class="adm-fee-table">
+                    <tbody>
+                        <?php foreach ($schedule['pupils_needs'] as $item): ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8'); ?></td>
+                            <td class="adm-fee-amt">&#8358;<?php echo number_format($item['amount'], 0); ?></td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th>Total</th>
+                            <th class="adm-fee-amt">&#8358;<?php echo number_format($schedule['pupils_needs_total'], 0); ?></th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <div class="adm-fee-subtotal-bar">
+            <div class="adm-fee-subtotal-note">
+                <i class="fas fa-info-circle"></i>
+                Enrollment fees &amp; pupils' needs apply upon admission offer. Online application requires only the <strong>&#8358;<?php echo $formFee; ?></strong> form fee.
+            </div>
+            <div class="adm-fee-subtotal-val">
+                <span>SUB-TOTAL</span>
+                <strong>&#8358;<?php echo number_format($schedule['subtotal'], 0); ?></strong>
+            </div>
+        </div>
+    </div>
+    <?php if ($collapsible): ?>
+    </details>
+    <?php endif; ?>
+    <?php
+}
+
 function renderApplicationComponentsAssets(): void
 {
     $pubKey = paystack_public_key();
     $fee    = ApplicationHelper::APPLICATION_FEE;
     ?>
     <style>
+        /* Official Admission Requirements & Fee Schedule Card */
+        .adm-fee-schedule-details {
+            margin: 0 0 24px;
+            border-radius: 14px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 20, 64, 0.06);
+        }
+        .adm-fee-schedule-summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 14px 20px;
+            background: #001440;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .adm-fee-schedule-summary::-webkit-details-marker { display: none; }
+        .adm-fee-sum-title { display: inline-flex; align-items: center; gap: 8px; }
+        .adm-fee-sum-title i { color: #FFD700; }
+        .adm-fee-sum-pill {
+            background: rgba(255, 215, 0, 0.16);
+            color: #FFD700;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+        .adm-fee-schedule-details .adm-fee-schedule-card {
+            margin: 0;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        .adm-fee-schedule-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            overflow: hidden;
+            margin: 28px 0 10px;
+            box-shadow: 0 6px 24px rgba(0, 20, 64, 0.06);
+        }
+        .adm-fee-header {
+            background: linear-gradient(135deg, #001440 0%, #000c29 100%);
+            color: #ffffff;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .adm-fee-header h3 {
+            margin: 0 0 4px;
+            color: #ffffff;
+            font-size: 1.15rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .adm-fee-header h3 i { color: #FFD700; }
+        .adm-fee-header p {
+            margin: 0;
+            font-size: 0.86rem;
+            color: rgba(255, 255, 255, 0.86);
+        }
+        .adm-fee-badge {
+            background: #660033;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 10px;
+            text-align: right;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            flex-shrink: 0;
+        }
+        .adm-fee-badge span {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #FFD700;
+            font-weight: 700;
+        }
+        .adm-fee-badge strong {
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+        .adm-fee-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .adm-fee-col {
+            padding: 18px 22px;
+        }
+        .adm-fee-col:first-child {
+            border-right: 1px solid #e2e8f0;
+        }
+        .adm-fee-col-head {
+            font-size: 0.92rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #001440;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #001440;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .adm-fee-col-head i { color: #660033; }
+        .adm-fee-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .adm-fee-table td, .adm-fee-table th {
+            padding: 8px 4px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #1e293b;
+        }
+        .adm-fee-table tfoot th {
+            border-top: 2px solid #cbd5e1;
+            border-bottom: none;
+            padding-top: 10px;
+            color: #001440;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+        .adm-fee-amt {
+            text-align: right;
+            font-weight: 600;
+            white-space: nowrap;
+            color: #001440;
+        }
+        .adm-fee-subtotal-bar {
+            background: #f8fafc;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .adm-fee-subtotal-note {
+            font-size: 0.84rem;
+            color: #475569;
+            max-width: 620px;
+            line-height: 1.5;
+        }
+        .adm-fee-subtotal-note i { color: #001440; margin-right: 4px; }
+        .adm-fee-subtotal-val {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 10px;
+            background: #001440;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 10px;
+        }
+        .adm-fee-subtotal-val span {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: #FFD700;
+        }
+        .adm-fee-subtotal-val strong {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+        @media (max-width: 768px) {
+            .adm-fee-grid { grid-template-columns: 1fr; }
+            .adm-fee-col:first-child { border-right: none; border-bottom: 1px solid #e2e8f0; }
+            .adm-fee-header { padding: 16px; }
+            .adm-fee-badge { width: 100%; text-align: left; }
+            .adm-fee-col { padding: 14px 16px; }
+            .adm-fee-subtotal-bar { padding: 14px 16px; }
+            .adm-fee-subtotal-val { width: 100%; justify-content: space-between; }
+        }
+
         /* Sequential Document Dropdown Uploader */
         .seq-doc-uploader-card {
             background: #ffffff;

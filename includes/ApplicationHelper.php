@@ -8,7 +8,43 @@ require_once __DIR__ . '/../config/database.php';
 
 class ApplicationHelper
 {
-    public const APPLICATION_FEE = 15000.00;
+    public const APPLICATION_FEE = 2000.00;
+
+    /**
+     * Official St. Benedict's Academy Admission Requirements & Fees Schedule.
+     */
+    public static function getAdmissionFeeSchedule(): array
+    {
+        $admissionFees = [
+            ['label' => 'Form',             'amount' => 2000.00],
+            ['label' => 'Registration fee', 'amount' => 10000.00],
+            ['label' => 'Tuition fee',      'amount' => 45000.00],
+            ['label' => 'Development fee',  'amount' => 2000.00],
+            ['label' => 'PTA levy',         'amount' => 2000.00],
+            ['label' => 'Exam fee',         'amount' => 2000.00],
+        ];
+
+        $pupilsNeeds = [
+            ['label' => 'Uniform',                       'amount' => 10000.00],
+            ['label' => '1 Pair of stocking',            'amount' => 1500.00],
+            ['label' => '1 P.E. uniform',                'amount' => 9000.00],
+            ['label' => '1 Friday wear',                 'amount' => 5000.00],
+            ['label' => '1 Outing polo',                 'amount' => 5000.00],
+            ['label' => '1 Tie',                         'amount' => 1500.00],
+            ['label' => 'Textbooks / writing materials', 'amount' => 36000.00],
+        ];
+
+        $pupilsNeedsTotal = array_sum(array_column($pupilsNeeds, 'amount'));
+
+        return [
+            'form_fee'             => self::APPLICATION_FEE,
+            'admission_fees'       => $admissionFees,
+            'admission_fees_total' => 74000.00,
+            'pupils_needs'         => $pupilsNeeds,
+            'pupils_needs_total'   => $pupilsNeedsTotal,
+            'subtotal'             => 142000.00,
+        ];
+    }
 
     /**
      * Ordered catalog of documents for the sequential "Required Documents" dropdown uploader.
@@ -100,7 +136,7 @@ class ApplicationHelper
                 'payment_method'         => "VARCHAR(50) DEFAULT 'paystack_card'",
                 'payment_reference'      => "VARCHAR(100) DEFAULT NULL",
                 'receipt_number'         => "VARCHAR(60) DEFAULT NULL",
-                'amount_paid'            => "DECIMAL(10,2) DEFAULT 15000.00",
+                'amount_paid'            => "DECIMAL(10,2) DEFAULT 2000.00",
                 'payment_status'         => "VARCHAR(30) DEFAULT 'paid'",
                 'receipt_token'          => "VARCHAR(64) DEFAULT NULL",
                 'paid_at'                => "DATETIME DEFAULT NULL",
@@ -130,7 +166,7 @@ class ApplicationHelper
                 `parent_name` VARCHAR(150) DEFAULT NULL,
                 `parent_email` VARCHAR(150) DEFAULT NULL,
                 `parent_phone` VARCHAR(40) DEFAULT NULL,
-                `amount` DECIMAL(10,2) NOT NULL DEFAULT 15000.00,
+                `amount` DECIMAL(10,2) NOT NULL DEFAULT 2000.00,
                 `payment_method` VARCHAR(50) DEFAULT 'paystack',
                 `payment_channel` VARCHAR(50) DEFAULT NULL,
                 `payment_status` VARCHAR(30) DEFAULT 'pending',
