@@ -1433,6 +1433,31 @@ try {
     </div>
 </section>
 
+<!-- ===== OUR VALUES: DRTIM (British Values) ===== -->
+<section style="padding:52px 0; background:#f8fafc; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0;">
+    <div class="container">
+        <div class="text-center" style="max-width:740px; margin:0 auto 28px;">
+            <span style="display:inline-block; background:rgba(102,0,51,0.08); color:#660033; padding:5px 14px; border-radius:999px; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.7px; margin-bottom:8px;">British Core Values</span>
+            <h2 class="section-title text-center" style="margin-bottom:8px;">Our Values: DRTIM</h2>
+            <p class="section-subtitle text-center" style="margin-bottom:0;">Founded in 2024 by Ms. Pamela Nsofor, we integrate universal values into daily learning alongside our Six Developmental Pillars.</p>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(195px, 1fr)); gap:16px;">
+            <?php foreach (school_drtim_values() as $val): ?>
+            <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:20px 16px; text-align:center; box-shadow:0 4px 12px rgba(0,20,64,0.04);">
+                <div style="width:44px; height:44px; margin:0 auto 10px; border-radius:10px; background:#001440; color:#FFD700; display:flex; align-items:center; justify-content:center; font-size:1.25rem; font-weight:800;"><?php echo e($val['letter']); ?></div>
+                <h3 style="color:#001440; font-size:0.98rem; margin:0 0 6px;"><?php echo e($val['title']); ?></h3>
+                <p style="color:#475569; font-size:0.86rem; line-height:1.55; margin:0;"><?php echo e($val['desc']); ?></p>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        <div class="text-center" style="margin-top:24px;">
+            <a href="<?php echo BASE_URL; ?>/public/about#six-pillars" class="btn btn-outline">
+                Explore Our Story &amp; Six Pillars <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
 <!-- ===== PROGRAMS SECTION ===== -->
 <section class="programs-section">
     <div class="container">

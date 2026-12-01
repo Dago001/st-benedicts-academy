@@ -149,8 +149,28 @@ $schedule = ApplicationHelper::getAdmissionFeeSchedule();
 
         <div class="body">
             <div class="sec">
-                <h2><i class="fas fa-school"></i> Welcome &amp; Overview</h2>
-                <p style="margin:0; line-height:1.65; color:#334155;"><?php echo e(cms('home.welcome_text')); ?></p>
+                <h2><i class="fas fa-school"></i> Our Story &amp; Philosophy</h2>
+                <p style="margin:0 0 10px; line-height:1.65; color:#334155;"><?php echo e(cms('about.story_lead')); ?></p>
+                <p style="margin:0 0 10px; line-height:1.65; color:#475569; font-size:0.88rem;"><?php echo e(cms('about.story_p1')); ?></p>
+                <p style="margin:0; line-height:1.65; color:#475569; font-size:0.88rem;"><?php echo e(cms('about.story_p2')); ?></p>
+            </div>
+
+            <div class="sec">
+                <h2><i class="fas fa-columns"></i> Educational Philosophy: The Six Pillars</h2>
+                <div class="grid-3">
+                    <?php foreach (school_six_pillars() as $pillar): ?>
+                    <div class="box"><h3><?php echo e($pillar['title']); ?></h3><p><?php echo e($pillar['desc']); ?></p></div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
+            <div class="sec">
+                <h2><i class="fas fa-award"></i> Our Values: DRTIM</h2>
+                <div class="grid-2">
+                    <?php foreach (school_drtim_values() as $val): ?>
+                    <div class="box"><h3><?php echo e($val['letter'] . ' – ' . $val['title']); ?></h3><p><?php echo e($val['desc']); ?></p></div>
+                    <?php endforeach; ?>
+                </div>
             </div>
 
             <div class="sec">

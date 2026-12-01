@@ -469,6 +469,27 @@ test('public/admissions.php links to /public/prospectus and /public/fee-structur
 $chatbotContent = file_get_contents(__DIR__ . '/../includes/chatbot.php');
 test('chatbot.php uses official getAdmissionFeeSchedule for fees and uniforms', substr_count($chatbotContent, 'ApplicationHelper::getAdmissionFeeSchedule()') >= 2);
 
+echo "\n=== 17. OUR STORY, FOUNDER, SIX PILLARS & DRTIM VALUES INTEGRATION ===\n";
+require_once __DIR__ . '/../includes/cms.php';
+test('CMS founded_year default is 2024', cms_default('school.founded_year') === '2024');
+test('CMS story_lead mentions Ms. Pamela Nsofor and 2024', strpos(cms_default('about.story_lead'), 'Ms. Pamela Nsofor') !== false && strpos(cms_default('about.story_lead'), '2024') !== false);
+test('school_six_pillars returns all 6 pillars', count(school_six_pillars()) === 6);
+test('school_drtim_values returns all 5 DRTIM values', count(school_drtim_values()) === 5);
+
+$aboutContent = file_get_contents(__DIR__ . '/../public/about.php');
+test('public/about.php renders Six Developmental Pillars and DRTIM values', strpos($aboutContent, 'school_six_pillars()') !== false && strpos($aboutContent, 'school_drtim_values()') !== false);
+
+$acadContent = file_get_contents(__DIR__ . '/../public/academics.php');
+test('public/academics.php renders Six Developmental Pillars', strpos($acadContent, 'school_six_pillars()') !== false);
+
+$idxContent = file_get_contents(__DIR__ . '/../index.php');
+test('index.php renders DRTIM values section', strpos($idxContent, 'school_drtim_values()') !== false);
+
+$prospContent = file_get_contents(__DIR__ . '/../public/prospectus.php');
+test('public/prospectus.php renders Six Pillars and DRTIM values', strpos($prospContent, 'school_six_pillars()') !== false && strpos($prospContent, 'school_drtim_values()') !== false);
+
+test('chatbot.php references Ms. Pamela Nsofor and DRTIM', strpos($chatbotContent, 'Ms. Pamela Nsofor') !== false && strpos($chatbotContent, 'school_drtim_values()') !== false);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

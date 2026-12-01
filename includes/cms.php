@@ -13,7 +13,7 @@ function cms_registry() {
             'email'    => ['Email address', 'text', 'support@stbenedictsacademy.com.ng', ''],
             'address'  => ['Address', 'textarea', 'Plot 560 A A Ngbowo street New G.R.A TRANS- EKULU, Enugu.', ''],
             'hours'    => ['Opening hours (one per line: Day: time)', 'textarea', "Monday: 8:00 AM - 4:00 PM\nTuesday: 8:00 AM - 4:00 PM\nWednesday: 8:00 AM - 4:00 PM\nThursday: 8:00 AM - 4:00 PM\nFriday: 8:00 AM - 2:00 PM\nSaturday: Closed\nSunday: Closed", ''],
-            'founded_year' => ['Year founded (used for "years of excellence")', 'text', '2010', ''],
+            'founded_year' => ['Year founded (used for "years of excellence")', 'text', '2024', ''],
             'motto'    => ['School motto', 'text', 'Christo Duce, Simul Crescimus', ''],
             'motto_translation' => ['Motto translation', 'text', 'With Christ as our guide, together we grow in wisdom and virtue', ''],
             'facebook' => ['Facebook page URL', 'text', '', 'Leave blank to hide the icon'],
@@ -25,7 +25,7 @@ function cms_registry() {
         'home' => ['Home page', 'fa-home', [
             'welcome_tag'   => ['Welcome label', 'text', "Welcome to St. Benedict's", ''],
             'welcome_title' => ['Welcome heading', 'text', 'Nurturing *Young Minds* with Faith & Excellence', 'Put *asterisks* around words to highlight them'],
-            'welcome_text'  => ['Welcome paragraph', 'textarea', "At St. Benedict's Early Years British Academy, we believe that every child is a unique gift from God. Our approach combines the best of the British Early Years Foundation Stage curriculum with strong Christian values, creating an environment where children can flourish academically, socially, and spiritually.", ''],
+            'welcome_text'  => ['Welcome paragraph', 'textarea', "St. Benedict's Early Years British Academy combines elite academic standards with a nurturing environment where every child can discover their unique potential. Established in 2024 by our founder, Ms. Pamela Nsofor, we are a premium, British-oriented early childhood institution dedicated to holistic development, emotional intelligence, and lifelong learning.", ''],
             'welcome_image' => ['Welcome image', 'image', '', 'Recommended 800x600'],
             'feat1_title' => ['Feature 1 title', 'text', 'British Curriculum', ''],
             'feat1_text'  => ['Feature 1 text', 'text', 'Internationally recognized Early Years Foundation Stage', ''],
@@ -54,13 +54,13 @@ function cms_registry() {
             'cta_text'  => ['Call-to-action text', 'text', "Enroll today at St. Benedict's Early Years British Academy", ''],
         ]],
         'about' => ['About page', 'fa-info-circle', [
-            'story_title' => ['Story heading', 'text', 'Our Story', ''],
-            'story_lead'  => ['Lead paragraph', 'textarea', "Founded in 2010, ST. BENEDICT'S EARLY YEARS BRITISH ACADEMY has been a beacon of excellence in early childhood education in Enugu.", ''],
-            'story_p1'    => ['Paragraph 2', 'textarea', 'What began as a small nursery with just 15 children has grown into one of the most respected British early years institutions in the region. Our journey has been guided by the Benedictine values of prayer, work, and community.', ''],
-            'story_p2'    => ['Paragraph 3', 'textarea', 'Today, we serve over 300 children from Nursery through Year 2, providing them with a solid foundation for lifelong learning, grounded in faith and academic excellence.', ''],
-            'stat1_value' => ['Highlight 1 number', 'text', '2010', ''], 'stat1_label' => ['Highlight 1 label', 'text', 'Year Founded', ''],
-            'stat2_value' => ['Highlight 2 number', 'text', '300+', ''], 'stat2_label' => ['Highlight 2 label', 'text', 'Students', ''],
-            'stat3_value' => ['Highlight 3 number', 'text', '25+', ''], 'stat3_label' => ['Highlight 3 label', 'text', 'Teachers', ''],
+            'story_title' => ['Story heading', 'text', 'Our Story & Philosophy', ''],
+            'story_lead'  => ['Lead paragraph', 'textarea', "St. Benedict's Early Years British Academy combines elite academic standards with a nurturing environment where every child can discover their unique potential. Established in 2024 by our founder, Ms. Pamela Nsofor, the academy is a premium, British-oriented early childhood institution dedicated to holistic development, emotional intelligence, and lifelong learning.", ''],
+            'story_p1'    => ['Paragraph 2', 'textarea', "The Inspiration Behind Our Academy: Rooted in family values, a loving childhood, and early exposure to exceptional care, our founder grew up in a supportive household and attended a disciplined boarding school focused on mutual respect and safety. Observing how young children are guided during their formative years inspired her to build a distinctive institution where children receive a top-tier education alongside genuine love, protective care, and individual attention.", ''],
+            'story_p2'    => ['Paragraph 3', 'textarea', "A Meaningful Family Legacy: The name St. Benedict's holds deep sentimental value. The founder's mother originally established the first \"St. Benedict's School\" to honor and preserve the memory of her late father. By carrying this name forward into our modern academy, Ms. Pamela Nsofor continues a rich family heritage built on education, love, and community values.", ''],
+            'stat1_value' => ['Highlight 1 number', 'text', '2024', ''], 'stat1_label' => ['Highlight 1 label', 'text', 'Year Established', ''],
+            'stat2_value' => ['Highlight 2 number', 'text', '6', ''], 'stat2_label' => ['Highlight 2 label', 'text', 'Developmental Pillars', ''],
+            'stat3_value' => ['Highlight 3 number', 'text', 'DRTIM', ''], 'stat3_label' => ['Highlight 3 label', 'text', 'British Core Values', ''],
             'history_image' => ['Story image', 'image', '', ''],
             'facilities_title' => ['Facilities heading', 'text', 'Our Facilities', ''],
             'fac1_title' => ['Facility 1', 'text', 'Modern Classrooms', ''], 'fac1_text' => ['Facility 1 text', 'text', 'Air-conditioned, well-lit classrooms with age-appropriate furniture and learning materials', ''],
@@ -175,6 +175,73 @@ function school_hours() {
         if (strpos($line, ':') !== false) { [$d, $t] = explode(':', $line, 2); $out[trim($d)] = trim($t); }
     }
     return $out ?: SCHOOL_HOURS;
+}
+
+/** Educational Philosophy: The Six Developmental Pillars */
+function school_six_pillars() {
+    return [
+        [
+            'icon'  => 'fa-comments',
+            'title' => 'Effective Communication',
+            'desc'  => 'Opportunities to build strong speaking and listening skills, allowing children to express their thoughts confidently and respond to others appropriately.',
+        ],
+        [
+            'icon'  => 'fa-book-open',
+            'title' => 'Reading & Writing',
+            'desc'  => 'A robust literacy framework that cultivates an early love for books, strong reading habits, comprehension, and handwriting.',
+        ],
+        [
+            'icon'  => 'fa-heart',
+            'title' => 'Emotional Intelligence',
+            'desc'  => 'Teaching children to recognize, understand, manage, and express their emotions while building empathy and self-awareness.',
+        ],
+        [
+            'icon'  => 'fa-star',
+            'title' => 'Confidence & Self-Reliance',
+            'desc'  => 'Encouraging independence, personal initiative, healthy decision-making, and self-belief.',
+        ],
+        [
+            'icon'  => 'fa-users',
+            'title' => 'Social Development',
+            'desc'  => 'Helping children build positive, respectful relationships, work cooperatively, and appreciate diverse perspectives.',
+        ],
+        [
+            'icon'  => 'fa-palette',
+            'title' => 'Creativity & Self-Expression',
+            'desc'  => 'Providing practical learning experiences where children explore their imagination and uncover hidden talents.',
+        ],
+    ];
+}
+
+/** Our Values: DRTIM (British Values) */
+function school_drtim_values() {
+    return [
+        [
+            'letter' => 'D',
+            'title'  => 'Democracy',
+            'desc'   => 'We encourage children to express their opinions, make choices, and understand fairness.',
+        ],
+        [
+            'letter' => 'R',
+            'title'  => 'Rule of Law',
+            'desc'   => 'We teach the importance of rules, boundaries, individual responsibility, and positive behavior.',
+        ],
+        [
+            'letter' => 'T',
+            'title'  => 'Tolerance',
+            'desc'   => 'We guide children to accept, celebrate, and respect people of all faiths, cultures, and backgrounds.',
+        ],
+        [
+            'letter' => 'I',
+            'title'  => 'Individual Liberty',
+            'desc'   => 'We foster independence, self-confidence, and the freedom to make responsible choices.',
+        ],
+        [
+            'letter' => 'M',
+            'title'  => 'Mutual Respect',
+            'desc'   => 'We instill a culture of treating everyone with kindness, dignity, and consideration.',
+        ],
+    ];
 }
 
 /** Safe mini-markup for custom pages: blank line = paragraph, "## " heading, "- " list, **bold**, [text](url). */

@@ -582,6 +582,21 @@ if ($db) {
             <p class="lead"><?php echo cms_e('academics.overview'); ?></p>
             <p><?php echo cms_e('academics.approach'); ?></p>
         </div>
+
+        <div style="margin-top:32px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:24px;">
+            <h3 style="color:#001440; margin:0 0 8px; text-align:center;">Educational Philosophy: The Six Developmental Pillars</h3>
+            <p style="color:#475569; font-size:0.9rem; text-align:center; margin:0 0 18px;">Stimulating curiosity, creativity, and enthusiasm alongside our British DRTIM values (Democracy, Rule of Law, Tolerance, Individual Liberty, Mutual Respect).</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px;">
+                <?php foreach (school_six_pillars() as $pillar): ?>
+                <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:16px;">
+                    <div style="color:#660033; font-weight:700; font-size:0.95rem; margin-bottom:6px;">
+                        <i class="fas <?php echo e($pillar['icon']); ?>" style="margin-right:6px; color:#001440;"></i><?php echo e($pillar['title']); ?>
+                    </div>
+                    <p style="margin:0; font-size:0.86rem; color:#475569; line-height:1.55;"><?php echo e($pillar['desc']); ?></p>
+                </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
     </div>
 </section>
 

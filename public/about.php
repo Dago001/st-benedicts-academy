@@ -62,10 +62,10 @@ if ($db) {
 if (empty($leadership)) {
     $leadership = [
         [
-            'first_name' => 'Sr. Mary',
-            'last_name' => 'Benedict',
-            'specialization' => 'Head of School',
-            'qualification' => 'M.Ed, PGCE',
+            'first_name' => 'Ms. Pamela',
+            'last_name' => 'Nsofor',
+            'specialization' => 'Founder & Proprietor',
+            'qualification' => 'Early Childhood Education Specialist',
             'profile_image' => ''
         ],
         [
@@ -603,6 +603,141 @@ if (empty($leadership)) {
 .animate-fade-in {
     animation: fadeInUp 0.6s ease;
 }
+
+/* ===== SIX DEVELOPMENTAL PILLARS ===== */
+.six-pillars-section {
+    padding: var(--spacing-2xl) 0;
+    background: #f8fafc;
+}
+.six-pillars-header, .drtim-header {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 32px;
+}
+.section-eyebrow {
+    display: inline-block;
+    background: rgba(102, 0, 51, 0.08);
+    color: #660033;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 10px;
+}
+.six-pillars-header h2, .drtim-header h2 {
+    color: #001440;
+    margin: 0 0 10px;
+}
+.six-pillars-header p, .drtim-header p {
+    color: #475569;
+    margin: 0;
+    line-height: 1.65;
+}
+.six-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+.six-pillar-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px 22px;
+    box-shadow: 0 4px 14px rgba(0, 20, 64, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.six-pillar-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 20, 64, 0.09);
+}
+.six-pillar-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #001440 0%, #0d265c 100%);
+    color: #FFD700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+}
+.six-pillar-card h3 {
+    color: #001440;
+    font-size: 1.05rem;
+    margin: 0 0 8px;
+}
+.six-pillar-card p {
+    color: #475569;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ===== DRTIM BRITISH VALUES ===== */
+.drtim-section {
+    padding: var(--spacing-2xl) 0;
+    background: linear-gradient(135deg, #001440 0%, #000c29 100%);
+    color: #ffffff;
+}
+.drtim-section .section-eyebrow {
+    background: rgba(255, 215, 0, 0.16);
+    color: #FFD700;
+}
+.drtim-section .drtim-header h2 { color: #ffffff; }
+.drtim-section .drtim-header p { color: rgba(255, 255, 255, 0.84); }
+.drtim-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+.drtim-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 22px 16px;
+    text-align: center;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+.drtim-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.11);
+}
+.drtim-letter {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    border-radius: 12px;
+    background: #660033;
+    color: #FFD700;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+.drtim-card h3 {
+    color: #ffffff;
+    font-size: 0.98rem;
+    margin: 0 0 8px;
+}
+.drtim-card p {
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    margin: 0;
+}
+
+@media (max-width: 992px) {
+    .six-pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .drtim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .six-pillars-grid, .drtim-grid { grid-template-columns: 1fr; }
+}
 </style>
 
 <!-- Page Header -->
@@ -644,6 +779,46 @@ if (empty($leadership)) {
                 <img src="<?php echo e(cms_img('about.history_image', BASE_URL . '/assets/images/school-history.jpg')); ?>"
                      alt="School History">
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- Educational Philosophy: The Six Pillars -->
+<section class="six-pillars-section" id="six-pillars">
+    <div class="container">
+        <div class="six-pillars-header">
+            <span class="section-eyebrow">Educational Philosophy</span>
+            <h2>The Six Developmental Pillars</h2>
+            <p>We believe early childhood is a critical stage that shapes a child's entire future. Our modern facility stimulates curiosity, creativity, and enthusiasm through six developmental pillars.</p>
+        </div>
+        <div class="six-pillars-grid">
+            <?php foreach (school_six_pillars() as $pillar): ?>
+            <div class="six-pillar-card">
+                <div class="six-pillar-icon"><i class="fas <?php echo e($pillar['icon']); ?>"></i></div>
+                <h3><?php echo e($pillar['title']); ?></h3>
+                <p><?php echo e($pillar['desc']); ?></p>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<!-- Our Values: DRTIM -->
+<section class="drtim-section" id="drtim-values">
+    <div class="container">
+        <div class="drtim-header">
+            <span class="section-eyebrow">British Core Values</span>
+            <h2>Our Values: DRTIM</h2>
+            <p>As a British-oriented institution, we integrate core universal values into our daily activities using the memorable acronym DRTIM.</p>
+        </div>
+        <div class="drtim-grid">
+            <?php foreach (school_drtim_values() as $val): ?>
+            <div class="drtim-card">
+                <div class="drtim-letter"><?php echo e($val['letter']); ?></div>
+                <h3><?php echo e($val['title']); ?></h3>
+                <p><?php echo e($val['desc']); ?></p>
+            </div>
+            <?php endforeach; ?>
         </div>
     </div>
 </section>

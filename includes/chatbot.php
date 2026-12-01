@@ -33,8 +33,8 @@ class SchoolBot
             'facilities' => ['k' => ['facility' => 4, 'facilities' => 4, 'playground' => 4, 'lab' => 3, 'computer' => 3, 'library' => 3, 'classroom' => 3, 'clinic' => 4, 'nurse' => 3, 'sickbay' => 3, 'air' => 1, 'conditioned' => 2, 'indoor' => 2, 'outdoor' => 2, 'equipment' => 2], 'p' => ['air conditioned' => 4]],
             'transport' => ['k' => ['transport' => 5, 'bus' => 5, 'buses' => 5, 'pickup' => 4, 'drop' => 2, 'driver' => 3, 'commute' => 3], 'p' => ['school bus' => 6, 'pick up' => 5, 'drop off' => 5]],
             'safety'   => ['k' => ['safe' => 3, 'safety' => 4, 'security' => 4, 'secure' => 3, 'health' => 3, 'medical' => 3, 'sick' => 3, 'allergy' => 3, 'allergies' => 3, 'protect' => 2, 'safeguarding' => 4], 'p' => ['child safety' => 5]],
-            'faith'    => ['k' => ['christian' => 4, 'faith' => 4, 'religion' => 4, 'religious' => 4, 'catholic' => 4, 'church' => 3, 'prayer' => 3, 'god' => 2, 'benedictine' => 4, 'values' => 2, 'christ' => 3, 'motto' => 4, 'mass' => 2], 'p' => ['christian values' => 6]],
-            'about'    => ['k' => ['about' => 3, 'history' => 4, 'founded' => 4, 'established' => 4, 'story' => 3, 'mission' => 4, 'vision' => 4, 'goal' => 3, 'who' => 2, 'school' => 1, 'academy' => 1, 'leadership' => 3, 'principal' => 3, 'head' => 2, 'headteacher' => 4, 'staff' => 2, 'teachers' => 2, 'qualified' => 2], 'p' => ['tell me about' => 4, 'about the school' => 6, 'who are you' => 6, 'your mission' => 6, 'your vision' => 6]],
+            'faith'    => ['k' => ['christian' => 4, 'faith' => 4, 'religion' => 4, 'religious' => 4, 'catholic' => 4, 'church' => 3, 'prayer' => 3, 'god' => 2, 'benedictine' => 4, 'values' => 4, 'christ' => 3, 'motto' => 4, 'mass' => 2, 'drtim' => 6, 'democracy' => 5, 'tolerance' => 5, 'liberty' => 5, 'respect' => 4], 'p' => ['christian values' => 6, 'british values' => 6, 'our values' => 6, 'rule of law' => 6, 'mutual respect' => 6]],
+            'about'    => ['k' => ['about' => 3, 'history' => 4, 'founded' => 4, 'founder' => 6, 'pamela' => 6, 'nsofor' => 6, 'established' => 4, 'story' => 4, 'legacy' => 5, 'philosophy' => 5, 'pillars' => 5, 'mission' => 4, 'vision' => 4, 'goal' => 3, 'who' => 2, 'school' => 1, 'academy' => 1, 'leadership' => 3, 'principal' => 3, 'head' => 2, 'headteacher' => 4, 'staff' => 2, 'teachers' => 2, 'qualified' => 2], 'p' => ['tell me about' => 4, 'about the school' => 6, 'who are you' => 6, 'your mission' => 6, 'your vision' => 6, 'six pillars' => 7, 'who founded' => 7]],
             'news'     => ['k' => ['news' => 5, 'event' => 4, 'events' => 4, 'upcoming' => 4, 'announcement' => 4, 'announcements' => 4, 'happening' => 3, 'activities' => 3, 'celebration' => 2, 'sports' => 2, 'update' => 2], 'p' => ['whats happening' => 5, 'latest news' => 6, 'upcoming events' => 7]],
             'term'     => ['k' => ['term' => 3, 'calendar' => 4, 'holiday' => 4, 'holidays' => 4, 'break' => 3, 'vacation' => 3, 'session' => 3, 'resumption' => 4, 'semester' => 3, 'dates' => 3], 'p' => ['term dates' => 7, 'school calendar' => 7, 'next term' => 5, 'when does school' => 5]],
             'uniform'  => ['k' => ['uniform' => 5, 'uniforms' => 5, 'textbook' => 4, 'textbooks' => 4, 'books' => 3, 'stationery' => 3, 'wear' => 2, 'dress' => 3, 'shoes' => 2, 'lunch' => 3, 'meals' => 3, 'feeding' => 3, 'food' => 3, 'snack' => 3, 'scholarship' => 5, 'discount' => 4, 'sibling' => 4, 'bursary' => 5], 'p' => []],
@@ -250,12 +250,21 @@ class SchoolBot
                     [self::link('About us', '/public/about')], ['Facilities', 'Transport']);
 
             case 'faith':
-                return self::r(['We are a faith-based school guided by the Benedictine values of prayer, work and community. Our motto is "' . school_motto() . '" (With Christ as our guide, together we grow in wisdom and virtue). Christian values are integrated into daily learning.'],
-                    [self::link('About us', '/public/about')], ['Curriculum', 'How to apply']);
+                $drtimList = [];
+                foreach (school_drtim_values() as $v) {
+                    $drtimList[] = $v['letter'] . ' – ' . $v['title'] . ': ' . $v['desc'];
+                }
+                return self::r(['Our motto is "' . school_motto() . '". As a British-oriented, faith-rooted institution, we integrate universal core values daily using DRTIM:'],
+                    [self::link('Our Values (DRTIM)', '/public/about#drtim-values'), self::link('Our Story', '/public/about')], ['Curriculum', 'How to apply'])
+                    + ['list' => $drtimList];
 
             case 'about':
-                return self::r([SCHOOL_NAME . ' was founded in 2010 in Enugu. It began as a small nursery and now teaches children from Nursery to Year 2 using the British Early Years curriculum, grounded in faith and academic excellence.'],
-                    [self::link('Our story', '/public/about'), self::link('Academics', '/public/academics')], ['Our programmes', 'Facilities', 'How to apply']);
+                $pillarTitles = array_map(fn($p) => $p['title'], school_six_pillars());
+                return self::r([
+                    SCHOOL_NAME . ' was established in 2024 in Enugu by our founder, Ms. Pamela Nsofor, carrying forward a cherished family legacy started by her mother in honor of her late father.',
+                    'We combine elite British Early Years academic standards with loving care, emotional intelligence, and our Six Developmental Pillars: ' . implode(', ', $pillarTitles) . '.'
+                ],
+                    [self::link('Our Story & Philosophy', '/public/about'), self::link('Academics', '/public/academics')], ['Our programmes', 'British values (DRTIM)', 'How to apply']);
 
             case 'news':
                 $rows = $db->getRows("SELECT id, title, type, event_date, created_at FROM news_events WHERE is_published = 1 ORDER BY (type = 'event' AND event_date >= CURDATE()) DESC, COALESCE(event_date, created_at) DESC LIMIT 4");

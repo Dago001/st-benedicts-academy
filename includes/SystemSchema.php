@@ -50,11 +50,13 @@ class SystemSchema
                 $db->exec("ALTER TABLE users ADD COLUMN must_change_password TINYINT(1) NOT NULL DEFAULT 0");
             }
 
-            // Sync public contact/support email, official school address, and school motto in site_content
+            // Sync public contact/support email, official school address, school motto, and founding year in site_content
             try {
                 $db->exec("UPDATE site_content SET content_value = 'support@stbenedictsacademy.com.ng' WHERE content_key = 'school.email'");
                 $db->exec("UPDATE site_content SET content_value = 'Plot 560 A A Ngbowo street New G.R.A TRANS- EKULU, Enugu.' WHERE content_key = 'school.address' AND content_value LIKE '%560%' AND content_value NOT LIKE '%Ngbowo%'");
                 $db->exec("UPDATE site_content SET content_value = 'Christo Duce, Simul Crescimus' WHERE content_key = 'school.motto' AND (content_value LIKE '%Una Sapientia%' OR content_value LIKE '%Christo Dulce%')");
+                $db->exec("UPDATE site_content SET content_value = '2024' WHERE content_key IN ('school.founded_year', 'about.stat1_value') AND content_value = '2010'");
+                $db->exec("DELETE FROM site_content WHERE content_key IN ('about.story_lead', 'about.story_p1', 'about.story_p2', 'about.story_title') AND content_value LIKE '%2010%'");
             } catch (Throwable $e) {}
 
             // 2. Expand students table with extra fields from the New Admission form
