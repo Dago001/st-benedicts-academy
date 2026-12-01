@@ -722,10 +722,10 @@ if (empty($classes)) {
             <div class="info-card animate-fade-in" style="animation-delay: 0.4s;">
                 <i class="fas fa-download"></i>
                 <h3>Downloads &amp; Receipts</h3>
-                <p><a href="<?php echo BASE_URL; ?>/uploads/prospectus.pdf" target="_blank">
+                <p><a href="<?php echo BASE_URL; ?>/public/prospectus" target="_blank">
                     <i class="fas fa-file-pdf"></i> School Prospectus
                 </a></p>
-                <p><a href="<?php echo BASE_URL; ?>/uploads/fee-structure.pdf" target="_blank">
+                <p><a href="<?php echo BASE_URL; ?>/public/fee-structure" target="_blank">
                     <i class="fas fa-file-pdf"></i> Fee Structure
                 </a></p>
                 <p><a href="<?php echo BASE_URL; ?>/public/application-receipt">

@@ -274,8 +274,16 @@ class SchoolBot
                     [self::link('Contact the office', '/public/contact'), ['label' => 'Call ' . school_phone(), 'url' => 'tel:' . school_phone()]], ['Opening hours']);
 
             case 'uniform':
-                return self::r(['Details about uniforms, books, meals and any discounts or scholarships are not published online, so I cannot answer accurately. Please ask the school office.'],
-                    [self::link('Contact the office', '/public/contact'), ['label' => 'Call ' . school_phone(), 'url' => 'tel:' . school_phone()]], ['School fees']);
+                require_once __DIR__ . '/ApplicationHelper.php';
+                $sched = ApplicationHelper::getAdmissionFeeSchedule();
+                $uList = [];
+                foreach ($sched['pupils_needs'] as $item) {
+                    $uList[] = $item['label'] . ': ' . self::money($item['amount']);
+                }
+                $uList[] = 'Total Pupils Needs: ' . self::money($sched['pupils_needs_total']);
+                return self::r(['Here are the official Pupils\' Needs (uniforms & books):'],
+                    [self::link('View Fee Structure', '/public/fee-structure'), self::link('Apply Online', '/public/apply')], ['School fees', 'Admission requirements'])
+                    + ['list' => $uList, 'note' => 'For meals or sibling discount enquiries, please confirm with the school office.'];
 
             case 'human':
                 return self::r(['Of course. The school office will be glad to help you personally:'],
@@ -284,36 +292,36 @@ class SchoolBot
         return self::r(['How can I help?'], [], ['School fees', 'How to apply']);
     }
 
-    /** Fees come straight from the fee_structure table (latest academic year). */
+    /** Official Admission Requirements & Fee Schedule (from ApplicationHelper::getAdmissionFeeSchedule). */
     private static function fees($norm)
     {
-        $db = db();
-        $filter = self::classFilter($norm);
-        $year = currentAcademicYear();
-        $sql = "SELECT c.class_name, c.section, f.term, f.fee_type, f.amount FROM fee_structure f JOIN classes c ON f.class_id = c.id
-                WHERE f.academic_year = ? AND c.is_active = 1";
-        $params = [$year];
-        if ($filter) { $sql .= ' AND c.class_name LIKE ?'; $params[] = $filter . '%'; }
-        $rows = $db->getRows($sql . ' ORDER BY c.class_name, c.section, f.term, f.fee_type', $params);
+        require_once __DIR__ . '/ApplicationHelper.php';
+        $sched = ApplicationHelper::getAdmissionFeeSchedule();
 
-        $links = [self::link('Admissions & fees', '/public/admissions'), self::link('Contact the bursar', '/public/contact')];
-        $suggest = ['How to apply', 'Admission requirements', 'Contact details'];
-        if (!$rows) {
-            return self::r([($filter ? "I don't have a published fee schedule for $filter " : "I don't have a published fee schedule ") . "for the $year session. Please contact the school office for the current fees. The application fee amount is also confirmed by the office."], $links, $suggest);
+        $admItems = [];
+        foreach ($sched['admission_fees'] as $item) {
+            $admItems[] = $item['label'] . ' ' . self::money($item['amount']);
         }
-        $grouped = [];
-        foreach ($rows as $r) {
-            $key = trim($r['class_name'] . ' ' . $r['section']) . ' - ' . ($r['term'] ?: 'All terms');
-            $grouped[$key]['items'][] = $r['fee_type'] . ' ' . self::money($r['amount']);
-            $grouped[$key]['total'] = ($grouped[$key]['total'] ?? 0) + $r['amount'];
+        $needItems = [];
+        foreach ($sched['pupils_needs'] as $item) {
+            $needItems[] = $item['label'] . ' ' . self::money($item['amount']);
         }
-        $list = [];
-        foreach (array_slice($grouped, 0, 8, true) as $k => $g) {
-            $list[] = "$k: " . self::money($g['total']) . ' (' . implode(', ', $g['items']) . ')';
-        }
-        $more = count($grouped) > 8 ? ' Showing the first 8 of ' . count($grouped) . ' - ask the office for the full list.' : '';
-        return self::r(["Fees for the $year session" . ($filter ? " ($filter)" : '') . ':'], $links, $suggest)
-            + ['list' => $list, 'note' => 'Fees can change and may exclude the application fee, uniforms and books. Please confirm the final amount with the school office.' . $more];
+
+        $list = [
+            'Admission & Term Fees — Total: ' . self::money($sched['admission_fees_total']) . ' (' . implode(', ', $admItems) . ')',
+            'Pupils Needs — Total: ' . self::money($sched['pupils_needs_total']) . ' (' . implode(', ', $needItems) . ')',
+            'SUB-TOTAL: ' . self::money($sched['subtotal']),
+        ];
+
+        $links = [
+            self::link('View Fee Structure', '/public/fee-structure'),
+            self::link('Apply Online', '/public/apply'),
+            self::link('Contact the bursar', '/public/contact'),
+        ];
+        $suggest = ['How to apply', 'Admission requirements', 'Uniforms & books'];
+
+        return self::r(['Official Admission Requirements & Fees Schedule:'], $links, $suggest)
+            + ['list' => $list, 'note' => 'Only the ' . self::money($sched['form_fee']) . ' Admission Form fee is payable now to submit an online application. Please confirm any updates with the school office.'];
     }
 
     /** Looks up a submitted application. Requires BOTH the number and the applicant's email. */

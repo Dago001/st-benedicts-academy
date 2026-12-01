@@ -50,7 +50,7 @@ $fees = SchoolBot::answer('how much is nursery fees', []);
 $txt = json_encode($fees, JSON_UNESCAPED_UNICODE);
 $fail = 0;
 $check = function ($name, $cond) use (&$fail) { if (!$cond) { $fail++; echo "  FAIL: $name\n"; } };
-$check('fees mention a naira amount from the database', strpos($txt, '₦') !== false && strpos($txt, '225,000') !== false);
+$check('fees mention official naira amounts', strpos($txt, '₦') !== false && strpos($txt, '45,000') !== false && strpos($txt, '142,000') !== false);
 $check('fees answer includes a confirm-with-office note', stripos($txt, 'confirm') !== false);
 $r = SchoolBot::answer('what is your phone number', []); $check('contact shows school phone', strpos(json_encode($r), SCHOOL_PHONE) !== false);
 $r = SchoolBot::answer('where is the school', []); $check('location shows address', stripos(json_encode($r, JSON_UNESCAPED_UNICODE), 'Enugu') !== false);

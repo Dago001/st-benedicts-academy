@@ -462,6 +462,13 @@ test('public/apply.php has no hardcoded 15,000 fee', strpos($pubApplyContent, '1
 $pubReceiptContent = file_get_contents(__DIR__ . '/../public/application-receipt.php');
 test('public/application-receipt.php has no hardcoded 15,000 fee', strpos($pubReceiptContent, '15,000') === false);
 
+test('public/fee-structure.php exists and uses getAdmissionFeeSchedule', is_file(__DIR__ . '/../public/fee-structure.php') && strpos(file_get_contents(__DIR__ . '/../public/fee-structure.php'), 'getAdmissionFeeSchedule') !== false);
+test('public/prospectus.php exists and uses getAdmissionFeeSchedule', is_file(__DIR__ . '/../public/prospectus.php') && strpos(file_get_contents(__DIR__ . '/../public/prospectus.php'), 'getAdmissionFeeSchedule') !== false);
+test('public/admissions.php links to /public/prospectus and /public/fee-structure', strpos($pubAdmContent, '/public/prospectus') !== false && strpos($pubAdmContent, '/public/fee-structure') !== false);
+
+$chatbotContent = file_get_contents(__DIR__ . '/../includes/chatbot.php');
+test('chatbot.php uses official getAdmissionFeeSchedule for fees and uniforms', substr_count($chatbotContent, 'ApplicationHelper::getAdmissionFeeSchedule()') >= 2);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);
