@@ -353,7 +353,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                     <ol style="margin:0; padding-left:20px; font-size:0.88rem; color:#334155; line-height:1.65;">
                         <li>Click <strong>Print Official Admission Application Slip</strong> below and print or save the PDF slip.</li>
-                        <li>Take the printed slip to St. Benedict's Early Years British Academy Admissions Office (No 560 A A New G.R.A Trans-Ekulu, Enugu).</li>
+                        <li>Take the printed slip to St. Benedict's Early Years British Academy Admissions Office (Plot 560 A A Ngbowo street New G.R.A TRANS- EKULU, Enugu.).</li>
                         <li>Pay the <strong>&#8358;15,000</strong> fee via POS / Cash at the bursary or via bank transfer to Zenith Bank: <strong>1310057496</strong> (St. Benedict's Early Years British Academy).</li>
                         <li>The Admissions Office validates the application and confirms the child's entrance interview schedule with teachers.</li>
                     </ol>

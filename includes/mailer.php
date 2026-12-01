@@ -173,7 +173,7 @@ class Mailer {
      */
     public static function formatTemplate($title, $bodyHtml, $actionUrl = null, $actionText = null, $footerNotes = null) {
         $schoolName = defined('SCHOOL_NAME') ? SCHOOL_NAME : "ST. BENEDICT'S EARLY YEARS BRITISH ACADEMY";
-        $schoolAddress = defined('SCHOOL_ADDRESS') ? SCHOOL_ADDRESS : 'No 560 A A New G.R.A TRANS-EKULU, ENUGU';
+        $schoolAddress = defined('SCHOOL_ADDRESS') ? SCHOOL_ADDRESS : 'Plot 560 A A Ngbowo street New G.R.A TRANS- EKULU, Enugu.';
         $schoolPhone = defined('SCHOOL_PHONE') ? SCHOOL_PHONE : '09044472688';
         $schoolEmail = self::getSchoolEmail();
         $siteUrl = defined('BASE_URL') ? BASE_URL : 'https://stbenedictsacademy.com.ng';

@@ -53,7 +53,7 @@ $check = function ($name, $cond) use (&$fail) { if (!$cond) { $fail++; echo "  F
 $check('fees mention a naira amount from the database', strpos($txt, '₦') !== false && strpos($txt, '225,000') !== false);
 $check('fees answer includes a confirm-with-office note', stripos($txt, 'confirm') !== false);
 $r = SchoolBot::answer('what is your phone number', []); $check('contact shows school phone', strpos(json_encode($r), SCHOOL_PHONE) !== false);
-$r = SchoolBot::answer('where is the school', []); $check('location shows address', strpos(json_encode($r, JSON_UNESCAPED_UNICODE), 'ENUGU') !== false);
+$r = SchoolBot::answer('where is the school', []); $check('location shows address', stripos(json_encode($r, JSON_UNESCAPED_UNICODE), 'Enugu') !== false);
 $r = SchoolBot::answer('and for reception?', ['last_intent' => 'fees']); $check('follow-up keeps the fees topic', ($r['intent'] ?? '') === 'fees');
 $r = SchoolBot::answer('status APP-2026-9999', []); $check('status without email asks for it', stripos(json_encode($r), 'email') !== false);
 $r = SchoolBot::answer('status APP-2026-9999 nobody@example.com', []); $check('wrong app number reveals nothing', stripos(json_encode($r), "couldn't find") !== false);

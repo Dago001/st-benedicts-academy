@@ -11,7 +11,7 @@ function cms_registry() {
         'school' => ['School details & footer', 'fa-school', [
             'phone'    => ['Phone number', 'text', '09044472688', 'Shown in the footer, contact page and chat assistant'],
             'email'    => ['Email address', 'text', 'support@stbenedictsacademy.com.ng', ''],
-            'address'  => ['Address', 'textarea', 'No 560 A A New G.R.A TRANS-EKULU, ENUGU', ''],
+            'address'  => ['Address', 'textarea', 'Plot 560 A A Ngbowo street New G.R.A TRANS- EKULU, Enugu.', ''],
             'hours'    => ['Opening hours (one per line: Day: time)', 'textarea', "Monday: 8:00 AM - 4:00 PM\nTuesday: 8:00 AM - 4:00 PM\nWednesday: 8:00 AM - 4:00 PM\nThursday: 8:00 AM - 4:00 PM\nFriday: 8:00 AM - 2:00 PM\nSaturday: Closed\nSunday: Closed", ''],
             'founded_year' => ['Year founded (used for "years of excellence")', 'text', '2010', ''],
             'motto'    => ['School motto', 'text', 'Christo Duce, Una Sapientia et Virtute Crescimus', ''],
@@ -155,7 +155,13 @@ function cms_lines($key) {
 // ---- school details used site-wide ------------------------------------------------
 function school_phone()   { return cms('school.phone'); }
 function school_email()   { return cms('school.email'); }
-function school_address() { return cms('school.address'); }
+function school_address() {
+    $addr = cms('school.address');
+    if (stripos($addr, '560') !== false && stripos($addr, 'Ngbowo') === false) {
+        return 'Plot 560 A A Ngbowo street New G.R.A TRANS- EKULU, Enugu.';
+    }
+    return $addr;
+}
 function school_motto()   { return cms('school.motto'); }
 function school_hours() {
     $out = [];

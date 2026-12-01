@@ -192,7 +192,7 @@ function renderOnlinePaymentSection(): void
                     </div>
                     <ol style="margin:0; padding-left:20px; font-size:0.86rem; color:#334155; line-height:1.6;">
                         <li><strong>Submit &amp; Print:</strong> Submit this form to generate your printable <strong>Official Admission Application Slip</strong>.</li>
-                        <li><strong>Present at School:</strong> Bring the slip to St. Benedict's Academy Admissions Office (No. 560 A.A. New G.R.A Trans-Ekulu, Enugu).</li>
+                        <li><strong>Present at School:</strong> Bring the slip to St. Benedict's Academy Admissions Office (Plot 560 A A Ngbowo street New G.R.A TRANS- EKULU, Enugu.).</li>
                         <li><strong>Complete Payment:</strong> Pay the <strong>&#8358;15,000</strong> application fee in person via POS / Cash, or transfer to the official Zenith Bank Account: <strong style="color:#c8102e;">1310057496</strong> (St. Benedict's Early Years British Academy).</li>
                         <li><strong>Validation &amp; Interview:</strong> The Admissions Office validates the payment on the portal, issues your official payment receipt, and confirms your child's teacher assessment schedule.</li>
                     </ol>

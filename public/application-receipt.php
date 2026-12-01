@@ -532,7 +532,7 @@ if ($application) {
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; background:#fff; border:1px solid #fcd34d; border-radius:8px; padding:12px 16px;">
                     <div>
                         <div style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:700;">In-Person Bursary Payment</div>
-                        <div style="font-size:0.88rem; color:#0f172a; margin-top:2px;">POS or Cash at Admissions Office (No. 560 A.A. New G.R.A, Trans-Ekulu, Enugu)</div>
+                        <div style="font-size:0.88rem; color:#0f172a; margin-top:2px;">POS or Cash at Admissions Office (Plot 560 A A Ngbowo street New G.R.A TRANS- EKULU, Enugu.)</div>
                     </div>
                     <div>
                         <div style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:700;">Direct Zenith Bank Deposit / Transfer</div>

@@ -143,7 +143,7 @@ define('LOCKOUT_TIME', 900); // 15 minutes
 
 // School info
 define('SCHOOL_NAME', "ST. BENEDICT'S EARLY YEARS BRITISH ACADEMY");
-define('SCHOOL_ADDRESS', 'No 560 A A New G.R.A TRANS-EKULU, ENUGU');
+define('SCHOOL_ADDRESS', 'Plot 560 A A Ngbowo street New G.R.A TRANS- EKULU, Enugu.');
 define('SCHOOL_PHONE', '09044472688');
 define('SCHOOL_EMAIL', 'support@stbenedictsacademy.com.ng');
 if (!defined('MAIL_FROM')) {
