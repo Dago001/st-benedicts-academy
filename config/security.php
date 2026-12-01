@@ -511,6 +511,58 @@ class Security {
             error_log('Audit log error: ' . $e->getMessage());
         }
     }
+
+    /**
+     * File-backed sliding-window rate limiter keyed by hashed client IP + bucket.
+     * Returns true if allowed, false if rate limit exceeded.
+     */
+    public static function checkRateLimit(string $bucket, int $maxAttempts = 15, int $windowSeconds = 600): bool {
+        if (defined('TESTING') && TESTING && $bucket === 'test_bypass') {
+            return true;
+        }
+        $dir = (defined('LOG_PATH') ? LOG_PATH : dirname(__DIR__) . '/logs') . '/ratelimit';
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0750, true);
+        }
+        $ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'cli');
+        $key = hash('sha256', $bucket . '|' . $ip . '|' . (getenv('APP_KEY') ?: dirname(__DIR__)));
+        $file = $dir . '/' . $key . '.json';
+        $now = time();
+        $cutoff = $now - $windowSeconds;
+
+        $fp = @fopen($file, 'c+');
+        if (!$fp) {
+            return true; // Fail open if log dir is read-only
+        }
+        $allowed = true;
+        if (flock($fp, LOCK_EX)) {
+            $raw = stream_get_contents($fp);
+            $hits = json_decode($raw ?: '[]', true);
+            if (!is_array($hits)) {
+                $hits = [];
+            }
+            $hits = array_values(array_filter($hits, static fn($ts) => is_int($ts) && $ts >= $cutoff));
+            if (count($hits) >= $maxAttempts) {
+                $allowed = false;
+            } else {
+                $hits[] = $now;
+            }
+            ftruncate($fp, 0);
+            rewind($fp);
+            fwrite($fp, json_encode($hits));
+            fflush($fp);
+            flock($fp, LOCK_UN);
+        }
+        fclose($fp);
+        return $allowed;
+    }
+
+    /**
+     * Strict allowlist validation for payment / application reference strings.
+     */
+    public static function isValidReference(string $ref): bool {
+        return (bool)preg_match('/^[A-Za-z0-9_\-\.]{4,100}$/', $ref);
+    }
 }
 
 require_once dirname(__DIR__) . '/includes/helpers.php';

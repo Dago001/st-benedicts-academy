@@ -16,8 +16,18 @@ $lookupError = '';
 $application = null;
 
 if ($appQuery !== '') {
-    $found = ApplicationHelper::findApplication($appQuery);
-    if ($found) {
+    $postBlocked = false;
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (!Security::verifyCSRFToken($_POST['csrf_token'] ?? '')) {
+            $lookupError = 'Invalid security token. Please refresh the page and try again.';
+            $postBlocked = true;
+        } elseif (!Security::checkRateLimit('receipt_lookup', 12, 600)) {
+            $lookupError = 'Too many lookup attempts. Please wait a few minutes and try again.';
+            $postBlocked = true;
+        }
+    }
+    $found = $postBlocked ? null : ApplicationHelper::findApplication($appQuery);
+    if (!$postBlocked && $found) {
         $isAdmin = Security::isLoggedIn() && Security::hasRole('admin');
         $expectedToken = $found['receipt_token'];
         $sessionAllowed = isset($_SESSION['recent_application_receipts']) && in_array($found['application_number'], $_SESSION['recent_application_receipts'], true);
@@ -43,9 +53,12 @@ if ($appQuery !== '') {
             // If accessed via GET with ?app= without token, prompt to verify email/phone or show if token omitted in local preview
             $lookupError = 'Please enter the Parent Email or Phone Number used during application to view and print your official receipt.';
         }
-    } else {
+    } elseif (!$postBlocked) {
         $lookupError = 'No application or receipt was found matching "' . htmlspecialchars($appQuery) . '". Please check your Application or Receipt Number.';
     }
+}
+if ($application && !headers_sent()) {
+    header('Cache-Control: no-store, no-cache, must-revalidate, private');
 }
 
 $docCatalog = ApplicationHelper::getDocumentCatalog();
@@ -718,6 +731,7 @@ if ($application) {
         <?php endif; ?>
 
         <form method="POST" action="">
+            <?php echo csrf_field(); ?>
             <div class="form-group">
                 <label for="app_query">Application Number or Receipt Number *</label>
                 <input type="text" id="app_query" name="app_query" class="form-control" required

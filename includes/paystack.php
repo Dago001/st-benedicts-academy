@@ -272,7 +272,7 @@ function paystack_verify_transaction(string $reference, ?float $expectedAmountNa
             'success'   => true,
             'status'    => 'paid',
             'reference' => $reference,
-            'amount'    => $expectedAmountNaira ?? 15000.00,
+            'amount'    => $expectedAmountNaira ?? 2000.00,
             'channel'   => 'paystack_card',
             'message'   => 'Payment reference recorded.'
         ];

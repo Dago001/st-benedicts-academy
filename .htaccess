@@ -26,17 +26,23 @@ DirectoryIndex index.php
 
     # Never serve internals directly
     RewriteRule ^(config|includes|sql|scripts|tests|logs|backups|storage|docs|\.github)(/|$) - [F,L]
+
+    # Edge WAF: Block common SQL injection, path traversal, null-byte, and script injection payloads in query strings
+    RewriteCond %{QUERY_STRING} (union[\s\+]+all[\s\+]+select|union[\s\+]+select|information_schema|benchmark\s*\(|sleep\s*\(|load_file\s*\(|into[\s\+]+outfile|into[\s\+]+dumpfile) [NC,OR]
+    RewriteCond %{QUERY_STRING} (\.\./|\.\.\\|%2e%2e%2f|%2e%2e/|%00|<script|%3cscript) [NC]
+    RewriteRule ^ - [F,L]
 </IfModule>
 
 <IfModule mod_headers.c>
+    Header always unset X-Powered-By
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
-# Hidden files, dumps, logs, env files
-<FilesMatch "(^\.|\.(sql|log|bak|sh|md|lock|env|ini|py)$|^(README|DEPLOYMENT)$)">
+# Hidden files, dumps, logs, env files, deploy scripts, package manifests
+<FilesMatch "(^\.|\.(sql|log|bak|sh|md|lock|env|ini|py)$|^(README|DEPLOYMENT|composer\.json|phpunit\.xml)$)">
     Require all denied
 </FilesMatch>
 <FilesMatch "^\.well-known$">

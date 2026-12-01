@@ -8,8 +8,8 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Redirect to dashboard if logged in as admin
-if (isset($_SESSION['user_id']) && isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'admin') {
+// Redirect to dashboard if logged in as an administrative user
+if (Security::isLoggedIn() && Security::hasRole(['super_admin', 'admin', 'head_teacher'])) {
     header('Location: dashboard');
     exit;
 }

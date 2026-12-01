@@ -490,6 +490,41 @@ test('public/prospectus.php renders Six Pillars and DRTIM values', strpos($prosp
 
 test('chatbot.php references Ms. Pamela Nsofor and DRTIM', strpos($chatbotContent, 'Ms. Pamela Nsofor') !== false && strpos($chatbotContent, 'school_drtim_values()') !== false);
 
+echo "\n=== 18. SECURITY HARDENING (SQLI, CSRF, RATE LIMIT, PAYMENT INTEGRITY, WAF) ===\n";
+$dbCfg = file_get_contents(__DIR__ . '/../config/database.php');
+test('PDO disables emulated prepares (real MySQL prepared statements)', strpos($dbCfg, 'PDO::ATTR_EMULATE_PREPARES => false') !== false);
+
+// Reference allowlist validation (blocks SQLi, traversal, XSS)
+test('isValidReference accepts valid Paystack/app reference', Security::isValidReference('PSTK-STB-20261201-AB12CD') === true);
+test('isValidReference rejects SQL injection payload', Security::isValidReference("' OR 1=1--") === false);
+test('isValidReference rejects path traversal payload', Security::isValidReference('../../etc/passwd') === false);
+test('isValidReference rejects script tag payload', Security::isValidReference('<script>alert(1)</script>') === false);
+
+// Sliding-window rate limiter verification
+$rlBucket = 'unit_test_rl_' . bin2hex(random_bytes(4));
+test('checkRateLimit allows requests within limit (1/2)', Security::checkRateLimit($rlBucket, 2, 60) === true);
+test('checkRateLimit allows requests within limit (2/2)', Security::checkRateLimit($rlBucket, 2, 60) === true);
+test('checkRateLimit blocks excess request (3/2)', Security::checkRateLimit($rlBucket, 2, 60) === false);
+
+// Receipt lookup CSRF + rate limit
+test('application-receipt.php enforces CSRF and rate limiting', strpos($pubReceiptContent, 'verifyCSRFToken') !== false && strpos($pubReceiptContent, 'csrf_field()') !== false && strpos($pubReceiptContent, "checkRateLimit('receipt_lookup'") !== false);
+
+// Paystack API integrity + rate limiting
+$psVerify = file_get_contents(__DIR__ . '/../api/paystack-verify.php');
+test('paystack-verify.php enforces server-side minimum fee & reference validation', strpos($psVerify, 'max(ApplicationHelper::APPLICATION_FEE') !== false && strpos($psVerify, 'isValidReference') !== false && strpos($psVerify, 'checkRateLimit') !== false);
+
+$psInit = file_get_contents(__DIR__ . '/../api/paystack-init.php');
+test('paystack-init.php enforces rate limiting and no-store', strpos($psInit, 'checkRateLimit') !== false && strpos($psInit, 'Cache-Control: no-store') !== false);
+
+// Apache WAF & storage defense-in-depth
+$htaccess = file_get_contents(__DIR__ . '/../.htaccess');
+test('.htaccess blocks SQLi/traversal query patterns and unsets X-Powered-By', strpos($htaccess, 'information_schema') !== false && strpos($htaccess, 'Header always unset X-Powered-By') !== false);
+test('storage/.htaccess exists and denies direct HTTP access', is_file(__DIR__ . '/../storage/.htaccess') && strpos(file_get_contents(__DIR__ . '/../storage/.htaccess'), 'Require all denied') !== false);
+test('uploads/.htaccess disables PHP execution', is_file(__DIR__ . '/../uploads/.htaccess') && strpos(file_get_contents(__DIR__ . '/../uploads/.htaccess'), 'php_flag engine off') !== false);
+
+$cfgContent = file_get_contents(__DIR__ . '/../config/config.php');
+test('config.php removes X-Powered-By and sets no-store for authenticated sessions', strpos($cfgContent, "header_remove('X-Powered-By')") !== false && strpos($cfgContent, 'Cache-Control: no-store') !== false);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

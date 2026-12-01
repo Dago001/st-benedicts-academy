@@ -10,10 +10,18 @@ require_once __DIR__ . '/../includes/ApplicationHelper.php';
 require_once __DIR__ . '/../includes/paystack.php';
 
 header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode(['success' => false, 'message' => 'Method not allowed']);
+    exit;
+}
+
+if (!Security::checkRateLimit('paystack_init', 15, 600)) {
+    http_response_code(429);
+    header('Retry-After: 600');
+    echo json_encode(['success' => false, 'message' => 'Too many payment requests. Please wait a few minutes and try again.']);
     exit;
 }
 

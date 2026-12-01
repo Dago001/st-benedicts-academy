@@ -14,6 +14,8 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!Security::verifyCSRFToken($_POST['csrf_token'] ?? '')) {
         $error = 'Invalid security token. Please refresh and try again.';
+    } elseif (!Security::checkRateLimit('forgot_password', 10, 900)) {
+        $error = 'Too many password reset requests. Please wait 15 minutes and try again.';
     } else {
         $ts = turnstile_verify();
         if (!$ts['success']) {
