@@ -109,9 +109,9 @@ function maintenance_admin_banner() {
     if (!is_maintenance_mode()) return;
     if (!isset($_SESSION['user_role']) || $_SESSION['user_role'] !== 'admin') return;
     ?>
-    <div class="maintenance-alert-banner" style="background: linear-gradient(90deg, #ffc107 0%, #ff9800 100%); color: #001a3a; padding: 10px 20px; font-size: 0.92rem; font-weight: 600; text-align: center; position: sticky; top: 0; z-index: 99999; box-shadow: 0 2px 10px rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px;">
+    <div class="maintenance-alert-banner" style="background: linear-gradient(90deg, #ffc107 0%, #ff9800 100%); color: #000c29; padding: 10px 20px; font-size: 0.92rem; font-weight: 600; text-align: center; position: sticky; top: 0; z-index: 99999; box-shadow: 0 2px 10px rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px;">
         <span><i class="fas fa-exclamation-triangle" style="margin-right: 6px;"></i> <strong>Maintenance Mode is Active:</strong> Public visitors cannot view the website. You are currently viewing as Super Admin.</span>
-        <a href="<?php echo BASE_URL; ?>/admin/maintenance" style="display: inline-block; padding: 4px 12px; background: #002855; color: #fff; border-radius: 6px; text-decoration: none; font-size: 0.82rem; font-weight: 700; transition: background 0.2s ease;">Manage / Turn Off</a>
+        <a href="<?php echo BASE_URL; ?>/admin/maintenance" style="display: inline-block; padding: 4px 12px; background: #001440; color: #fff; border-radius: 6px; text-decoration: none; font-size: 0.82rem; font-weight: 700; transition: background 0.2s ease;">Manage / Turn Off</a>
     </div>
     <?php
 }

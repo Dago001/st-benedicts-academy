@@ -105,10 +105,10 @@ if (empty($categories)) {
 <!-- Page-Specific Styles -->
 <style>
 :root {
-    --navy: #002855;
-    --navy-dark: #001a3a;
-    --red: #c41e3a;
-    --red-dark: #a01830;
+    --navy: #001440;
+    --navy-dark: #000c29;
+    --red: #660033;
+    --red-dark: #4d0026;
     --gold: #ffd700;
     --white: #ffffff;
     --light-gray: #f8f9fa;
@@ -311,7 +311,7 @@ if (empty($categories)) {
     bottom: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(to top, rgba(0,40,85,0.9) 0%, transparent 100%);
+    background: linear-gradient(to top, rgba(0, 20, 64,0.9) 0%, transparent 100%);
     color: var(--white);
     padding: var(--spacing-xl);
     transform: translateY(20px);
@@ -469,7 +469,7 @@ if (empty($categories)) {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(to top, rgba(0,40,85,0.9) 0%, rgba(0,40,85,0.4) 100%);
+    background: linear-gradient(to top, rgba(0, 20, 64,0.9) 0%, rgba(0, 20, 64,0.4) 100%);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;

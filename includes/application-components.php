@@ -187,13 +187,13 @@ function renderOnlinePaymentSection(): void
                     You can submit your application now without paying online. Immediately after clicking <strong>Submit Application</strong>, you will receive your <strong>Official Admission Application Slip</strong> with your child's photograph and application reference number. Take this slip to the school admissions office to complete payment and validate your child's application.
                 </p>
                 <div style="background:#ffffff; border:1px solid #fcd34d; border-radius:10px; padding:14px 16px; margin-bottom:10px;">
-                    <div style="font-weight:700; color:#002147; font-size:0.9rem; margin-bottom:6px;">
-                        <i class="fas fa-school" style="color:#c8102e;"></i> Steps to Complete Your Admission at the School:
+                    <div style="font-weight:700; color:#001440; font-size:0.9rem; margin-bottom:6px;">
+                        <i class="fas fa-school" style="color:#660033;"></i> Steps to Complete Your Admission at the School:
                     </div>
                     <ol style="margin:0; padding-left:20px; font-size:0.86rem; color:#334155; line-height:1.6;">
                         <li><strong>Submit &amp; Print:</strong> Submit this form to generate your printable <strong>Official Admission Application Slip</strong>.</li>
                         <li><strong>Present at School:</strong> Bring the slip to St. Benedict's Academy Admissions Office (Plot 560 A A Ngbowo street New G.R.A TRANS- EKULU, Enugu.).</li>
-                        <li><strong>Complete Payment:</strong> Pay the <strong>&#8358;15,000</strong> application fee in person via POS / Cash, or transfer to the official Zenith Bank Account: <strong style="color:#c8102e;">1310057496</strong> (St. Benedict's Early Years British Academy).</li>
+                        <li><strong>Complete Payment:</strong> Pay the <strong>&#8358;15,000</strong> application fee in person via POS / Cash, or transfer to the official Zenith Bank Account: <strong style="color:#660033;">1310057496</strong> (St. Benedict's Early Years British Academy).</li>
                         <li><strong>Validation &amp; Interview:</strong> The Admissions Office validates the payment on the portal, issues your official payment receipt, and confirms your child's teacher assessment schedule.</li>
                     </ol>
                 </div>
@@ -204,7 +204,7 @@ function renderOnlinePaymentSection(): void
         <div id="onlineGatewayPanel" class="payment-gateway-panel">
             <div class="gateway-action-row" id="gatewayUnpaidState" style="<?php echo $isPreVerified ? 'display:none;' : ''; ?>">
                 <div class="gateway-info">
-                    <i class="fas fa-lock" style="color:#002147;"></i>
+                    <i class="fas fa-lock" style="color:#001440;"></i>
                     <span>Click <strong>Pay &#8358;<?php echo number_format($fee, 2); ?> on Paystack</strong> to complete your application fee payment securely.</span>
                 </div>
                 <button type="button" id="openPaymentModalBtn" class="btn-pay-online">
@@ -235,7 +235,7 @@ function renderOnlinePaymentSection(): void
             <div class="school-bank-details">
                 <div><span>Bank Name:</span> <strong><?php echo htmlspecialchars($bankName); ?></strong></div>
                 <div><span>Account Name:</span> <strong><?php echo htmlspecialchars($acctName); ?></strong></div>
-                <div><span>Account Number:</span> <strong style="color:#c8102e; font-size:1.05rem;"><?php echo htmlspecialchars($acctNum); ?></strong></div>
+                <div><span>Account Number:</span> <strong style="color:#660033; font-size:1.05rem;"><?php echo htmlspecialchars($acctNum); ?></strong></div>
                 <div><span>Amount:</span> <strong>&#8358;<?php echo number_format($fee, 2); ?></strong></div>
             </div>
             <p style="font-size:0.84rem; color:#475569; margin-top:10px; margin-bottom:0;">
@@ -289,7 +289,7 @@ function renderApplicationComponentsAssets(): void
         }
         .seq-doc-title {
             font-size: 1.05rem;
-            color: #002147;
+            color: #001440;
             margin: 0 0 4px;
             font-weight: 700;
         }
@@ -299,7 +299,7 @@ function renderApplicationComponentsAssets(): void
             margin: 0;
         }
         .seq-doc-counter {
-            background: #002147;
+            background: #001440;
             color: #FFD700;
             padding: 7px 14px;
             border-radius: 999px;
@@ -324,11 +324,11 @@ function renderApplicationComponentsAssets(): void
         .seq-doc-select {
             width: 100%;
             padding: 12px 14px;
-            border: 2px solid #002147;
+            border: 2px solid #001440;
             border-radius: 10px;
             font-size: 0.95rem;
             font-weight: 600;
-            color: #002147;
+            color: #001440;
             background: #f8fafc;
             cursor: pointer;
         }
@@ -338,7 +338,7 @@ function renderApplicationComponentsAssets(): void
             justify-content: center;
             gap: 9px;
             padding: 13px 22px;
-            background: #c8102e;
+            background: #660033;
             color: #ffffff;
             border: none;
             border-radius: 10px;
@@ -381,7 +381,7 @@ function renderApplicationComponentsAssets(): void
             gap: 8px;
             font-size: 0.85rem;
             font-weight: 700;
-            color: #002147;
+            color: #001440;
             margin-bottom: 10px;
         }
         .seq-req-note {
@@ -479,7 +479,7 @@ function renderApplicationComponentsAssets(): void
             align-items: center;
             gap: 16px;
             flex-wrap: wrap;
-            background: linear-gradient(135deg, #002147 0%, #003366 100%);
+            background: linear-gradient(135deg, #001440 0%, #001440 100%);
             color: #fff;
             padding: 18px 22px;
             border-radius: 12px;
@@ -545,7 +545,7 @@ function renderApplicationComponentsAssets(): void
             font-size: 0.74rem;
             font-weight: 800;
             text-transform: uppercase;
-            color: #002147;
+            color: #001440;
             letter-spacing: 0.5px;
             margin-bottom: 3px;
         }
@@ -558,7 +558,7 @@ function renderApplicationComponentsAssets(): void
             color: #334155;
         }
         .osa-acct-num {
-            color: #c8102e;
+            color: #660033;
             font-size: 1rem;
             letter-spacing: 0.5px;
         }
@@ -566,9 +566,9 @@ function renderApplicationComponentsAssets(): void
         .btn-copy-acct {
             padding: 7px 14px;
             border-radius: 8px;
-            border: 1px solid #002147;
+            border: 1px solid #001440;
             background: #ffffff;
-            color: #002147;
+            color: #001440;
             font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
@@ -578,7 +578,7 @@ function renderApplicationComponentsAssets(): void
             transition: all 0.2s ease;
         }
         .btn-copy-acct:hover {
-            background: #002147;
+            background: #001440;
             color: #FFD700;
         }
 
@@ -600,11 +600,11 @@ function renderApplicationComponentsAssets(): void
             background: #f8fafc;
         }
         .pay-method-option.active {
-            border-color: #002147;
+            border-color: #001440;
             background: #eff6ff;
         }
         .pay-method-option input[type="radio"] {
-            accent-color: #002147;
+            accent-color: #001440;
             width: 18px;
             height: 18px;
         }
@@ -612,7 +612,7 @@ function renderApplicationComponentsAssets(): void
             width: 38px;
             height: 38px;
             border-radius: 8px;
-            background: #002147;
+            background: #001440;
             color: #FFD700;
             display: flex;
             align-items: center;
@@ -697,7 +697,7 @@ function renderApplicationComponentsAssets(): void
             color: #166534;
         }
         .receipt-ready-badge {
-            background: #002147;
+            background: #001440;
             color: #FFD700;
             padding: 6px 14px;
             border-radius: 999px;
@@ -733,7 +733,7 @@ function renderApplicationComponentsAssets(): void
             border: 1px solid #cbd5e1;
             border-radius: 8px;
             font-size: 0.83rem;
-            color: #002147;
+            color: #001440;
             font-weight: 600;
         }
 

@@ -142,7 +142,7 @@ render_alert($message, $messageType);
             <div style="display: flex; align-items: center; justify-content: space-between;">
                 <div>
                     <div style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase;">Official School Sender</div>
-                    <div style="font-size: 16px; font-weight: 700; color: #002855; margin-top: 6px; word-break: break-all;">
+                    <div style="font-size: 16px; font-weight: 700; color: #001440; margin-top: 6px; word-break: break-all;">
                         <?php echo e($schoolEmail ?: 'mail@stbenedictsacademy.com.ng'); ?>
                     </div>
                     <div style="font-size: 12px; color: #16a34a; margin-top: 4px;">
@@ -159,7 +159,7 @@ render_alert($message, $messageType);
             <div style="display: flex; align-items: center; justify-content: space-between;">
                 <div>
                     <div style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase;">Mobile Envelope Sender</div>
-                    <div style="font-size: 15px; font-weight: 700; color: #002855; margin-top: 6px;">
+                    <div style="font-size: 15px; font-weight: 700; color: #001440; margin-top: 6px;">
                         <code>-f <?php echo e($schoolEmail); ?></code>
                     </div>
                     <div style="font-size: 12px; color: #16a34a; margin-top: 4px;">
@@ -176,7 +176,7 @@ render_alert($message, $messageType);
             <div style="display: flex; align-items: center; justify-content: space-between;">
                 <div>
                     <div style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase;">Student Official Emails</div>
-                    <div style="font-size: 20px; font-weight: 700; color: #002855; margin-top: 6px;">
+                    <div style="font-size: 20px; font-weight: 700; color: #001440; margin-top: 6px;">
                         <?php echo $studentsWithOfficialEmail; ?> / <?php echo $totalStudents; ?>
                     </div>
                     <div style="font-size: 12px; color: #64748b; margin-top: 4px;">
@@ -193,8 +193,8 @@ render_alert($message, $messageType);
     <!-- Live Test Section -->
     <div class="card" style="margin-bottom: 24px; border-radius: 10px; border: 1px solid #e2e8f0;">
         <div class="card-header" style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 16px 20px;">
-            <h3 style="margin: 0; font-size: 17px; color: #002855;">
-                <i class="fas fa-paper-plane" style="margin-right: 8px; color: #c41e3a;"></i> Test Live Email Delivery to Mobile Phone
+            <h3 style="margin: 0; font-size: 17px; color: #001440;">
+                <i class="fas fa-paper-plane" style="margin-right: 8px; color: #660033;"></i> Test Live Email Delivery to Mobile Phone
             </h3>
         </div>
         <div class="card-body" style="padding: 24px 20px;">
@@ -242,8 +242,8 @@ render_alert($message, $messageType);
     <!-- Student Official Emails Management -->
     <div class="card" style="border-radius: 10px; border: 1px solid #e2e8f0;">
         <div class="card-header" style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-            <h3 style="margin: 0; font-size: 17px; color: #002855;">
-                <i class="fas fa-user-graduate" style="margin-right: 8px; color: #002855;"></i> Student Official School Emails (@stbenedictsacademy.com.ng)
+            <h3 style="margin: 0; font-size: 17px; color: #001440;">
+                <i class="fas fa-user-graduate" style="margin-right: 8px; color: #001440;"></i> Student Official School Emails (@stbenedictsacademy.com.ng)
             </h3>
             <form method="POST" style="margin: 0;">
                 <?php echo csrf_field(); ?>
@@ -272,7 +272,7 @@ render_alert($message, $messageType);
                         <?php else: ?>
                             <?php foreach ($studentsList as $st): ?>
                                 <tr style="border-bottom: 1px solid #f1f5f9;">
-                                    <td style="padding: 12px 16px; font-weight: 600; color: #002855;">
+                                    <td style="padding: 12px 16px; font-weight: 600; color: #001440;">
                                         <?php echo e($st['first_name'] . ' ' . $st['last_name']); ?>
                                     </td>
                                     <td style="padding: 12px 16px;">
@@ -283,7 +283,7 @@ render_alert($message, $messageType);
                                     </td>
                                     <td style="padding: 12px 16px;">
                                         <?php if (!empty($st['official_email'])): ?>
-                                            <span style="color: #002855; font-weight: 600;"><?php echo e($st['official_email']); ?></span>
+                                            <span style="color: #001440; font-weight: 600;"><?php echo e($st['official_email']); ?></span>
                                         <?php else: ?>
                                             <span class="badge badge-warning" style="background:#fef3c7; color:#92400e; padding: 3px 8px; border-radius: 4px;">Pending</span>
                                         <?php endif; ?>

@@ -554,7 +554,7 @@ $students = $db->getRows(
                                 <input type="text" id="login_email_display_std" class="form-control" readonly
                                        value="<?php echo htmlspecialchars($student['email'] ?? ($student['official_email'] ?? '')); ?>"
                                        placeholder="Auto-generated official student email"
-                                       style="background: #f8fafc; font-weight: 600; color: #002855;">
+                                       style="background: #f8fafc; font-weight: 600; color: #001440;">
                                 <small class="form-text text-muted">The student or parent uses this email to log in.</small>
                             </div>
 

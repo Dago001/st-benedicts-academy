@@ -28,10 +28,10 @@ function render_report_card($studentId, $term, $year) {
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;margin:0;padding:16px;color:#1b2a41}
 .card{max-width:760px;margin:0 auto;background:#fff;border-radius:10px;padding:22px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
-h1{font-size:1.2rem;text-align:center;margin:0;color:#002855}.sub{text-align:center;color:#667;font-size:.85rem;margin:4px 0 14px}
+h1{font-size:1.2rem;text-align:center;margin:0;color:#001440}.sub{text-align:center;color:#667;font-size:.85rem;margin:4px 0 14px}
 .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin-bottom:14px;font-size:.92rem}.meta span{color:#667}
 .wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:420px}th,td{border:1px solid #d5dbe6;padding:8px;text-align:left}th{background:#eef2f9}.r{text-align:right}
-.actions{max-width:760px;margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap}.actions a,.actions button{padding:10px 16px;border-radius:8px;border:0;background:#002855;color:#fff;text-decoration:none;cursor:pointer;font-size:.95rem}.actions .alt{background:#6c757d}
+.actions{max-width:760px;margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap}.actions a,.actions button{padding:10px 16px;border-radius:8px;border:0;background:#001440;color:#fff;text-decoration:none;cursor:pointer;font-size:.95rem}.actions .alt{background:#6c757d}
 .sum{margin-top:14px;font-weight:600}.sig{display:flex;justify-content:space-between;gap:20px;margin-top:36px;font-size:.85rem;color:#667}.sig div{border-top:1px solid #99a;padding-top:4px;flex:1;text-align:center}
 @media(max-width:480px){.meta{grid-template-columns:1fr}}@media print{body{background:#fff;padding:0}.actions{display:none}.card{box-shadow:none}}
 </style></head><body>

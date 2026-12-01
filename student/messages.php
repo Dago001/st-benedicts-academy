@@ -181,8 +181,8 @@ define('ANNOUNCEMENT_UPLOAD_PATH', BASE_URL . '/uploads/announcements/');
 <style>
 /* Messages page specific styles */
 :root {
-    --navy: #002855;
-    --navy-light: #1a3a6e;
+    --navy: #001440;
+    --navy-light: #0d265c;
     --gold: #ffd700;
     --gold-light: #ffe44d;
     --success: #28a745;
@@ -458,7 +458,7 @@ define('ANNOUNCEMENT_UPLOAD_PATH', BASE_URL . '/uploads/announcements/');
     border-radius: 10px;
     padding: 25px;
     margin-bottom: 30px;
-    box-shadow: 0 10px 30px rgba(0,40,85,0.3);
+    box-shadow: 0 10px 30px rgba(0, 20, 64,0.3);
     position: relative;
     overflow: hidden;
 }
@@ -601,7 +601,7 @@ define('ANNOUNCEMENT_UPLOAD_PATH', BASE_URL . '/uploads/announcements/');
 }
 
 .priority-normal .priority-badge {
-    background: rgba(0, 40, 85, 0.1);
+    background: rgba(0, 20, 64, 0.1);
     color: var(--navy);
 }
 
@@ -934,8 +934,8 @@ define('ANNOUNCEMENT_UPLOAD_PATH', BASE_URL . '/uploads/announcements/');
         <!-- Summary Cards -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(0,40,85,0.1);">
-                    <i class="fas fa-bullhorn" style="color: #002855;"></i>
+                <div class="stat-icon" style="background: rgba(0, 20, 64,0.1);">
+                    <i class="fas fa-bullhorn" style="color: #001440;"></i>
                 </div>
                 <div class="stat-content">
                     <h3><?php echo count($announcements); ?></h3>
@@ -1232,8 +1232,8 @@ function viewAnnouncement(id) {
         priorityColor = '#856404';
         priorityBg = 'rgba(255,193,7,0.1)';
     } else if (announcement.priority === 'normal') {
-        priorityColor = '#002855';
-        priorityBg = 'rgba(0,40,85,0.1)';
+        priorityColor = '#001440';
+        priorityBg = 'rgba(0, 20, 64,0.1)';
     }
 
     // Format content

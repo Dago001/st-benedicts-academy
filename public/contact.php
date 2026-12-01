@@ -98,10 +98,10 @@ $businessHours = school_hours();
 <!-- Page-Specific Styles -->
 <style>
 :root {
-    --navy: #002855;
-    --navy-dark: #001a3a;
-    --red: #c41e3a;
-    --red-dark: #a01830;
+    --navy: #001440;
+    --navy-dark: #000c29;
+    --red: #660033;
+    --red-dark: #4d0026;
     --gold: #ffd700;
     --white: #ffffff;
     --light-gray: #f8f9fa;

@@ -164,7 +164,7 @@ for ($m = 1; $m <= 12; $m++) {
     font-size: 28px;
     font-weight: 700;
     margin: 0;
-    color: #002855;
+    color: #001440;
     line-height: 1.2;
 }
 
@@ -234,7 +234,7 @@ for ($m = 1; $m <= 12; $m++) {
     z-index: 2;
     font-size: 2.5rem;
     font-weight: 700;
-    color: #002855;
+    color: #001440;
     text-align: center;
     line-height: 1.2;
 }
@@ -316,7 +316,7 @@ for ($m = 1; $m <= 12; $m++) {
 }
 
 .data-table th {
-    background: #002855;
+    background: #001440;
     color: white;
     padding: 12px;
     text-align: left;
@@ -348,7 +348,7 @@ for ($m = 1; $m <= 12; $m++) {
     display: block;
     margin-bottom: 5px;
     font-weight: 500;
-    color: #002855;
+    color: #001440;
 }
 
 .form-control {
@@ -387,7 +387,7 @@ for ($m = 1; $m <= 12; $m++) {
 .card-header h3 {
     margin: 0;
     font-size: 18px;
-    color: #002855;
+    color: #001440;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -440,12 +440,12 @@ for ($m = 1; $m <= 12; $m++) {
 
 .user-info i {
     font-size: 2rem;
-    color: #002855;
+    color: #001440;
 }
 
 .user-info span {
     font-weight: 600;
-    color: #002855;
+    color: #001440;
 }
 
 .user-info small {
@@ -467,7 +467,7 @@ for ($m = 1; $m <= 12; $m++) {
 .dashboard-header h1 {
     margin: 0;
     font-size: 28px;
-    color: #002855;
+    color: #001440;
 }
 
 /* Responsive */
@@ -523,8 +523,8 @@ for ($m = 1; $m <= 12; $m++) {
         <!-- Summary Cards -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(0,40,85,0.1);">
-                    <i class="fas fa-calendar" style="color: #002855;"></i>
+                <div class="stat-icon" style="background: rgba(0, 20, 64,0.1);">
+                    <i class="fas fa-calendar" style="color: #001440;"></i>
                 </div>
                 <div class="stat-content">
                     <h3><?php echo e($summary['total_days']); ?></h3>

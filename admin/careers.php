@@ -196,11 +196,11 @@ render_alert($message, $messageType);
     transition: all 0.2s ease;
 }
 .career-nav-tab:hover {
-    color: var(--navy, #002855);
+    color: var(--navy, #001440);
 }
 .career-nav-tab.active {
-    color: var(--navy, #002855);
-    border-bottom-color: var(--navy, #002855);
+    color: var(--navy, #001440);
+    border-bottom-color: var(--navy, #001440);
 }
 .career-nav-tab .badge {
     font-size: 0.75rem;
@@ -412,11 +412,11 @@ render_alert($message, $messageType);
 .btn-doc:hover {
     background: #f1f5f9;
     border-color: #94a3b8;
-    color: #002855;
+    color: #001440;
 }
 .btn-doc.primary {
-    background: #002855;
-    border-color: #002855;
+    background: #001440;
+    border-color: #001440;
     color: #ffffff;
 }
 .btn-doc.primary:hover {
@@ -692,7 +692,7 @@ render_alert($message, $messageType);
 <?php else: ?>
     <!-- ==================== VACANCIES TAB ==================== -->
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-        <h3 style="margin: 0; font-size: 1.3rem; font-weight: 800; color: #002855;">Published Vacancies</h3>
+        <h3 style="margin: 0; font-size: 1.3rem; font-weight: 800; color: #001440;">Published Vacancies</h3>
         <button type="button" class="btn btn-primary" id="openNewVacancyModalBtn">
             <i class="fas fa-plus-circle"></i> Post New Vacancy
         </button>

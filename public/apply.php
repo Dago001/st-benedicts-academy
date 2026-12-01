@@ -249,14 +249,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $name = e(trim($formData['parent_title'] . ' ' . $formData['parent_last_name']));
                 sendEmail($formData['parent_email'], 'Application & Official Receipt - ' . SCHOOL_NAME,
                     "<div style='font-family:Arial,sans-serif;max-width:600px;margin:0 auto'>"
-                    . "<h2 style='background:#002855;color:#fff;padding:16px;text-align:center'>Application &amp; Payment Receipt</h2>"
+                    . "<h2 style='background:#001440;color:#fff;padding:16px;text-align:center'>Application &amp; Payment Receipt</h2>"
                     . "<p>Dear $name,</p><p>Thank you for applying to <strong>" . e(SCHOOL_NAME) . "</strong>.</p>"
                     . "<ul><li><strong>Application number:</strong> " . e($appNumber) . "</li>"
                     . "<li><strong>Official Receipt:</strong> " . e($receiptNumber) . "</li>"
                     . "<li><strong>Payment Reference:</strong> " . e($formData['payment_reference']) . " (&#8358;" . number_format($amountPaid, 2) . ")</li>"
                     . "<li><strong>Child:</strong> " . e($formData['child_first_name'] . ' ' . $formData['child_last_name']) . "</li>"
                     . "<li><strong>Class:</strong> " . e($formData['class_applying']) . "</li></ul>"
-                    . "<p style='text-align:center;margin:20px 0'><a href='" . e($receiptUrl) . "' style='background:#002147;color:#ffd700;padding:12px 20px;text-decoration:none;border-radius:6px;font-weight:bold'>View &amp; Print Official Receipt</a></p>"
+                    . "<p style='text-align:center;margin:20px 0'><a href='" . e($receiptUrl) . "' style='background:#001440;color:#ffd700;padding:12px 20px;text-decoration:none;border-radius:6px;font-weight:bold'>View &amp; Print Official Receipt</a></p>"
                     . "<p>We will contact you within 3-5 working days to schedule an assessment. Questions? Call " . e(school_phone()) . ".</p>"
                     . "<p><strong>Admissions Office</strong><br>" . e(SCHOOL_NAME) . "</p></div>");
 
@@ -316,14 +316,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div style="text-align:center">
                 <?php if ($isSchoolPayment): ?>
                     <i class="fas fa-file-invoice" style="font-size:3.8rem; color:#d97706; margin-bottom:16px;"></i>
-                    <h3 style="color:#002147; font-size:1.45rem;">Application Registered &mdash; Official Application Slip Ready!</h3>
+                    <h3 style="color:#001440; font-size:1.45rem;">Application Registered &mdash; Official Application Slip Ready!</h3>
                     <p style="color:#475569; font-size:0.95rem;">Your admission application has been recorded. Please print your official application slip below and take it to the school admissions office to complete payment and validate your child's application.</p>
                     <div style="display:inline-flex; align-items:center; gap:6px; background:#fef3c7; color:#92400e; padding:6px 16px; border-radius:999px; font-weight:700; font-size:0.85rem; margin-bottom:16px;">
                         <i class="fas fa-clock"></i> Payment Pending &mdash; Pay at School Admissions Office
                     </div>
                 <?php else: ?>
                     <i class="fas fa-check-circle" style="font-size:3.8rem; color:#16a34a; margin-bottom:16px;"></i>
-                    <h3 style="color:#002147; font-size:1.45rem;">Application Submitted &amp; Fee Payment Verified!</h3>
+                    <h3 style="color:#001440; font-size:1.45rem;">Application Submitted &amp; Fee Payment Verified!</h3>
                     <p style="color:#475569; font-size:0.95rem;">Thank you! Your application and payment have been successfully verified.</p>
                     <div style="display:inline-flex; align-items:center; gap:6px; background:#dcfce7; color:#15803d; padding:6px 16px; border-radius:999px; font-weight:700; font-size:0.85rem; margin-bottom:16px;">
                         <i class="fas fa-shield-alt"></i> Official Receipt Issued
@@ -334,7 +334,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:16px; margin:18px 0; text-align:left;">
                     <div>
                         <div style="font-size:0.75rem; color:#64748b; text-transform:uppercase; font-weight:700;">Application Number</div>
-                        <div style="font-size:1.05rem; font-weight:800; color:#002147;"><?php echo e($applied['number']); ?></div>
+                        <div style="font-size:1.05rem; font-weight:800; color:#001440;"><?php echo e($applied['number']); ?></div>
                     </div>
                     <div>
                         <div style="font-size:0.75rem; color:#64748b; text-transform:uppercase; font-weight:700;">Document Ref / Receipt</div>
@@ -348,8 +348,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <?php if ($isSchoolPayment): ?>
                 <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:12px; padding:18px 20px; text-align:left; margin:18px 0;">
-                    <div style="font-weight:800; color:#002147; font-size:0.95rem; margin-bottom:8px;">
-                        <i class="fas fa-university" style="color:#c8102e;"></i> Next Steps to Complete Admission &amp; Validate Application:
+                    <div style="font-weight:800; color:#001440; font-size:0.95rem; margin-bottom:8px;">
+                        <i class="fas fa-university" style="color:#660033;"></i> Next Steps to Complete Admission &amp; Validate Application:
                     </div>
                     <ol style="margin:0; padding-left:20px; font-size:0.88rem; color:#334155; line-height:1.65;">
                         <li>Click <strong>Print Official Admission Application Slip</strong> below and print or save the PDF slip.</li>
@@ -365,7 +365,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
             <div style="margin-top: 26px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
                 <?php if (!empty($applied['receipt_url'])): ?>
-                <a href="<?php echo e($applied['receipt_url']); ?>" target="_blank" class="btn btn-primary" style="background:#002147; color:#FFD700; font-weight:700; padding:12px 24px;">
+                <a href="<?php echo e($applied['receipt_url']); ?>" target="_blank" class="btn btn-primary" style="background:#001440; color:#FFD700; font-weight:700; padding:12px 24px;">
                     <i class="fas fa-print"></i> <?php echo $isSchoolPayment ? 'Print Official Admission Application Slip (PDF)' : 'View &amp; Print Official Receipt'; ?>
                 </a>
                 <?php endif; ?>
@@ -792,7 +792,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 .passport-input-title {
     font-size: 1rem;
     font-weight: 700;
-    color: #002147;
+    color: #001440;
     margin-bottom: 4px;
     display: flex;
     align-items: center;
@@ -811,7 +811,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     flex-wrap: wrap;
 }
 .btn-passport-pick {
-    background: #002147;
+    background: #001440;
     color: #FFD700;
     padding: 8px 16px;
     border-radius: 8px;
@@ -825,7 +825,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     margin-bottom: 0;
 }
 .btn-passport-pick:hover {
-    background: #003366;
+    background: #001440;
     color: #ffffff;
 }
 .passport-hidden-input {
@@ -1007,17 +1007,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 .form-navigation .btn-primary {
-    background: #002147 !important;
-    border: 1.5px solid #002147 !important;
+    background: #001440 !important;
+    border: 1.5px solid #001440 !important;
     color: #ffffff !important;
 }
 
 .form-navigation .btn-primary:hover:not(:disabled) {
-    background: #003366 !important;
-    border-color: #003366 !important;
+    background: #001440 !important;
+    border-color: #001440 !important;
     color: #ffffff !important;
     transform: translateY(-1px) !important;
-    box-shadow: 0 4px 10px rgba(0, 33, 71, 0.25) !important;
+    box-shadow: 0 4px 10px rgba(0, 20, 64, 0.25) !important;
 }
 
 .form-navigation .btn-success {
@@ -1152,7 +1152,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     liveImg.src = e.target.result;
                     liveImg.style.display = 'block';
                     placeholder.style.display = 'none';
-                    avatarBox.style.border = '2px solid #002147';
+                    avatarBox.style.border = '2px solid #001440';
                     filenameLabel.textContent = file.name + ' (' + Math.round(file.size / 1024) + ' KB)';
                     clearBtn.style.display = 'inline-block';
 

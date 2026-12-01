@@ -23,10 +23,10 @@ function render_receipt_page($paymentId) {
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;margin:0;padding:16px;color:#1b2a41}
 .receipt{max-width:640px;margin:0 auto;background:#fff;border-radius:10px;padding:24px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
-.receipt h1{font-size:1.15rem;margin:0;color:#002855;text-align:center}.receipt .sub{text-align:center;color:#667;font-size:.85rem;margin:4px 0 16px}
+.receipt h1{font-size:1.15rem;margin:0;color:#001440;text-align:center}.receipt .sub{text-align:center;color:#667;font-size:.85rem;margin:4px 0 16px}
 table{width:100%;border-collapse:collapse}td{padding:9px 4px;border-bottom:1px solid #eee;vertical-align:top}td:first-child{color:#667;width:42%}
 .amount{font-size:1.4rem;font-weight:700;color:#198754}.status{display:inline-block;padding:2px 10px;border-radius:12px;background:#e8f5e9;color:#1b5e20;font-size:.85rem}
-.actions{max-width:640px;margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap}.actions a,.actions button{padding:10px 16px;border-radius:8px;border:0;background:#002855;color:#fff;text-decoration:none;font-size:.95rem;cursor:pointer}
+.actions{max-width:640px;margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap}.actions a,.actions button{padding:10px 16px;border-radius:8px;border:0;background:#001440;color:#fff;text-decoration:none;font-size:.95rem;cursor:pointer}
 .actions .alt{background:#6c757d}.foot{text-align:center;color:#889;font-size:.8rem;margin-top:18px}
 @media print{body{background:#fff;padding:0}.actions{display:none}.receipt{box-shadow:none}}
 </style></head><body>

@@ -272,7 +272,7 @@ render_alert($message, $messageType);
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <div>
                     <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">System Administrators</div>
-                    <div style="font-size: 20px; font-weight: 800; color: #002855; margin-top: 3px;">
+                    <div style="font-size: 20px; font-weight: 800; color: #001440; margin-top: 3px;">
                         <?php echo count(array_filter($admins, function($a) { return $a['role'] === 'super_admin'; })); ?>
                     </div>
                     <div style="font-size: 11px; color: #b45309; margin-top: 3px;">
@@ -289,7 +289,7 @@ render_alert($message, $messageType);
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <div>
                     <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Administrators</div>
-                    <div style="font-size: 20px; font-weight: 800; color: #002855; margin-top: 3px;">
+                    <div style="font-size: 20px; font-weight: 800; color: #001440; margin-top: 3px;">
                         <?php echo count(array_filter($admins, function($a) { return $a['role'] === 'admin'; })); ?>
                     </div>
                     <div style="font-size: 11px; color: #0284c7; margin-top: 3px;">
@@ -306,7 +306,7 @@ render_alert($message, $messageType);
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <div>
                     <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Head Teachers & Leads</div>
-                    <div style="font-size: 20px; font-weight: 800; color: #002855; margin-top: 3px;">
+                    <div style="font-size: 20px; font-weight: 800; color: #001440; margin-top: 3px;">
                         <?php echo count(array_filter($admins, function($a) { return in_array($a['role'], ['head_teacher', 'supervisor'], true); })); ?>
                     </div>
                     <div style="font-size: 11px; color: #7c3aed; margin-top: 3px;">
@@ -323,8 +323,8 @@ render_alert($message, $messageType);
     <!-- Administrative Roster Table -->
     <div class="card" style="border-radius: 8px; border: 1px solid #e2e8f0;">
         <div class="card-header" style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-            <h3 style="margin: 0; font-size: 15px; color: #002855; font-weight: 700;">
-                <i class="fas fa-user-shield" style="margin-right: 8px; color: #c41e3a;"></i> Active Administrative Users & Permissions
+            <h3 style="margin: 0; font-size: 15px; color: #001440; font-weight: 700;">
+                <i class="fas fa-user-shield" style="margin-right: 8px; color: #660033;"></i> Active Administrative Users & Permissions
             </h3>
             <button type="button" class="btn btn-sm btn-primary" id="btnCreateAdminTable" onclick="openAddModal()" style="font-size: 12px; padding: 5px 12px; font-weight: 600;">
                 <i class="fas fa-plus"></i> Add Admin / System Administrator
@@ -350,7 +350,7 @@ render_alert($message, $messageType);
                         <?php else: ?>
                             <?php foreach ($admins as $u): ?>
                                 <tr style="border-bottom: 1px solid #f1f5f9;">
-                                    <td style="padding: 10px 14px; font-weight: 600; color: #002855;">
+                                    <td style="padding: 10px 14px; font-weight: 600; color: #001440;">
                                         <?php echo e($u['first_name'] . ' ' . $u['last_name']); ?>
                                         <?php if ((int)$u['id'] === $currentUserId): ?>
                                             <span style="font-size: 10px; background: #e0f2fe; color: #0369a1; padding: 2px 5px; border-radius: 4px; margin-left: 4px;">You</span>
@@ -447,7 +447,7 @@ render_alert($message, $messageType);
 <!-- Modal: Create / Edit Administrator -->
 <div id="adminModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" style="display: none;">
     <div class="modal-dialog" style="background: #ffffff; border-radius: 12px; max-width: 500px; width: 100%; max-height: calc(100vh - 40px); display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0, 20, 50, 0.4); overflow: hidden; margin: auto;">
-        <div class="modal-header" style="background: #002855; color: #ffffff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: none; flex-shrink: 0;">
+        <div class="modal-header" style="background: #001440; color: #ffffff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: none; flex-shrink: 0;">
             <h3 id="modalTitle" style="margin: 0; font-size: 15px; color: #ffffff; font-weight: 700;">Create Administrator</h3>
             <button type="button" class="modal-close" onclick="closeAdminModal()" aria-label="Close modal" style="background: transparent; border: none; color: #ffffff; font-size: 20px; cursor: pointer; padding: 2px 6px; line-height: 1;">&times;</button>
         </div>

@@ -35,7 +35,7 @@ render_alert($message, $messageType);
 
 <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom:24px;">
     <div class="stat-card">
-        <div class="stat-icon" style="background: rgba(0,33,71,0.1);"><i class="fas fa-users" style="color:#002147;"></i></div>
+        <div class="stat-icon" style="background: rgba(0, 20, 64,0.1);"><i class="fas fa-users" style="color:#001440;"></i></div>
         <div class="stat-content">
             <h3><?php echo $totalStaffCount; ?></h3>
             <p>Active Staff Members</p>

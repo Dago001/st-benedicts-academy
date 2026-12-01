@@ -186,7 +186,7 @@ class Mailer {
             <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin: 28px 0 20px 0; width: 100%;">
                 <tr>
                     <td align="center">
-                        <a href="' . htmlspecialchars($actionUrl) . '" target="_blank" style="background-color: #002855; border: 1px solid #001d3d; border-radius: 8px; color: #ffffff !important; display: inline-block; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; line-height: 48px; text-align: center; text-decoration: none; min-width: 200px; padding: 0 28px; box-shadow: 0 4px 6px -1px rgba(0, 40, 85, 0.2);">
+                        <a href="' . htmlspecialchars($actionUrl) . '" target="_blank" style="background-color: #001440; border: 1px solid #001d3d; border-radius: 8px; color: #ffffff !important; display: inline-block; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; line-height: 48px; text-align: center; text-decoration: none; min-width: 200px; padding: 0 28px; box-shadow: 0 4px 6px -1px rgba(0, 20, 64, 0.2);">
                             ' . htmlspecialchars($actionText) . ' &rarr;
                         </a>
                     </td>
@@ -222,7 +222,7 @@ body { margin: 0; padding: 0; width: 100% !important; background-color: #f1f5f9;
 <center style="width: 100%; background-color: #f1f5f9; padding: 24px 0;">
     <div style="max-width: 620px; margin: 0 auto;" class="email-container">
         <!-- School Banner Header -->
-        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background: linear-gradient(135deg, #002855 0%, #001938 100%); border-radius: 12px 12px 0 0; border-bottom: 3px solid #f59e0b;" class="email-header">
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background: linear-gradient(135deg, #001440 0%, #001938 100%); border-radius: 12px 12px 0 0; border-bottom: 3px solid #f59e0b;" class="email-header">
             <tr>
                 <td align="center" style="padding: 24px 20px;">
                     <img src="' . htmlspecialchars($logoUrl) . '" alt="St. Benedict\'s Academy" width="70" style="display: block; width: 70px; height: auto; margin-bottom: 12px; border-radius: 8px;" class="header-logo">
@@ -236,7 +236,7 @@ body { margin: 0; padding: 0; width: 100% !important; background-color: #f1f5f9;
         <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #ffffff; border-radius: 0 0 12px 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; border-top: none;">
             <tr>
                 <td style="padding: 32px 28px;" class="email-card">
-                    <h2 style="margin: 0 0 18px 0; color: #002855; font-size: 21px; font-weight: 700; line-height: 1.3;" class="content-title">' . htmlspecialchars($title) . '</h2>
+                    <h2 style="margin: 0 0 18px 0; color: #001440; font-size: 21px; font-weight: 700; line-height: 1.3;" class="content-title">' . htmlspecialchars($title) . '</h2>
                     <div style="font-size: 15px; line-height: 1.65; color: #334155;">
                         ' . $bodyHtml . '
                     </div>
@@ -250,8 +250,8 @@ body { margin: 0; padding: 0; width: 100% !important; background-color: #f1f5f9;
                     <p style="margin: 0 0 6px 0; font-weight: 600; color: #475569;">' . htmlspecialchars($schoolName) . '</p>
                     <p style="margin: 0 0 6px 0;">' . htmlspecialchars($schoolAddress) . '</p>
                     <p style="margin: 0 0 8px 0;">
-                        <span>&phone; <a href="tel:' . htmlspecialchars($schoolPhone) . '" style="color: #002855; text-decoration: none; font-weight: 600;">' . htmlspecialchars($schoolPhone) . '</a></span> &bull; 
-                        <span>&#9993; <a href="mailto:' . htmlspecialchars($schoolEmail) . '" style="color: #002855; text-decoration: none; font-weight: 600;">' . htmlspecialchars($schoolEmail) . '</a></span>
+                        <span>&phone; <a href="tel:' . htmlspecialchars($schoolPhone) . '" style="color: #001440; text-decoration: none; font-weight: 600;">' . htmlspecialchars($schoolPhone) . '</a></span> &bull; 
+                        <span>&#9993; <a href="mailto:' . htmlspecialchars($schoolEmail) . '" style="color: #001440; text-decoration: none; font-weight: 600;">' . htmlspecialchars($schoolEmail) . '</a></span>
                     </p>
                     <p style="margin: 0; font-size: 11px; color: #94a3b8;">
                         &copy; ' . $year . ' St. Benedict\'s Early Years British Academy. All rights reserved.

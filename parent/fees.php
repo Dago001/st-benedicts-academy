@@ -195,8 +195,8 @@ if ($selectedChildId) {
         <!-- Fee Summary Cards -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(0,40,85,0.1);">
-                    <i class="fas fa-calculator" style="color: #002855;"></i>
+                <div class="stat-icon" style="background: rgba(0, 20, 64,0.1);">
+                    <i class="fas fa-calculator" style="color: #001440;"></i>
                 </div>
                 <div class="stat-content">
                     <h3>₦<?php echo number_format($summary['total_fees'], 2); ?></h3>
@@ -342,7 +342,7 @@ if ($selectedChildId) {
 
         <!-- Pay Fees for Another Student / Ward (Benefactor & Community Support) -->
         <div class="card" id="payOtherStudentSection" style="margin-bottom:20px;">
-            <div class="card-header" style="background:#002147; color:#fff; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div class="card-header" style="background:#001440; color:#fff; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                 <h3 style="color:#FFD700; margin:0; font-size:1.1rem;">
                     <i class="fas fa-hand-holding-heart"></i> Pay School Fees for Another Student / Ward
                 </h3>
@@ -359,7 +359,7 @@ if ($selectedChildId) {
                                placeholder="Enter Student Admission Number (e.g. STB/2026/001)"
                                value="<?php echo htmlspecialchars($otherStudentQuery); ?>" required>
                     </div>
-                    <button type="submit" class="btn btn-primary" style="background:#002147; color:#FFD700; font-weight:700;">
+                    <button type="submit" class="btn btn-primary" style="background:#001440; color:#FFD700; font-weight:700;">
                         <i class="fas fa-search"></i> Look Up Student
                     </button>
                     <?php if ($otherStudentQuery !== ''): ?>
@@ -378,21 +378,21 @@ if ($selectedChildId) {
                         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px; border-bottom:1px solid #e2e8f0; padding-bottom:12px;">
                             <div>
                                 <span class="badge badge-success" style="font-size:0.75rem; text-transform:uppercase;"><i class="fas fa-check-circle"></i> Student Verified</span>
-                                <h4 style="color:#002147; margin:6px 0 2px; font-size:1.15rem;">
+                                <h4 style="color:#001440; margin:6px 0 2px; font-size:1.15rem;">
                                     <?php echo htmlspecialchars($otherStudent['first_name'] . ' ' . $otherStudent['last_name']); ?>
                                 </h4>
                                 <div style="font-size:0.85rem; color:#475569;">
-                                    Admission No: <strong style="color:#002147;"><?php echo htmlspecialchars($otherStudent['admission_number']); ?></strong> &bull;
+                                    Admission No: <strong style="color:#001440;"><?php echo htmlspecialchars($otherStudent['admission_number']); ?></strong> &bull;
                                     Class: <strong><?php echo htmlspecialchars($otherStudent['class_name'] . ' ' . $otherStudent['section']); ?></strong>
                                 </div>
                             </div>
                             <div style="text-align:right;">
                                 <span style="font-size:0.75rem; color:#64748b; text-transform:uppercase; font-weight:700;">Academic Session</span>
-                                <div style="font-size:1.05rem; font-weight:800; color:#002147;"><?php echo htmlspecialchars($selectedYear); ?></div>
+                                <div style="font-size:1.05rem; font-weight:800; color:#001440;"><?php echo htmlspecialchars($selectedYear); ?></div>
                             </div>
                         </div>
 
-                        <h5 style="color:#002147; margin-bottom:10px; font-size:0.95rem;">Applicable Fees for <?php echo htmlspecialchars($otherStudent['first_name']); ?>:</h5>
+                        <h5 style="color:#001440; margin-bottom:10px; font-size:0.95rem;">Applicable Fees for <?php echo htmlspecialchars($otherStudent['first_name']); ?>:</h5>
                         <?php if (!empty($otherStudentFees)): ?>
                             <table class="table table-sm" style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:16px;">
                                 <thead>
@@ -414,7 +414,7 @@ if ($selectedChildId) {
                                 <tfoot>
                                     <tr style="background:#f8fafc; font-weight:800;">
                                         <td colspan="2">Total Term Fees</td>
-                                        <td class="text-right" style="color:#002147; font-size:1.05rem;">₦<?php echo number_format($totalOther, 2); ?></td>
+                                        <td class="text-right" style="color:#001440; font-size:1.05rem;">₦<?php echo number_format($totalOther, 2); ?></td>
                                     </tr>
                                 </tfoot>
                             </table>
@@ -432,8 +432,8 @@ if ($selectedChildId) {
                             <div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:10px 14px; font-size:0.88rem; color:#0f172a;">
                                 <div><strong>Bank Name:</strong> <?php echo htmlspecialchars(school_bank_name()); ?></div>
                                 <div><strong>Account Name:</strong> St. Benedict's Early Years British Academy</div>
-                                <div><strong>Account Number:</strong> <span style="color:#c8102e; font-weight:800; font-size:1.05rem;"><?php echo htmlspecialchars(school_account_number()); ?></span></div>
-                                <div><strong>Payment Narration:</strong> <code style="color:#002147; font-weight:700;">FEE - <?php echo htmlspecialchars($otherStudent['admission_number']); ?> - <?php echo htmlspecialchars($parent['first_name'] . ' ' . $parent['last_name']); ?></code></div>
+                                <div><strong>Account Number:</strong> <span style="color:#660033; font-weight:800; font-size:1.05rem;"><?php echo htmlspecialchars(school_account_number()); ?></span></div>
+                                <div><strong>Payment Narration:</strong> <code style="color:#001440; font-weight:700;">FEE - <?php echo htmlspecialchars($otherStudent['admission_number']); ?> - <?php echo htmlspecialchars($parent['first_name'] . ' ' . $parent['last_name']); ?></code></div>
                             </div>
                             <p style="font-size:0.8rem; color:#64748b; margin:8px 0 0;">
                                 <i class="fas fa-info-circle"></i> Once payment is completed, the school bursary will automatically record your sponsorship payment under <?php echo htmlspecialchars($otherStudent['first_name']); ?>'s ledger and issue an official payment receipt.
@@ -455,7 +455,7 @@ if ($selectedChildId) {
                         <h5>Bank Transfer</h5>
                         <p><strong>Bank Name:</strong> <?php echo htmlspecialchars(school_bank_name()); ?></p>
                         <p><strong>Account Name:</strong> St. Benedict's Early Years British Academy</p>
-                        <p><strong>Account Number:</strong> <span style="color:#c8102e; font-weight:800; font-size:1.05rem;"><?php echo htmlspecialchars(school_account_number()); ?></span></p>
+                        <p><strong>Account Number:</strong> <span style="color:#660033; font-weight:800; font-size:1.05rem;"><?php echo htmlspecialchars(school_account_number()); ?></span></p>
                         <p><strong>Online Gateway:</strong> Paystack (Instant Card / Bank Transfer / USSD)</p>
                     </div>
                     <div class="col-md-6">

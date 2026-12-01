@@ -203,13 +203,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 sendEmail($parentEmail, 'Application & Official Receipt - ' . SCHOOL_NAME,
                     "<div style='font-family:Arial,sans-serif;max-width:600px;margin:0 auto'>"
-                    . "<h2 style='background:#002855;color:#fff;padding:16px;text-align:center'>Application &amp; Payment Receipt</h2>"
+                    . "<h2 style='background:#001440;color:#fff;padding:16px;text-align:center'>Application &amp; Payment Receipt</h2>"
                     . "<p>Dear <strong>" . e(trim($parentTitle . ' ' . $parentName)) . "</strong>,</p>"
                     . "<p>Thank you for applying to <strong>" . e(SCHOOL_NAME) . "</strong> for <strong>" . e($fullName) . "</strong> (" . e($class) . ").</p>"
                     . "<p style='font-size:18px;text-align:center;background:#ffd700;padding:12px'>Application No: <strong>" . e($appNumber) . "</strong> | Receipt No: <strong>" . e($receiptNumber) . "</strong></p>"
                     . "<p><strong>Payment Reference:</strong> " . e($paymentReference) . " (&#8358;" . number_format($amountPaid, 2) . ")</p>"
                     . "<p><strong>Documents received:</strong></p><ul>$docList</ul>"
-                    . "<p style='text-align:center;margin:20px 0'><a href='" . e($receiptUrl) . "' style='background:#002147;color:#ffd700;padding:12px 20px;text-decoration:none;border-radius:6px;font-weight:bold'>View &amp; Print Official Receipt</a></p>"
+                    . "<p style='text-align:center;margin:20px 0'><a href='" . e($receiptUrl) . "' style='background:#001440;color:#ffd700;padding:12px 20px;text-decoration:none;border-radius:6px;font-weight:bold'>View &amp; Print Official Receipt</a></p>"
                     . "<p>Questions? Call " . e(school_phone()) . ".</p><p><strong>Admissions Team</strong></p></div>");
                 sendEmail(school_email(), "New Admission Application - $appNumber ($receiptNumber)",
                     "<h2>New Admission Application</h2><p><strong>Number:</strong> " . e($appNumber) . " | <strong>Receipt:</strong> " . e($receiptNumber) . "</p><p><strong>Child:</strong> " . e($fullName)
@@ -444,7 +444,7 @@ if (empty($classes)) {
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    background: #002147;
+    background: #001440;
     color: #fff;
     padding: 14px 20px;
     border-radius: 12px;
@@ -462,7 +462,7 @@ if (empty($classes)) {
     align-items: center;
     gap: 8px;
     background: #FFD700;
-    color: #002147;
+    color: #001440;
     padding: 8px 16px;
     border-radius: 8px;
     font-weight: 700;
@@ -760,16 +760,16 @@ if (empty($classes)) {
         <?php if ($messageType === 'success'): ?>
         <div class="alert alert-success" style="display:block; text-align:center;">
             <i class="fas fa-check-circle" style="font-size:4rem;color:#16a34a;margin-bottom:16px"></i>
-            <h3 style="color:#002147; font-size:1.6rem; margin-bottom:10px;">Application &amp; Payment Completed!</h3>
+            <h3 style="color:#001440; font-size:1.6rem; margin-bottom:10px;">Application &amp; Payment Completed!</h3>
             <?php if ($applied): ?>
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:18px; margin:20px 0; text-align:left;">
                 <div>
                     <div style="font-size:0.75rem; color:#64748b; text-transform:uppercase; font-weight:700;">Application Number</div>
-                    <div style="font-size:1.1rem; font-weight:800; color:#c8102e;"><?php echo e($applied['number']); ?></div>
+                    <div style="font-size:1.1rem; font-weight:800; color:#660033;"><?php echo e($applied['number']); ?></div>
                 </div>
                 <div>
                     <div style="font-size:0.75rem; color:#64748b; text-transform:uppercase; font-weight:700;">Official Receipt No.</div>
-                    <div style="font-size:1.05rem; font-weight:800; color:#002147;"><?php echo e($applied['receipt']); ?></div>
+                    <div style="font-size:1.05rem; font-weight:800; color:#001440;"><?php echo e($applied['receipt']); ?></div>
                 </div>
                 <div>
                     <div style="font-size:0.75rem; color:#64748b; text-transform:uppercase; font-weight:700;">Payment Reference</div>
@@ -785,7 +785,7 @@ if (empty($classes)) {
 
             <div style="margin-top:24px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
                 <?php if (!empty($applied['receipt_url'])): ?>
-                <a href="<?php echo e($applied['receipt_url']); ?>" target="_blank" class="btn btn-primary" style="background:#002147; color:#FFD700;">
+                <a href="<?php echo e($applied['receipt_url']); ?>" target="_blank" class="btn btn-primary" style="background:#001440; color:#FFD700;">
                     <i class="fas fa-print"></i> View &amp; Print Official Receipt
                 </a>
                 <?php endif; ?>

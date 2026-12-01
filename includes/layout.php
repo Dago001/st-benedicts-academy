@@ -213,7 +213,7 @@ if (!function_exists('render_sidebar')) {
         <!-- Brand & System Header -->
         <div class="sidebar-brand-card">
             <a href="<?php echo BASE_URL . '/' . $baseRoleDir . '/dashboard'; ?>" class="sidebar-brand-inner">
-                <img src="<?php echo BASE_URL; ?>/assets/images/logo.png" alt="Logo" class="sidebar-school-crest">
+                <img src="<?php echo BASE_URL; ?>/assets/images/logo.png?v=39" alt="Logo" class="sidebar-school-crest">
                 <div class="sidebar-brand-text-block">
                     <span class="brand-school-title">ST. BENEDICT'S ACADEMY</span>
                     <span class="brand-system-sub">Early Years British Academy</span>

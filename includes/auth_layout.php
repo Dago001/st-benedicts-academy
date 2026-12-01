@@ -12,9 +12,9 @@ function auth_page_start($title) { ?>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/responsive.css">
     <style>
         body.auth-page { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 16px;
-            background: linear-gradient(135deg, rgba(0,40,85,.9), rgba(0,26,58,.95)), url('<?php echo BASE_URL; ?>/assets/images/background.png') center/cover fixed; }
+            background: linear-gradient(135deg, rgba(0, 20, 64,.9), rgba(0, 12, 41,.95)), url('<?php echo BASE_URL; ?>/assets/images/background.png') center/cover fixed; }
         .auth-card { background: #fff; width: 100%; max-width: 420px; border-radius: 12px; padding: 28px 22px; box-shadow: 0 20px 40px rgba(0,0,0,.3); }
-        .auth-card h1 { font-size: 1.35rem; color: #002855; margin: 0 0 6px; text-align: center; }
+        .auth-card h1 { font-size: 1.35rem; color: #001440; margin: 0 0 6px; text-align: center; }
         .auth-card p.sub { text-align: center; color: #666; margin: 0 0 20px; font-size: .95rem; }
         .auth-card .form-group { margin-bottom: 16px; }
         .auth-card label { display: block; margin-bottom: 6px; font-weight: 600; }

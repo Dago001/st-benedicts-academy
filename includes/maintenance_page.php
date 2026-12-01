@@ -11,7 +11,7 @@ $schoolMotto = function_exists('school_motto') ? school_motto() : 'Christo Duce,
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <meta name="theme-color" content="#002855">
+    <meta name="theme-color" content="#001440">
     <title>Maintenance in Progress - <?php echo e($schoolName); ?></title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="apple-touch-icon" sizes="180x180" href="<?php echo BASE_URL; ?>/assets/images/apple-touch-icon.png">
@@ -21,11 +21,11 @@ $schoolMotto = function_exists('school_motto') ? school_motto() : 'Christo Duce,
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/vendor/fontawesome/all.min.css">
     <style>
         :root {
-            --brand: #002855;
-            --brand-deep: #001a3a;
+            --brand: #001440;
+            --brand-deep: #000c29;
             --gold: #ffd700;
             --gold-alt: #ffd23f;
-            --red: #c41e3a;
+            --red: #660033;
         }
         *, *::before, *::after {
             box-sizing: border-box;
@@ -40,7 +40,7 @@ $schoolMotto = function_exists('school_motto') ? school_motto() : 'Christo Duce,
         }
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background: linear-gradient(160deg, #001633 0%, #002855 50%, #001a3a 100%);
+            background: linear-gradient(160deg, #001633 0%, #001440 50%, #000c29 100%);
             color: #ffffff;
             width: 100%;
             min-height: 100%;
@@ -80,7 +80,7 @@ $schoolMotto = function_exists('school_motto') ? school_motto() : 'Christo Duce,
             left: -120px;
             width: 380px;
             height: 380px;
-            background: radial-gradient(circle, rgba(196, 30, 58, 0.16) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(102, 0, 51, 0.16) 0%, transparent 70%);
             border-radius: 50%;
         }
         .maintenance-card {

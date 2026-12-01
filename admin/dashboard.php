@@ -256,8 +256,8 @@ if (!function_exists('timeAgo')) {
         <!-- Stats Cards -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(0, 40, 85, 0.1);">
-                    <i class="fas fa-user-graduate" style="color: #002855;"></i>
+                <div class="stat-icon" style="background: rgba(0, 20, 64, 0.1);">
+                    <i class="fas fa-user-graduate" style="color: #001440;"></i>
                 </div>
                 <div class="stat-content">
                     <h3><?php echo e($stats['total_students']); ?></h3>
@@ -266,8 +266,8 @@ if (!function_exists('timeAgo')) {
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(196, 30, 58, 0.1);">
-                    <i class="fas fa-chalkboard-teacher" style="color: #c41e3a;"></i>
+                <div class="stat-icon" style="background: rgba(102, 0, 51, 0.1);">
+                    <i class="fas fa-chalkboard-teacher" style="color: #660033;"></i>
                 </div>
                 <div class="stat-content">
                     <h3><?php echo e($stats['total_teachers']); ?></h3>
@@ -378,10 +378,10 @@ if (!function_exists('timeAgo')) {
 
         <!-- Class Distribution & Enrollment -->
         <?php if (!empty($classDistribution)): ?>
-        <div class="card mt-4 class-distribution-card" style="margin-top:24px; border:1px solid #e2e8f0; border-radius:14px; box-shadow:0 1px 4px rgba(0,33,71,0.06); background:#ffffff; overflow:hidden;">
+        <div class="card mt-4 class-distribution-card" style="margin-top:24px; border:1px solid #e2e8f0; border-radius:14px; box-shadow:0 1px 4px rgba(0, 20, 64,0.06); background:#ffffff; overflow:hidden;">
             <div class="card-header" style="padding:16px 20px; background:#f8fafc; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
                 <div style="display:flex; align-items:center; gap:12px;">
-                    <div style="width:38px; height:38px; border-radius:10px; background:rgba(0,33,71,0.08); color:#002147; display:flex; align-items:center; justify-content:center; font-size:17px;">
+                    <div style="width:38px; height:38px; border-radius:10px; background:rgba(0, 20, 64,0.08); color:#001440; display:flex; align-items:center; justify-content:center; font-size:17px;">
                         <i class="fas fa-chalkboard-teacher"></i>
                     </div>
                     <div>
@@ -413,7 +413,7 @@ if (!function_exists('timeAgo')) {
                     <div class="class-enrollment-card" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:16px; transition:all 0.2s ease; display:flex; flex-direction:column; gap:12px; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
                         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
                             <div style="display:flex; align-items:center; gap:8px;">
-                                <div style="width:34px; height:34px; border-radius:8px; background:rgba(0,40,85,0.06); color:#002855; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700;">
+                                <div style="width:34px; height:34px; border-radius:8px; background:rgba(0, 20, 64,0.06); color:#001440; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700;">
                                     <i class="fas fa-chalkboard"></i>
                                 </div>
                                 <div>
@@ -428,7 +428,7 @@ if (!function_exists('timeAgo')) {
                                 </div>
                             </div>
                             <div style="text-align:right;">
-                                <span style="font-size:1.15rem; font-weight:800; color:<?php echo $count > 0 ? '#002855' : '#64748b'; ?>; line-height:1;">
+                                <span style="font-size:1.15rem; font-weight:800; color:<?php echo $count > 0 ? '#001440' : '#64748b'; ?>; line-height:1;">
                                     <?php echo $count; ?>
                                 </span>
                                 <span style="font-size:0.75rem; color:#94a3b8; font-weight:600;">/ <?php echo $capacity; ?></span>
@@ -441,7 +441,7 @@ if (!function_exists('timeAgo')) {
                         <!-- Progress Bar (Zero-sliver on 0%) -->
                         <div style="width:100%; height:7px; background:#f1f5f9; border-radius:999px; overflow:hidden; position:relative;">
                             <?php if ($count > 0): ?>
-                            <div style="height:100%; width:<?php echo $pct; ?>%; background:linear-gradient(90deg, #002855, #2563eb); border-radius:999px; transition:width 0.4s ease;"></div>
+                            <div style="height:100%; width:<?php echo $pct; ?>%; background:linear-gradient(90deg, #001440, #2563eb); border-radius:999px; transition:width 0.4s ease;"></div>
                             <?php endif; ?>
                         </div>
 
@@ -472,10 +472,10 @@ if (!function_exists('timeAgo')) {
         <?php endif; ?>
 
         <!-- Recent Activities -->
-        <div class="recent-activities" style="margin-top: 24px; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 1px 4px rgba(0,33,71,0.06); padding: 22px 24px; background: #ffffff;">
+        <div class="recent-activities" style="margin-top: 24px; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 1px 4px rgba(0, 20, 64,0.06); padding: 22px 24px; background: #ffffff;">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9; flex-wrap: wrap; gap: 10px;">
                 <div style="display: flex; align-items: center; gap: 12px;">
-                    <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(0,33,71,0.08); color: #002147; display: flex; align-items: center; justify-content: center; font-size: 16px;">
+                    <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(0, 20, 64,0.08); color: #001440; display: flex; align-items: center; justify-content: center; font-size: 16px;">
                         <i class="fas fa-history"></i>
                     </div>
                     <div>
@@ -588,7 +588,7 @@ if (feeCtx) {
                 label: 'Fee Collection (₦)',
                 data: <?php echo json_encode(array_column($feeData, 'total'), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>,
                 backgroundColor: '#ffd700',
-                borderColor: '#002855',
+                borderColor: '#001440',
                 borderWidth: 1
             }]
         },
@@ -781,12 +781,12 @@ if (feeCtx) {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    box-shadow: 0 1px 3px rgba(0, 33, 71, 0.04);
+    box-shadow: 0 1px 3px rgba(0, 20, 64, 0.04);
 }
 
 .class-enrollment-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 33, 71, 0.08);
+    box-shadow: 0 6px 16px rgba(0, 20, 64, 0.08);
     border-color: #cbd5e1;
 }
 

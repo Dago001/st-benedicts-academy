@@ -152,8 +152,8 @@ $announcements = $db->getRows(
 <style>
 /* Teacher Dashboard Specific Styles */
 :root {
-    --navy: #002855;
-    --navy-light: #1a3a6e;
+    --navy: #001440;
+    --navy-light: #0d265c;
     --gold: #ffd700;
     --gold-light: #ffe44d;
     --success: #28a745;
@@ -737,8 +737,8 @@ $announcements = $db->getRows(
         <!-- Quick Stats -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(0, 40, 85, 0.1);">
-                    <i class="fas fa-school" style="color: #002855;"></i>
+                <div class="stat-icon" style="background: rgba(0, 20, 64, 0.1);">
+                    <i class="fas fa-school" style="color: #001440;"></i>
                 </div>
                 <div class="stat-content">
                     <h3><?php echo count($classes); ?></h3>
@@ -747,8 +747,8 @@ $announcements = $db->getRows(
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(196, 30, 58, 0.1);">
-                    <i class="fas fa-book" style="color: #c41e3a;"></i>
+                <div class="stat-icon" style="background: rgba(102, 0, 51, 0.1);">
+                    <i class="fas fa-book" style="color: #660033;"></i>
                 </div>
                 <div class="stat-content">
                     <h3><?php echo count($subjects); ?></h3>

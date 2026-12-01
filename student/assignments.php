@@ -209,13 +209,13 @@ $submissions = $db->getRows(
 .assignment-header h4 {
     margin: 0;
     font-size: 1.1rem;
-    color: #002855;
+    color: #001440;
     flex: 1;
 }
 
 .subject-badge {
     background: #ffd700;
-    color: #002855;
+    color: #001440;
     padding: 3px 10px;
     border-radius: 15px;
     font-size: 0.75rem;
@@ -264,7 +264,7 @@ $submissions = $db->getRows(
 }
 
 .assignment-attachment a {
-    color: #002855;
+    color: #001440;
     text-decoration: none;
 }
 
@@ -299,7 +299,7 @@ $submissions = $db->getRows(
 }
 
 .feedback strong {
-    color: #002855;
+    color: #001440;
     display: block;
     margin-bottom: 5px;
 }
@@ -387,7 +387,7 @@ $submissions = $db->getRows(
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: linear-gradient(135deg, #002855, #001a3a);
+    background: linear-gradient(135deg, #001440, #000c29);
     color: white;
     border-radius: 10px 10px 0 0;
 }
@@ -442,7 +442,7 @@ $submissions = $db->getRows(
     display: block;
     margin-bottom: 5px;
     font-weight: 500;
-    color: #002855;
+    color: #001440;
 }
 
 .form-control {
@@ -470,7 +470,7 @@ $submissions = $db->getRows(
 }
 
 .btn-primary {
-    background: #c41e3a;
+    background: #660033;
     color: white;
     border: none;
     padding: 8px 16px;
@@ -480,7 +480,7 @@ $submissions = $db->getRows(
 }
 
 .btn-primary:hover {
-    background: #a01830;
+    background: #4d0026;
     transform: translateY(-2px);
 }
 
@@ -573,7 +573,7 @@ $submissions = $db->getRows(
 .card-header h3 {
     margin: 0;
     font-size: 18px;
-    color: #002855;
+    color: #001440;
 }
 
 .card-body {
@@ -592,7 +592,7 @@ $submissions = $db->getRows(
 }
 
 .data-table th {
-    background: #002855;
+    background: #001440;
     color: white;
     padding: 12px;
     text-align: left;
@@ -621,12 +621,12 @@ $submissions = $db->getRows(
 
 .user-info i {
     font-size: 2rem;
-    color: #002855;
+    color: #001440;
 }
 
 .user-info span {
     font-weight: 600;
-    color: #002855;
+    color: #001440;
 }
 
 .user-info small {
@@ -648,7 +648,7 @@ $submissions = $db->getRows(
 .dashboard-header h1 {
     margin: 0;
     font-size: 28px;
-    color: #002855;
+    color: #001440;
 }
 
 /* Responsive */
@@ -726,7 +726,7 @@ $submissions = $db->getRows(
 
         <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 20px;">
             <div style="background: white; border-radius: 8px; padding: 15px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                <div style="font-size: 24px; font-weight: 700; color: #002855;"><?php echo count($assignments); ?></div>
+                <div style="font-size: 24px; font-weight: 700; color: #001440;"><?php echo count($assignments); ?></div>
                 <div style="color: #6c757d;">Total</div>
             </div>
             <div style="background: white; border-radius: 8px; padding: 15px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
@@ -955,7 +955,7 @@ $submissions = $db->getRows(
                 <input type="hidden" name="submit_assignment" value="1">
                 <input type="hidden" name="assignment_id" id="assignment_id">
 
-                <h4 id="assignment_title" style="color: #002855; margin-bottom: 15px;"></h4>
+                <h4 id="assignment_title" style="color: #001440; margin-bottom: 15px;"></h4>
 
                 <div class="form-group">
                     <label for="submission_text">Your Answer / Notes</label>

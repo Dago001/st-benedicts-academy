@@ -206,7 +206,7 @@ try {
         bottom: 0;
         left: 0;
         right: 0;
-        background: rgba(0, 40, 85, 0.95);
+        background: rgba(0, 20, 64, 0.95);
         backdrop-filter: blur(10px);
         padding: var(--spacing-md) 0;
         border-top: 3px solid var(--gold);
@@ -400,7 +400,7 @@ try {
     /* ===== CORE PILLARS SECTION (The St. Benedict's Advantage) ===== */
     .core-pillars-section {
         padding: 56px 0;
-        background: linear-gradient(135deg, var(--navy-light, #003366), var(--navy, #002147));
+        background: linear-gradient(135deg, var(--navy-light, #001440), var(--navy, #001440));
         color: var(--white);
         border-top: 3px solid var(--gold, #ffd700);
         border-bottom: 3px solid var(--gold, #ffd700);
@@ -969,13 +969,13 @@ try {
 
     @keyframes pulse {
         0% {
-            box-shadow: 0 0 0 0 rgba(196, 30, 58, 0.7);
+            box-shadow: 0 0 0 0 rgba(102, 0, 51, 0.7);
         }
         70% {
-            box-shadow: 0 0 0 15px rgba(196, 30, 58, 0);
+            box-shadow: 0 0 0 15px rgba(102, 0, 51, 0);
         }
         100% {
-            box-shadow: 0 0 0 0 rgba(196, 30, 58, 0);
+            box-shadow: 0 0 0 0 rgba(102, 0, 51, 0);
         }
     }
 
@@ -1220,13 +1220,13 @@ try {
 <section class="hero-section">
     <div class="hero-slider">
         <?php $heroSlides = cms_slides(); $gradients = [
-            'linear-gradient(135deg, rgba(0,40,85,0.85) 0%, rgba(196,30,58,0.85) 100%)',
-            'linear-gradient(135deg, rgba(196,30,58,0.85) 0%, rgba(255,215,0,0.85) 100%)',
-            'linear-gradient(135deg, rgba(255,215,0,0.85) 0%, rgba(0,40,85,0.85) 100%)']; ?>
+            'linear-gradient(135deg, rgba(0, 20, 64,0.85) 0%, rgba(102, 0, 51,0.85) 100%)',
+            'linear-gradient(135deg, rgba(102, 0, 51,0.85) 0%, rgba(255,215,0,0.85) 100%)',
+            'linear-gradient(135deg, rgba(255,215,0,0.85) 0%, rgba(0, 20, 64,0.85) 100%)']; ?>
         <?php foreach ($heroSlides as $i => $sl):
             $bg = $gradients[(int)$sl['grad'] % 3];
             if (!empty($sl['image']) && is_file(UPLOAD_PATH . 'site/' . basename($sl['image']))) {
-                $bg = 'linear-gradient(135deg, rgba(0,40,85,0.62) 0%, rgba(0,26,58,0.55) 100%), url(\'' . BASE_URL . '/uploads/site/' . rawurlencode(basename($sl['image'])) . '\') center/cover no-repeat';
+                $bg = 'linear-gradient(135deg, rgba(0, 20, 64,0.62) 0%, rgba(0, 12, 41,0.55) 100%), url(\'' . BASE_URL . '/uploads/site/' . rawurlencode(basename($sl['image'])) . '\') center/cover no-repeat';
             } ?>
         <div class="hero-slide<?php echo $i === 0 ? ' active' : ''; ?>" style="background: <?php echo e($bg); ?>;">
             <div class="container">

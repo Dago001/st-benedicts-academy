@@ -385,14 +385,14 @@
         bottom: 20px;
         right: 20px;
         z-index: 1040;
-        background: #002147;
+        background: #001440;
         color: #FFD700;
         border: none;
         border-radius: 999px;
         padding: 12px 20px;
         font-size: 0.95rem;
         font-weight: 700;
-        box-shadow: 0 8px 24px rgba(0, 33, 71, 0.4);
+        box-shadow: 0 8px 24px rgba(0, 20, 64, 0.4);
         align-items: center;
         gap: 8px;
         cursor: pointer;

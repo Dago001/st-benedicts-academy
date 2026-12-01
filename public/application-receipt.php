@@ -95,11 +95,11 @@ if ($application) {
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
-            background: #002147;
+            background: #001440;
             color: #fff;
             padding: 14px 22px;
             border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 33, 71, 0.15);
+            box-shadow: 0 10px 25px rgba(0, 20, 64, 0.15);
         }
         .receipt-toolbar a, .receipt-toolbar button {
             display: inline-flex;
@@ -121,7 +121,7 @@ if ($application) {
         .btn-back:hover { background: rgba(255, 255, 255, 0.22); }
         .btn-print {
             background: #FFD700;
-            color: #002147;
+            color: #001440;
             font-weight: 700;
         }
         .btn-print:hover { background: #facc15; transform: translateY(-1px); }
@@ -138,7 +138,7 @@ if ($application) {
         }
         .receipt-top-stripe {
             height: 8px;
-            background: linear-gradient(90deg, #002147 0%, #c8102e 50%, #FFD700 100%);
+            background: linear-gradient(90deg, #001440 0%, #660033 50%, #FFD700 100%);
         }
         .receipt-header {
             padding: 30px 36px 24px;
@@ -162,13 +162,13 @@ if ($application) {
         .school-brand h1 {
             font-family: 'Poppins', sans-serif;
             font-size: 1.25rem;
-            color: #002147;
+            color: #001440;
             line-height: 1.25;
             letter-spacing: -0.3px;
         }
         .school-brand .motto {
             font-size: 0.8rem;
-            color: #c8102e;
+            color: #660033;
             font-style: italic;
             font-weight: 600;
             margin-top: 2px;
@@ -183,7 +183,7 @@ if ($application) {
         }
         .receipt-title-pill {
             display: inline-block;
-            background: #002147;
+            background: #001440;
             color: #FFD700;
             padding: 6px 14px;
             border-radius: 6px;
@@ -250,7 +250,7 @@ if ($application) {
         .meta-item .val {
             font-size: 0.95rem;
             font-weight: 700;
-            color: #002147;
+            color: #001440;
             margin-top: 3px;
             word-break: break-word;
         }
@@ -260,7 +260,7 @@ if ($application) {
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.8px;
-            color: #002147;
+            color: #001440;
             padding-bottom: 8px;
             border-bottom: 2px solid #e2e8f0;
             margin-bottom: 14px;
@@ -269,7 +269,7 @@ if ($application) {
             gap: 8px;
         }
         .section-heading i {
-            color: #c8102e;
+            color: #660033;
         }
 
         .info-grid-2 {
@@ -305,7 +305,7 @@ if ($application) {
             overflow: hidden;
         }
         .fee-table th {
-            background: #002147;
+            background: #001440;
             color: #ffffff;
             text-align: left;
             padding: 12px 16px;
@@ -322,7 +322,7 @@ if ($application) {
             background: #f8fafc;
             font-weight: 800;
             font-size: 1.05rem;
-            color: #002147;
+            color: #001440;
         }
 
         .docs-chips {
@@ -373,7 +373,7 @@ if ($application) {
             font-family: 'Georgia', serif;
             font-style: italic;
             font-size: 1.05rem;
-            color: #002147;
+            color: #001440;
             border-bottom: 1px solid #94a3b8;
             padding-bottom: 4px;
             margin-bottom: 4px;
@@ -396,7 +396,7 @@ if ($application) {
             box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
         }
         .lookup-card h2 {
-            color: #002147;
+            color: #001440;
             font-family: 'Poppins', sans-serif;
             margin-bottom: 8px;
         }
@@ -423,7 +423,7 @@ if ($application) {
         .btn-lookup {
             width: 100%;
             padding: 13px;
-            background: #002147;
+            background: #001440;
             color: #fff;
             border: none;
             border-radius: 8px;
@@ -431,7 +431,7 @@ if ($application) {
             font-size: 0.95rem;
             cursor: pointer;
         }
-        .btn-lookup:hover { background: #003366; }
+        .btn-lookup:hover { background: #001440; }
         .error-box {
             background: #fef2f2;
             border: 1px solid #fecaca;
@@ -536,7 +536,7 @@ if ($application) {
                     </div>
                     <div>
                         <div style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:700;">Direct Zenith Bank Deposit / Transfer</div>
-                        <div style="font-size:0.88rem; color:#0f172a; margin-top:2px;">Zenith Bank &bull; Acct: <strong style="color:#c8102e;">1310057496</strong><br>St. Benedict's Early Years British Academy</div>
+                        <div style="font-size:0.88rem; color:#0f172a; margin-top:2px;">Zenith Bank &bull; Acct: <strong style="color:#660033;">1310057496</strong><br>St. Benedict's Early Years British Academy</div>
                     </div>
                 </div>
             </div>
@@ -566,7 +566,7 @@ if ($application) {
                     <div class="section-heading"><i class="fas fa-user-graduate"></i> Candidate Details</div>
 
                     <div style="display:flex; align-items:center; gap:16px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid #e2e8f0;">
-                        <div style="width:74px; height:88px; border:2px solid #002147; border-radius:8px; overflow:hidden; background:#f8fafc; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <div style="width:74px; height:88px; border:2px solid #001440; border-radius:8px; overflow:hidden; background:#f8fafc; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                             <?php if ($photoBase64): ?>
                                 <img src="<?php echo $photoBase64; ?>" alt="Candidate Passport Photo" style="width:100%; height:100%; object-fit:cover;">
                             <?php else: ?>
@@ -574,7 +574,7 @@ if ($application) {
                             <?php endif; ?>
                         </div>
                         <div>
-                            <div style="font-size:1.05rem; font-weight:800; color:#002147;"><?php echo htmlspecialchars($application['child_full_name']); ?></div>
+                            <div style="font-size:1.05rem; font-weight:800; color:#001440;"><?php echo htmlspecialchars($application['child_full_name']); ?></div>
                             <div style="font-size:0.82rem; color:#475569; margin-top:2px;">
                                 Class: <strong><?php echo htmlspecialchars($application['class_applying']); ?></strong> &bull;
                                 <?php echo htmlspecialchars($application['gender']); ?>
@@ -664,7 +664,7 @@ if ($application) {
             </table>
 
             <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 16px; margin-bottom:24px; font-size:0.84rem; color:#334155; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-                <span><i class="fas fa-university" style="color:#002147;"></i> <strong>Official School Account:</strong> <?php echo htmlspecialchars(school_bank_name()); ?> &mdash; <strong><?php echo htmlspecialchars(school_account_number()); ?></strong> (<?php echo htmlspecialchars(school_account_name()); ?>)</span>
+                <span><i class="fas fa-university" style="color:#001440;"></i> <strong>Official School Account:</strong> <?php echo htmlspecialchars(school_bank_name()); ?> &mdash; <strong><?php echo htmlspecialchars(school_account_number()); ?></strong> (<?php echo htmlspecialchars(school_account_name()); ?>)</span>
                 <span><i class="fas fa-shield-alt" style="color:#16a34a;"></i> Gateway: <strong>Paystack / Bursary Verified</strong></span>
             </div>
 
@@ -710,7 +710,7 @@ if ($application) {
     </div>
 <?php else: ?>
     <div class="lookup-card">
-        <h2><i class="fas fa-receipt" style="color:#c8102e;"></i> Retrieve &amp; Print Receipt</h2>
+        <h2><i class="fas fa-receipt" style="color:#660033;"></i> Retrieve &amp; Print Receipt</h2>
         <p>Enter your Application Number or Receipt Number along with the Parent Email or Phone Number used during registration.</p>
 
         <?php if ($lookupError !== ''): ?>

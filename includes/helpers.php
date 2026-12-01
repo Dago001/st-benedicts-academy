@@ -226,7 +226,7 @@ if (!function_exists('send_account_welcome_email')) {
         $body = "<p>Dear <strong>" . e($fullName) . "</strong>,</p>"
               . "<p>Your official portal account as <strong>" . e($roleLabel) . "</strong> at St. Benedict's Early Years British Academy has been created.</p>"
               . "<div style='background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; margin: 20px 0;'>"
-              . "<h3 style='margin: 0 0 12px 0; font-size: 15px; color: #002855; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;'>Your Account Access Details</h3>"
+              . "<h3 style='margin: 0 0 12px 0; font-size: 15px; color: #001440; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;'>Your Account Access Details</h3>"
               . "<p style='margin: 6px 0;'><strong>Role:</strong> " . e($roleLabel) . "</p>"
               . "<p style='margin: 6px 0;'><strong>Username:</strong> <code style='background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:bold;'>" . e($user['username'] ?? $toEmail) . "</code></p>"
               . "<p style='margin: 6px 0;'><strong>Login Email:</strong> <code style='background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:bold;'>" . e($toEmail) . "</code></p>";
@@ -236,13 +236,13 @@ if (!function_exists('send_account_welcome_email')) {
         }
 
         $body .= "<p style='margin: 6px 0;'><strong>Temporary One-Time Password:</strong> <code style='background:#fffbeb; color:#92400e; padding:3px 8px; border:1px solid #fde68a; border-radius:4px; font-weight:bold; font-size:15px; letter-spacing:0.5px;'>" . e($plainPassword) . "</code></p>"
-              . "<p style='margin: 8px 0 0 0; font-size: 13px; color: #c41e3a;'><strong>Important:</strong> This is a temporary one-time password. For your security, please click the button below to sign in and set your permanent confidential password.</p>"
+              . "<p style='margin: 8px 0 0 0; font-size: 13px; color: #660033;'><strong>Important:</strong> This is a temporary one-time password. For your security, please click the button below to sign in and set your permanent confidential password.</p>"
               . "</div>"
               . "<p>You can activate your account and set your permanent password immediately by clicking the button below:</p>";
 
         $actionUrl = $resetUrl;
         $actionText = 'Activate & Set Your Password';
-        $footerNotes = "You can also sign in anytime on your smartphone or PC at <a href='" . e($loginUrl) . "' style='color:#002855;font-weight:600;'>" . e($loginUrl) . "</a> using your email and temporary password.";
+        $footerNotes = "You can also sign in anytime on your smartphone or PC at <a href='" . e($loginUrl) . "' style='color:#001440;font-weight:600;'>" . e($loginUrl) . "</a> using your email and temporary password.";
 
         $html = Mailer::formatTemplate($title, $body, $actionUrl, $actionText, $footerNotes);
         $sentPrimary = Mailer::send($toEmail, $subject, $html);
@@ -297,7 +297,7 @@ if (!function_exists('send_result_notification_email')) {
             $pBody = "<p>Dear <strong>" . e($parentName) . "</strong>,</p>"
                    . "<p>We are pleased to inform you that the official academic evaluation results for your child/ward, <strong>" . e($studentName) . "</strong>, have been approved and published for <strong>" . e($term) . " (" . e($academicYear) . ")</strong>.</p>"
                    . "<div style='background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin: 20px 0;'>"
-                   . "<h3 style='margin: 0 0 10px 0; font-size: 15px; color: #002855;'>Student Academic Summary</h3>"
+                   . "<h3 style='margin: 0 0 10px 0; font-size: 15px; color: #001440;'>Student Academic Summary</h3>"
                    . "<p style='margin: 4px 0;'><strong>Student Name:</strong> " . e($studentName) . "</p>"
                    . "<p style='margin: 4px 0;'><strong>Admission Number:</strong> " . e($admNo) . "</p>"
                    . "<p style='margin: 4px 0;'><strong>Class:</strong> " . e($className) . "</p>"

@@ -614,8 +614,8 @@ function getPaymentStatus($paid, $total) {
         <!-- Summary Cards -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(0,40,85,0.1);">
-                    <i class="fas fa-users" style="color: #002855;"></i>
+                <div class="stat-icon" style="background: rgba(0, 20, 64,0.1);">
+                    <i class="fas fa-users" style="color: #001440;"></i>
                 </div>
                 <div class="stat-content">
                     <h3><?php echo e($summary['total_students_with_payments']); ?></h3>
@@ -974,7 +974,7 @@ function getPaymentStatus($paid, $total) {
                     <div class="tab-pane" id="onlineAppPayments" role="tabpanel">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; background:#f8fafc; border:1px solid #e2e8f0; padding:14px 18px; border-radius:10px;">
                             <div>
-                                <strong><i class="fas fa-shield-alt" style="color:#002147;"></i> Paystack &amp; Official Zenith Bank (`<?php echo e(school_account_number()); ?>`) Verification</strong>
+                                <strong><i class="fas fa-shield-alt" style="color:#001440;"></i> Paystack &amp; Official Zenith Bank (`<?php echo e(school_account_number()); ?>`) Verification</strong>
                                 <div class="text-muted" style="font-size:0.84rem;">Verify any online application payment live against Paystack or approve direct bank transfers.</div>
                             </div>
                             <form method="POST" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -1300,7 +1300,7 @@ if (monthlyCtx) {
                     return $item['total'];
                 }, array_reverse($monthlyCollection)), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>,
                 backgroundColor: '#ffd700',
-                borderColor: '#002855',
+                borderColor: '#001440',
                 borderWidth: 1
             }]
         },

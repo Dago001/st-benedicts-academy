@@ -205,7 +205,7 @@ function getStatusBadge($paid, $total) {
     font-size: 28px;
     font-weight: 700;
     margin: 0;
-    color: #002855;
+    color: #001440;
     line-height: 1.2;
 }
 
@@ -275,7 +275,7 @@ function getStatusBadge($paid, $total) {
     z-index: 2;
     font-size: 2.5rem;
     font-weight: 700;
-    color: #002855;
+    color: #001440;
     text-align: center;
     line-height: 1.2;
 }
@@ -362,7 +362,7 @@ function getStatusBadge($paid, $total) {
 }
 
 .data-table th {
-    background: #002855;
+    background: #001440;
     color: white;
     padding: 12px;
     text-align: left;
@@ -382,7 +382,7 @@ function getStatusBadge($paid, $total) {
 .data-table tfoot td {
     background: #f8f9fa;
     font-weight: 700;
-    color: #002855;
+    color: #001440;
     border-top: 2px solid #dee2e6;
 }
 
@@ -402,7 +402,7 @@ function getStatusBadge($paid, $total) {
     display: block;
     margin-bottom: 5px;
     font-weight: 500;
-    color: #002855;
+    color: #001440;
 }
 
 .form-control {
@@ -441,7 +441,7 @@ function getStatusBadge($paid, $total) {
 .card-header h3 {
     margin: 0;
     font-size: 18px;
-    color: #002855;
+    color: #001440;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -504,12 +504,12 @@ function getStatusBadge($paid, $total) {
 
 .user-info i {
     font-size: 2rem;
-    color: #002855;
+    color: #001440;
 }
 
 .user-info span {
     font-weight: 600;
-    color: #002855;
+    color: #001440;
 }
 
 .user-info small {
@@ -531,7 +531,7 @@ function getStatusBadge($paid, $total) {
 .dashboard-header h1 {
     margin: 0;
     font-size: 28px;
-    color: #002855;
+    color: #001440;
 }
 
 /* Text colors */
@@ -576,7 +576,7 @@ function getStatusBadge($paid, $total) {
 
 /* Receipt link */
 .receipt-link {
-    color: #002855;
+    color: #001440;
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s ease;
@@ -645,8 +645,8 @@ function getStatusBadge($paid, $total) {
         <!-- Summary Cards -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(0,40,85,0.1);">
-                    <i class="fas fa-calculator" style="color: #002855;"></i>
+                <div class="stat-icon" style="background: rgba(0, 20, 64,0.1);">
+                    <i class="fas fa-calculator" style="color: #001440;"></i>
                 </div>
                 <div class="stat-content">
                     <h3>₦<?php echo number_format($totalFees, 2); ?></h3>

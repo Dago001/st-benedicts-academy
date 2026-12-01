@@ -400,7 +400,7 @@ if (!function_exists('generateParentId')) {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: linear-gradient(135deg, #002855, #001a3a);
+    background: linear-gradient(135deg, #001440, #000c29);
     color: white;
     border-radius: 10px 10px 0 0;
 }
@@ -463,7 +463,7 @@ if (!function_exists('generateParentId')) {
 
 .btn-icon:hover {
     background: #ffd700;
-    color: #002855;
+    color: #001440;
 }
 
 .btn-icon.text-danger:hover {
@@ -580,9 +580,9 @@ if (!function_exists('generateParentId')) {
 
 .page-link:hover,
 .page-link.active {
-    background: #002855;
+    background: #001440;
     color: white;
-    border-color: #002855;
+    border-color: #001440;
 }
 
 /* Form styles */
@@ -597,7 +597,7 @@ if (!function_exists('generateParentId')) {
     margin-top: 0;
     margin-bottom: 15px;
     font-size: 16px;
-    color: #002855;
+    color: #001440;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -622,7 +622,7 @@ if (!function_exists('generateParentId')) {
     display: block;
     margin-bottom: 5px;
     font-weight: 500;
-    color: #002855;
+    color: #001440;
 }
 
 .form-control {
@@ -871,7 +871,7 @@ textarea.form-control {
                                 <input type="text" id="login_email_display_parent" class="form-control" readonly
                                        value="<?php echo htmlspecialchars($parent['email'] ?? ''); ?>"
                                        placeholder="Synced with email entered above"
-                                       style="background: #f8fafc; font-weight: 600; color: #002855;">
+                                       style="background: #f8fafc; font-weight: 600; color: #001440;">
                                 <small class="form-text text-muted">This email is the parent's primary login credential.</small>
                             </div>
 
@@ -918,11 +918,11 @@ textarea.form-control {
         <!-- Stats Cards -->
         <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
             <div class="stat-card" style="background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 15px;">
-                <div class="stat-icon" style="width: 50px; height: 50px; border-radius: 10px; background: rgba(0,40,85,0.1); display: flex; align-items: center; justify-content: center; font-size: 24px; color: #002855;">
+                <div class="stat-icon" style="width: 50px; height: 50px; border-radius: 10px; background: rgba(0, 20, 64,0.1); display: flex; align-items: center; justify-content: center; font-size: 24px; color: #001440;">
                     <i class="fas fa-users"></i>
                 </div>
                 <div class="stat-content">
-                    <h3 style="font-size: 28px; font-weight: 700; margin: 0; color: #002855;"><?php echo e($totalParents); ?></h3>
+                    <h3 style="font-size: 28px; font-weight: 700; margin: 0; color: #001440;"><?php echo e($totalParents); ?></h3>
                     <p style="margin: 5px 0 0; color: #6c757d;">Active Parents</p>
                 </div>
             </div>

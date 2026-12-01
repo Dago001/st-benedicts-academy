@@ -144,7 +144,7 @@ if ($db) {
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 2px;
-    color: #c41e3a;
+    color: #660033;
     margin-bottom: 10px;
     font-weight: 600;
 }
@@ -152,12 +152,12 @@ if ($db) {
 .section-title {
     font-size: 2.5rem;
     margin-bottom: 20px;
-    color: #002855;
+    color: #001440;
     line-height: 1.2;
 }
 
 .text-highlight {
-    color: #c41e3a;
+    color: #660033;
     position: relative;
     display: inline-block;
 }
@@ -190,7 +190,7 @@ if ($db) {
 
 .overview-content .lead {
     font-size: 1.2rem;
-    color: #002855;
+    color: #001440;
     margin-bottom: 20px;
     font-weight: 500;
 }
@@ -198,7 +198,7 @@ if ($db) {
 /* Key Stages */
 .key-stages {
     padding: 60px 0;
-    background: linear-gradient(135deg, #002855 0%, #001a3a 100%);
+    background: linear-gradient(135deg, #001440 0%, #000c29 100%);
     color: white;
 }
 
@@ -224,7 +224,7 @@ if ($db) {
 .stage-age {
     display: inline-block;
     background: #ffd700;
-    color: #002855;
+    color: #001440;
     padding: 5px 15px;
     border-radius: 25px;
     font-weight: 600;
@@ -297,7 +297,7 @@ if ($db) {
     width: 70px;
     height: 70px;
     margin: 0 auto 20px;
-    background: linear-gradient(135deg, #002855, #c41e3a);
+    background: linear-gradient(135deg, #001440, #660033);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -309,7 +309,7 @@ if ($db) {
 .subject-card h3 {
     font-size: 1.1rem;
     margin-bottom: 10px;
-    color: #002855;
+    color: #001440;
 }
 
 .subject-card p {
@@ -348,7 +348,7 @@ if ($db) {
 }
 
 .approach-feature h4 {
-    color: #002855;
+    color: #001440;
     margin-bottom: 5px;
 }
 
@@ -389,7 +389,7 @@ if ($db) {
 
 .approach-quote p {
     font-style: italic;
-    color: #002855;
+    color: #001440;
     margin-bottom: 5px;
 }
 
@@ -411,7 +411,7 @@ if ($db) {
 }
 
 .assessment-card h2 {
-    color: #002855;
+    color: #001440;
     margin-bottom: 15px;
     font-size: 2rem;
 }
@@ -439,7 +439,7 @@ if ($db) {
 }
 
 .assessment-item h4 {
-    color: #002855;
+    color: #001440;
     margin-bottom: 10px;
 }
 

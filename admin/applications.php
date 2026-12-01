@@ -109,14 +109,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $receiptUrl = BASE_URL . '/public/application-receipt?app=' . urlencode($appNumber) . '&token=' . urlencode($appRow['receipt_token']);
                 sendEmail($appRow['parent_email'], 'Official Payment Receipt Confirmed - ' . SCHOOL_NAME,
                     "<div style='font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;border:1px solid #e2e8f0;border-radius:10px;'>"
-                    . "<h2 style='background:#002147;color:#FFD700;padding:16px;text-align:center;border-radius:6px;margin-top:0;'>Official Payment Receipt Confirmed</h2>"
+                    . "<h2 style='background:#001440;color:#FFD700;padding:16px;text-align:center;border-radius:6px;margin-top:0;'>Official Payment Receipt Confirmed</h2>"
                     . "<p>Dear " . e($appRow['parent_name']) . ",</p>"
                     . "<p>Your payment of <strong>&#8358;" . number_format($appRow['amount_paid'], 2) . "</strong> for admission application <strong>" . e($appNumber) . "</strong> has been confirmed by St. Benedict's Academy Bursary.</p>"
                     . "<ul><li><strong>Candidate:</strong> " . e($appRow['child_full_name']) . "</li>"
                     . "<li><strong>Class Applying For:</strong> " . e($appRow['class_applying']) . "</li>"
                     . "<li><strong>Receipt Number:</strong> " . e($rcpNo) . "</li>"
                     . "<li><strong>Payment Channel:</strong> " . e(ApplicationHelper::formatPaymentMethod($channel)) . "</li></ul>"
-                    . "<p style='text-align:center;margin:24px 0;'><a href='" . e($receiptUrl) . "' style='background:#002147;color:#FFD700;padding:12px 24px;text-decoration:none;border-radius:6px;font-weight:bold;'>View &amp; Print Official Receipt</a></p>"
+                    . "<p style='text-align:center;margin:24px 0;'><a href='" . e($receiptUrl) . "' style='background:#001440;color:#FFD700;padding:12px 24px;text-decoration:none;border-radius:6px;font-weight:bold;'>View &amp; Print Official Receipt</a></p>"
                     . "<p>Our admissions office will reach out regarding your child's teacher assessment interview schedule.</p>"
                     . "<p><strong>Admissions &amp; Bursary Office</strong><br>" . e(SCHOOL_NAME) . "</p></div>"
                 );
@@ -168,7 +168,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($decision === 'accepted') {
                 sendEmail($norm['parent_email'], 'Offer of Admission - ' . SCHOOL_NAME,
                     "<div style='font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:12px;'>"
-                    . "<h2 style='background:#002147;color:#FFD700;padding:16px;text-align:center;border-radius:6px;margin-top:0;'>Provisional Offer of Admission</h2>"
+                    . "<h2 style='background:#001440;color:#FFD700;padding:16px;text-align:center;border-radius:6px;margin-top:0;'>Provisional Offer of Admission</h2>"
                     . "<p>Dear " . e($norm['parent_name']) . ",</p>"
                     . "<p>We are delighted to inform you that following the entrance assessment and interview by our teaching faculty, <strong>" . e($norm['child_full_name']) . "</strong> has been offered admission into <strong>" . e($admittedClass) . "</strong> at " . e(SCHOOL_NAME) . " for the " . e($norm['academic_session']) . " academic session!</p>"
                     . "<div style='background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:14px;margin:18px 0;'>"
@@ -182,7 +182,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } elseif ($decision === 'rejected') {
                 sendEmail($norm['parent_email'], 'Admission Assessment Feedback - ' . SCHOOL_NAME,
                     "<div style='font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:12px;'>"
-                    . "<h2 style='background:#002147;color:#ffffff;padding:16px;text-align:center;border-radius:6px;margin-top:0;'>Admission Assessment Update</h2>"
+                    . "<h2 style='background:#001440;color:#ffffff;padding:16px;text-align:center;border-radius:6px;margin-top:0;'>Admission Assessment Update</h2>"
                     . "<p>Dear " . e($norm['parent_name']) . ",</p>"
                     . "<p>Thank you for giving us the privilege of meeting <strong>" . e($norm['child_full_name']) . "</strong> for the entrance assessment and teacher interview for <strong>" . e($norm['class_applying']) . "</strong>.</p>"
                     . "<p>Following careful evaluation by our early years / primary teachers, the candidate did not meet the specific academic / age developmental readiness criteria required for this class at this time.</p>"
@@ -340,12 +340,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Dispatch Parent Welcome & Login Credentials Email
             $loginUrl = BASE_URL . '/login';
             $pwMessage = $oneTimePassword
-                ? "<p><strong>One-Time Password:</strong> <code style='font-size:1.15rem;font-weight:bold;color:#002147;background:#f1f5f9;padding:4px 8px;border-radius:4px;'>{$oneTimePassword}</code> (You will be prompted to choose a new password upon first login).</p>"
+                ? "<p><strong>One-Time Password:</strong> <code style='font-size:1.15rem;font-weight:bold;color:#001440;background:#f1f5f9;padding:4px 8px;border-radius:4px;'>{$oneTimePassword}</code> (You will be prompted to choose a new password upon first login).</p>"
                 : "<p>Your account is active. You may use your existing parent portal password or click 'Forgot Password' on the login page.</p>";
 
             sendEmail($parentEmail, 'Parent Portal Access Credentials - ' . SCHOOL_NAME,
                 "<div style='font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:12px;'>"
-                . "<h2 style='background:#002147;color:#FFD700;padding:16px;text-align:center;border-radius:6px;margin-top:0;'>St. Benedict's Academy Parent Portal</h2>"
+                . "<h2 style='background:#001440;color:#FFD700;padding:16px;text-align:center;border-radius:6px;margin-top:0;'>St. Benedict's Academy Parent Portal</h2>"
                 . "<p>Dear " . e($norm['parent_name']) . ",</p>"
                 . "<p>Your official parent portal account for <strong>" . e(SCHOOL_NAME) . "</strong> has been created successfully.</p>"
                 . "<div style='background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:16px;margin:18px 0;'>"
@@ -353,13 +353,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 . "<p style='margin:0 0 8px;'><strong>Username:</strong> <code>{$username}</code></p>"
                 . $pwMessage
                 . "</div>"
-                . "<h4 style='color:#002147;margin-bottom:8px;'>What you can do on the Parent Portal:</h4>"
+                . "<h4 style='color:#001440;margin-bottom:8px;'>What you can do on the Parent Portal:</h4>"
                 . "<ul style='color:#334155;line-height:1.6;margin-top:0;'>"
                 . "<li><strong>Academic Report Cards:</strong> Check, review and print your child's terminal and annual report sheets.</li>"
                 . "<li><strong>Official Notifications:</strong> Receive real-time announcements, newsletters, and messages from school management.</li>"
                 . "<li><strong>School Fee Payments:</strong> View fee invoices and make secure online card/transfer payments for your children and other students/wards.</li>"
                 . "</ul>"
-                . "<p style='text-align:center;margin:24px 0;'><a href='{$loginUrl}' style='background:#002147;color:#FFD700;padding:12px 24px;text-decoration:none;border-radius:6px;font-weight:bold;'>Log In to Parent Portal</a></p>"
+                . "<p style='text-align:center;margin:24px 0;'><a href='{$loginUrl}' style='background:#001440;color:#FFD700;padding:12px 24px;text-decoration:none;border-radius:6px;font-weight:bold;'>Log In to Parent Portal</a></p>"
                 . "<p>Warm regards,<br><strong>School Administration</strong><br>" . e(SCHOOL_NAME) . "</p></div>"
             );
 
@@ -449,7 +449,7 @@ if ($credModal):
 <div class="credential-modal-backdrop" id="credModalBackdrop">
     <div class="credential-modal-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
-            <h3 style="color:#002147; margin:0; font-size:1.15rem;"><i class="fas fa-key" style="color:#FFD700;"></i> Parent Portal Login Created</h3>
+            <h3 style="color:#001440; margin:0; font-size:1.15rem;"><i class="fas fa-key" style="color:#FFD700;"></i> Parent Portal Login Created</h3>
             <button type="button" onclick="document.getElementById('credModalBackdrop').style.display='none'" style="background:none; border:none; font-size:1.2rem; cursor:pointer; color:#64748b;">&times;</button>
         </div>
         <p style="font-size:0.88rem; color:#475569; margin-bottom:14px;">The parent account has been created and credentials sent to <strong><?php echo e($credModal['email']); ?></strong>. You can also copy or dispatch directly to the parent via WhatsApp below:</p>
@@ -457,8 +457,8 @@ if ($credModal):
         <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px; margin-bottom:16px; font-size:0.9rem;">
             <div><strong>Parent:</strong> <?php echo e($credModal['parent_name']); ?></div>
             <div><strong>Student / Ward:</strong> <?php echo e($credModal['child_name']); ?> (<?php echo e($credModal['admission_no']); ?>)</div>
-            <div style="margin-top:6px;"><strong>Username:</strong> <code id="copyUsername" style="font-size:1rem; color:#002147; font-weight:700;"><?php echo e($credModal['username']); ?></code></div>
-            <div><strong>One-Time Password:</strong> <code id="copyPassword" style="font-size:1.1rem; color:#c8102e; font-weight:800;"><?php echo e($credModal['password']); ?></code></div>
+            <div style="margin-top:6px;"><strong>Username:</strong> <code id="copyUsername" style="font-size:1rem; color:#001440; font-weight:700;"><?php echo e($credModal['username']); ?></code></div>
+            <div><strong>One-Time Password:</strong> <code id="copyPassword" style="font-size:1.1rem; color:#660033; font-weight:800;"><?php echo e($credModal['password']); ?></code></div>
             <div><strong>Login URL:</strong> <a href="<?php echo e($credModal['login_url']); ?>" target="_blank"><?php echo e($credModal['login_url']); ?></a></div>
         </div>
 
@@ -507,7 +507,7 @@ if ($credModal):
 .payment-kpi-card .kpi-val {
     font-size: 1.5rem;
     font-weight: 800;
-    color: #002147;
+    color: #001440;
 }
 .payment-kpi-card .kpi-sub {
     font-size: 0.8rem;
@@ -515,7 +515,7 @@ if ($credModal):
     margin-top: 4px;
 }
 .verify-bar-card {
-    background: #002147;
+    background: #001440;
     color: #ffffff;
     border-radius: 12px;
     padding: 18px 22px;
@@ -550,7 +550,7 @@ if ($credModal):
 }
 .ledger-table th {
     background: #f8fafc;
-    color: #002147;
+    color: #001440;
     font-weight: 700;
     text-align: left;
     padding: 12px 14px;
@@ -654,7 +654,7 @@ if ($credModal):
     </div>
     <div class="payment-kpi-card">
         <div class="kpi-label"><i class="fas fa-university"></i> School Bank Account</div>
-        <div class="kpi-val" style="font-size:1.1rem; color:#002147; line-height:1.25;"><?php echo e(school_bank_name()); ?><br><span style="font-size:0.95rem; font-weight:600; color:#475569;"><?php echo e(school_account_number()); ?></span></div>
+        <div class="kpi-val" style="font-size:1.1rem; color:#001440; line-height:1.25;"><?php echo e(school_bank_name()); ?><br><span style="font-size:0.95rem; font-weight:600; color:#475569;"><?php echo e(school_account_number()); ?></span></div>
     </div>
 </div>
 
@@ -665,7 +665,7 @@ if ($credModal):
         <?php echo csrf_field(); ?>
         <input type="hidden" name="post_action" value="verify_paystack">
         <input type="text" name="payment_reference" placeholder="Enter Reference (e.g. PSTK-STB-2026...)" required>
-        <button type="submit" class="btn btn-primary" style="background:#FFD700; color:#002147; border:none; font-weight:700;">
+        <button type="submit" class="btn btn-primary" style="background:#FFD700; color:#001440; border:none; font-weight:700;">
             <i class="fas fa-sync-alt"></i> Verify
         </button>
     </form>
@@ -821,7 +821,7 @@ foreach ($sections as [$title, $kind, $rows]): ?>
                     <div style="width:40px; height:48px; border-radius:6px; background:#e2e8f0; display:flex; align-items:center; justify-content:center; color:#94a3b8;"><i class="fas fa-user"></i></div>
                 <?php endif; ?>
                 <div>
-                    <strong style="font-size:0.95rem; color:#002147;"><?php echo e($a['child']); ?></strong>
+                    <strong style="font-size:0.95rem; color:#001440;"><?php echo e($a['child']); ?></strong>
                     <div style="font-size:0.8rem; color:#475569;"><?php echo e($a['class_name']); ?> &bull; <?php echo e($a['application_number']); ?></div>
                 </div>
             </div>
@@ -921,8 +921,8 @@ foreach ($sections as [$title, $kind, $rows]): ?>
         </div>
         <!-- Teacher Interview Evaluation & Admissions Decision Form -->
         <div class="interview-decision-card">
-            <h4 style="color:#002147; margin:0 0 10px; font-size:0.95rem;">
-                <i class="fas fa-chalkboard-teacher" style="color:#c8102e;"></i> Teacher Interview Evaluation &amp; Admissions Decision (Accept / Reject)
+            <h4 style="color:#001440; margin:0 0 10px; font-size:0.95rem;">
+                <i class="fas fa-chalkboard-teacher" style="color:#660033;"></i> Teacher Interview Evaluation &amp; Admissions Decision (Accept / Reject)
             </h4>
             <form method="POST" style="margin-bottom:12px;">
                 <?php echo csrf_field(); ?>
@@ -968,7 +968,7 @@ foreach ($sections as [$title, $kind, $rows]): ?>
                     <div style="font-size:0.8rem; color:#64748b;">
                         <i class="fas fa-envelope"></i> Formal decision letter with teacher notes will be automatically emailed to <strong><?php echo e($a['parent_email']); ?></strong>.
                     </div>
-                    <button type="submit" class="btn btn-primary" style="background:#002147; color:#FFD700; font-weight:700;">
+                    <button type="submit" class="btn btn-primary" style="background:#001440; color:#FFD700; font-weight:700;">
                         <i class="fas fa-save"></i> Save Admissions Decision &amp; Notify Parent
                     </button>
                 </div>
@@ -977,7 +977,7 @@ foreach ($sections as [$title, $kind, $rows]): ?>
             <!-- Parent Portal Account Creation Section -->
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:10px; border-top:1px dashed #cbd5e1; margin-top:8px;">
                 <div>
-                    <strong style="font-size:0.88rem; color:#002147;"><i class="fas fa-user-shield"></i> Parent Portal Account:</strong>
+                    <strong style="font-size:0.88rem; color:#001440;"><i class="fas fa-user-shield"></i> Parent Portal Account:</strong>
                     <?php if (!empty($a['parent_user_id'])): ?>
                         <span class="badge badge-success"><i class="fas fa-check"></i> Account Created &amp; Active</span>
                     <?php else: ?>
@@ -991,7 +991,7 @@ foreach ($sections as [$title, $kind, $rows]): ?>
                         <input type="hidden" name="post_action" value="create_parent_login">
                         <input type="hidden" name="kind" value="<?php echo e($kind); ?>">
                         <input type="hidden" name="id" value="<?php echo (int)$a['id']; ?>">
-                        <button type="submit" class="btn btn-sm btn-primary" style="background:#002147; color:#fff;" onclick="return confirm('Create parent login credentials for <?php echo e(addslashes($a['parent_name'])); ?> and send credentials via email?')">
+                        <button type="submit" class="btn btn-sm btn-primary" style="background:#001440; color:#fff;" onclick="return confirm('Create parent login credentials for <?php echo e(addslashes($a['parent_name'])); ?> and send credentials via email?')">
                             <i class="fas fa-user-plus"></i> <?php echo !empty($a['parent_user_id']) ? 'Re-send Parent Credentials' : 'Create Parent Portal Login'; ?>
                         </button>
                     </form>

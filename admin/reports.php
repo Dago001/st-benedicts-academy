@@ -266,38 +266,38 @@ elseif ($reportType == 'class_list') {
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
             <?php if ($reportType == 'attendance'): ?>
             <div style="background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-                <h3 style="margin:0 0 10px 0; color:#002855;">Present</h3>
+                <h3 style="margin:0 0 10px 0; color:#001440;">Present</h3>
                 <p style="font-size:28px; font-weight:700; margin:0; color:#28a745;"><?php echo $summaryData['present'] ?? 0; ?></p>
             </div>
             <div style="background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-                <h3 style="margin:0 0 10px 0; color:#002855;">Absent</h3>
+                <h3 style="margin:0 0 10px 0; color:#001440;">Absent</h3>
                 <p style="font-size:28px; font-weight:700; margin:0; color:#dc3545;"><?php echo $summaryData['absent'] ?? 0; ?></p>
             </div>
             <div style="background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-                <h3 style="margin:0 0 10px 0; color:#002855;">Late</h3>
+                <h3 style="margin:0 0 10px 0; color:#001440;">Late</h3>
                 <p style="font-size:28px; font-weight:700; margin:0; color:#ffc107;"><?php echo $summaryData['late'] ?? 0; ?></p>
             </div>
             <div style="background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-                <h3 style="margin:0 0 10px 0; color:#002855;">Total</h3>
-                <p style="font-size:28px; font-weight:700; margin:0; color:#002855;"><?php echo $summaryData['total'] ?? 0; ?></p>
+                <h3 style="margin:0 0 10px 0; color:#001440;">Total</h3>
+                <p style="font-size:28px; font-weight:700; margin:0; color:#001440;"><?php echo $summaryData['total'] ?? 0; ?></p>
             </div>
             <?php endif; ?>
 
             <?php if ($reportType == 'financial' && isset($summaryData['total'])): ?>
             <div style="background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-                <h3 style="margin:0 0 10px 0; color:#002855;">Total Collected</h3>
+                <h3 style="margin:0 0 10px 0; color:#001440;">Total Collected</h3>
                 <p style="font-size:28px; font-weight:700; margin:0; color:#28a745;">₦<?php echo number_format($summaryData['total'], 2); ?></p>
             </div>
             <?php endif; ?>
 
             <?php if ($reportType == 'class_list'): ?>
             <div style="background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-                <h3 style="margin:0 0 10px 0; color:#002855;">Male</h3>
-                <p style="font-size:28px; font-weight:700; margin:0; color:#002855;"><?php echo $summaryData['male'] ?? 0; ?></p>
+                <h3 style="margin:0 0 10px 0; color:#001440;">Male</h3>
+                <p style="font-size:28px; font-weight:700; margin:0; color:#001440;"><?php echo $summaryData['male'] ?? 0; ?></p>
             </div>
             <div style="background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-                <h3 style="margin:0 0 10px 0; color:#002855;">Female</h3>
-                <p style="font-size:28px; font-weight:700; margin:0; color:#c41e3a;"><?php echo $summaryData['female'] ?? 0; ?></p>
+                <h3 style="margin:0 0 10px 0; color:#001440;">Female</h3>
+                <p style="font-size:28px; font-weight:700; margin:0; color:#660033;"><?php echo $summaryData['female'] ?? 0; ?></p>
             </div>
             <?php endif; ?>
         </div>

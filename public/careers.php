@@ -58,7 +58,7 @@ include __DIR__ . '/../includes/header.php';
 <style>
 /* ===== CAREERS HERO ===== */
 .careers-hero {
-    background: linear-gradient(135deg, var(--navy, #002855) 0%, #001733 100%);
+    background: linear-gradient(135deg, var(--navy, #001440) 0%, #000c29 100%);
     color: #ffffff;
     padding: 70px 0 60px;
     position: relative;
@@ -120,14 +120,14 @@ include __DIR__ . '/../includes/header.php';
 }
 .btn-gold {
     background: #ffd700;
-    color: #002855;
+    color: #001440;
     border: none;
     box-shadow: 0 4px 14px rgba(255, 215, 0, 0.35);
     transition: all 0.25s ease;
 }
 .btn-gold:hover {
     background: #e6c200;
-    color: #001733;
+    color: #000c29;
     transform: translateY(-2px);
 }
 .btn-outline-white {
@@ -138,7 +138,7 @@ include __DIR__ . '/../includes/header.php';
 }
 .btn-outline-white:hover {
     background: #ffffff;
-    color: #002855;
+    color: #001440;
     transform: translateY(-2px);
 }
 
@@ -164,15 +164,15 @@ include __DIR__ . '/../includes/header.php';
 }
 .benefit-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(0, 40, 85, 0.08);
+    box-shadow: 0 8px 20px rgba(0, 20, 64, 0.08);
 }
 .benefit-icon {
     width: 54px;
     height: 54px;
     margin: 0 auto 16px;
     border-radius: 50%;
-    background: rgba(0, 40, 85, 0.08);
-    color: var(--navy, #002855);
+    background: rgba(0, 20, 64, 0.08);
+    color: var(--navy, #001440);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -202,7 +202,7 @@ include __DIR__ . '/../includes/header.php';
 }
 .section-tag {
     display: inline-block;
-    color: var(--navy, #002855);
+    color: var(--navy, #001440);
     font-size: 0.8rem;
     font-weight: 800;
     letter-spacing: 0.15em;
@@ -269,7 +269,7 @@ include __DIR__ . '/../includes/header.php';
 }
 .vacancy-card:hover {
     border-color: #cbd5e1;
-    box-shadow: 0 8px 24px rgba(0, 40, 85, 0.08);
+    box-shadow: 0 8px 24px rgba(0, 20, 64, 0.08);
 }
 .vacancy-header {
     display: flex;
@@ -282,7 +282,7 @@ include __DIR__ . '/../includes/header.php';
     margin: 0 0 8px;
     font-size: 1.35rem;
     font-weight: 700;
-    color: var(--navy, #002855);
+    color: var(--navy, #001440);
 }
 .vacancy-meta-tags {
     display: flex;
@@ -379,7 +379,7 @@ include __DIR__ . '/../includes/header.php';
     overflow: hidden;
 }
 .app-form-header {
-    background: linear-gradient(135deg, var(--navy, #002855) 0%, #001733 100%);
+    background: linear-gradient(135deg, var(--navy, #001440) 0%, #000c29 100%);
     color: #ffffff;
     padding: 32px 36px;
 }
@@ -441,8 +441,8 @@ include __DIR__ . '/../includes/header.php';
 .form-group-field select:focus,
 .form-group-field textarea:focus {
     outline: none;
-    border-color: var(--navy, #002855);
-    box-shadow: 0 0 0 3px rgba(0, 40, 85, 0.12);
+    border-color: var(--navy, #001440);
+    box-shadow: 0 0 0 3px rgba(0, 20, 64, 0.12);
 }
 .form-group-field small.helper {
     display: block;
@@ -461,12 +461,12 @@ include __DIR__ . '/../includes/header.php';
     transition: all 0.2s ease;
 }
 .upload-box:hover {
-    border-color: var(--navy, #002855);
+    border-color: var(--navy, #001440);
     background: #f1f5f9;
 }
 .upload-box i {
     font-size: 1.8rem;
-    color: var(--navy, #002855);
+    color: var(--navy, #001440);
     margin-bottom: 6px;
 }
 .upload-box input[type="file"] {
@@ -502,7 +502,7 @@ include __DIR__ . '/../includes/header.php';
 .ref-pill-card {
     display: inline-block;
     background: #f1f5f9;
-    border: 2px dashed #002855;
+    border: 2px dashed #001440;
     padding: 12px 24px;
     border-radius: 12px;
     margin: 20px 0;
@@ -510,7 +510,7 @@ include __DIR__ . '/../includes/header.php';
 .ref-pill-card strong {
     font-size: 1.4rem;
     letter-spacing: 0.05em;
-    color: #002855;
+    color: #001440;
 }
 </style>
 

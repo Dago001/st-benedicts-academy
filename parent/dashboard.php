@@ -171,8 +171,8 @@ $announcements = $db->getRows(
         <!-- Quick Stats -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(0, 40, 85, 0.1);">
-                    <i class="fas fa-calendar-check" style="color: #002855;"></i>
+                <div class="stat-icon" style="background: rgba(0, 20, 64, 0.1);">
+                    <i class="fas fa-calendar-check" style="color: #001440;"></i>
                 </div>
                 <div class="stat-content">
                     <h3><?php
@@ -186,8 +186,8 @@ $announcements = $db->getRows(
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(196, 30, 58, 0.1);">
-                    <i class="fas fa-star" style="color: #c41e3a;"></i>
+                <div class="stat-icon" style="background: rgba(102, 0, 51, 0.1);">
+                    <i class="fas fa-star" style="color: #660033;"></i>
                 </div>
                 <div class="stat-content">
                     <h3><?php echo count($recentResults); ?></h3>

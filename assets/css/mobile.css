@@ -25,7 +25,7 @@ pre, code { white-space: pre-wrap; word-break: break-word; }
 /* ---- Accessibility helpers ------------------------------------------------ */
 .skip-link {
     position: absolute; left: -9999px; top: 0; z-index: 10000;
-    background: #ffd700; color: #002855; padding: 10px 16px; font-weight: 600; border-radius: 0 0 8px 0; text-decoration: none;
+    background: #ffd700; color: #001440; padding: 10px 16px; font-weight: 600; border-radius: 0 0 8px 0; text-decoration: none;
 }
 .skip-link:focus { left: 0; }
 :focus-visible { outline: 3px solid #ffd700; outline-offset: 2px; }
@@ -94,7 +94,7 @@ body .data-table, body .table { width: 100%; }
     body .sidebar-toggle-mobile {
         display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px;
         position: sticky; top: var(--header-height, 60px); z-index: 900;
-        background: #fff; color: #002855; border: 0; border-bottom: 1px solid #e3e8ef; border-radius: 0;
+        background: #fff; color: #001440; border: 0; border-bottom: 1px solid #e3e8ef; border-radius: 0;
         padding: 0 16px; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.05);
     }
     body .sidebar-toggle-mobile i { font-size: 1.15rem; }
@@ -153,7 +153,7 @@ body .data-table, body .table { width: 100%; }
         display: block !important;
         font-size: 1.35rem !important;
         font-weight: 800 !important;
-        color: var(--navy, #002147) !important;
+        color: var(--navy, #001440) !important;
         margin: 0 !important;
         text-align: left !important;
         line-height: 1.25 !important;
@@ -350,7 +350,7 @@ body .data-table, body .table { width: 100%; }
     body .mobile-menu-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; background: none; border: 0; color: #fff; font-size: 1.5rem; cursor: pointer; }
     body .nav-menu {
         display: none; position: absolute; top: var(--header-height, 60px); left: 0; right: 0;
-        background-color: var(--navy, #002855); flex-direction: column; align-items: stretch;
+        background-color: var(--navy, #001440); flex-direction: column; align-items: stretch;
         padding: 16px; gap: 4px; box-shadow: 0 12px 24px rgba(0,0,0,.25);
         max-height: calc(100vh - var(--header-height, 60px)); overflow-y: auto; -webkit-overflow-scrolling: touch;
     }

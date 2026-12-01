@@ -68,13 +68,13 @@ $csrf_token = Security::generateCSRFToken();
     <title>Login - <?php echo SITE_NAME; ?></title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/fonts.css">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/vendor/fontawesome/all.min.css">
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/style.css?v=38">
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/mobile.css?v=38">
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/style.css?v=39">
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/mobile.css?v=39">
     <?php if (function_exists('turnstile_script')) echo turnstile_script(); ?>
     <style>
         /* Page-specific styles - Compact & Balanced (Reduced height by 3 steps) */
         .login-page {
-            background: linear-gradient(135deg, rgba(0, 40, 85, 0.88) 0%, rgba(0, 26, 58, 0.92) 100%),
+            background: linear-gradient(135deg, rgba(0, 20, 64, 0.88) 0%, rgba(0, 12, 41, 0.92) 100%),
                         url('<?php echo BASE_URL; ?>/assets/images/background.png') center/cover no-repeat fixed;
             min-height: 100vh;
             display: flex;
@@ -116,7 +116,7 @@ $csrf_token = Security::generateCSRFToken();
         .login-header h1 {
             font-size: 1.15rem;
             font-weight: 800;
-            color: var(--navy, #002855);
+            color: var(--navy, #001440);
             margin: 0 0 3px;
             line-height: 1.25;
             letter-spacing: -0.01em;
@@ -138,7 +138,7 @@ $csrf_token = Security::generateCSRFToken();
             align-items: center;
             gap: 6px;
             margin-bottom: 4px;
-            color: var(--navy, #002855);
+            color: var(--navy, #001440);
             font-weight: 600;
             font-size: 0.82rem;
             line-height: 1.2;
@@ -175,8 +175,8 @@ $csrf_token = Security::generateCSRFToken();
 
         .login-form input:focus {
             outline: none;
-            border-color: var(--navy, #002855);
-            box-shadow: 0 0 0 3px rgba(0, 40, 85, 0.1);
+            border-color: var(--navy, #001440);
+            box-shadow: 0 0 0 3px rgba(0, 20, 64, 0.1);
             background-color: #ffffff;
         }
 
@@ -208,7 +208,7 @@ $csrf_token = Security::generateCSRFToken();
         }
 
         .toggle-password:hover {
-            color: var(--navy, #002855);
+            color: var(--navy, #001440);
         }
 
         .cf-turnstile-wrapper {
@@ -223,7 +223,7 @@ $csrf_token = Security::generateCSRFToken();
         }
 
         .btn-primary {
-            background-color: var(--red, #c41e3a);
+            background-color: var(--red, #660033);
             color: white;
             padding: 9px 16px;
             font-size: 0.92rem;
@@ -242,9 +242,9 @@ $csrf_token = Security::generateCSRFToken();
         }
 
         .btn-primary:hover {
-            background-color: #9b1429;
+            background-color: #4d0026;
             transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
+            box-shadow: 0 4px 12px rgba(102, 0, 51, 0.3);
         }
 
         .alert {
@@ -284,7 +284,7 @@ $csrf_token = Security::generateCSRFToken();
         }
 
         .login-footer a {
-            color: var(--navy, #002855);
+            color: var(--navy, #001440);
             text-decoration: none;
             transition: color 0.2s ease;
             display: inline-flex;
@@ -294,7 +294,7 @@ $csrf_token = Security::generateCSRFToken();
         }
 
         .login-footer a:hover {
-            color: var(--red, #c41e3a);
+            color: var(--red, #660033);
         }
 
         @keyframes fadeInUp {
@@ -338,7 +338,7 @@ $csrf_token = Security::generateCSRFToken();
     <div class="login-container">
         <div class="login-box">
             <div class="login-header">
-                <img src="<?php echo BASE_URL; ?>/assets/images/logo.png" alt="School Logo" class="login-logo">
+                <img src="<?php echo BASE_URL; ?>/assets/images/logo.png?v=39" alt="School Logo" class="login-logo">
                 <h1><?php echo SITE_NAME; ?></h1>
                 <p>Please sign in to continue</p>
             </div>

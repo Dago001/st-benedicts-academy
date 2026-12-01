@@ -121,7 +121,7 @@ render_alert($message, $messageType);
                             <span style="width: 8px; height: 8px; border-radius: 50%; background: <?php echo $isLive ? '#28a745' : '#dc3545'; ?>;"></span>
                             <?php echo $isLive ? 'Website is Online (Normal)' : 'Maintenance Mode is Active'; ?>
                         </div>
-                        <h2 style="font-size: 1.4rem; margin: 4px 0 6px; color: var(--navy, #002855);">
+                        <h2 style="font-size: 1.4rem; margin: 4px 0 6px; color: var(--navy, #001440);">
                             <?php echo $isLive ? 'The public website is fully accessible' : 'Public frontend is temporarily locked'; ?>
                         </h2>
                         <p class="text-muted" style="margin: 0; font-size: 0.92rem;">
@@ -149,7 +149,7 @@ render_alert($message, $messageType);
         <!-- Customization Form Card -->
         <div class="card">
             <div class="card-header" style="display: flex; align-items: center; justify-content: space-between;">
-                <h3 style="margin: 0; font-size: 1.1rem; color: var(--navy, #002855);">
+                <h3 style="margin: 0; font-size: 1.1rem; color: var(--navy, #001440);">
                     <i class="fas fa-sliders-h" style="color: var(--gold-dark, #e6c200); margin-right: 8px;"></i>
                     Maintenance Screen Configuration
                 </h3>
@@ -164,7 +164,7 @@ render_alert($message, $messageType);
                         <label style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
                             <input type="checkbox" name="enabled" value="1" <?php echo !$isLive ? 'checked' : ''; ?> style="width: 20px; height: 20px; accent-color: #dc3545;">
                             <div>
-                                <strong style="font-size: 1rem; color: var(--navy, #002855);">Enable Maintenance Mode</strong>
+                                <strong style="font-size: 1rem; color: var(--navy, #001440);">Enable Maintenance Mode</strong>
                                 <p class="text-muted" style="margin: 2px 0 0; font-size: 0.85rem;">When checked, public visitors are redirected to the maintenance page.</p>
                             </div>
                         </label>
@@ -172,7 +172,7 @@ render_alert($message, $messageType);
 
                     <!-- Custom Title -->
                     <div class="form-group" style="margin-bottom: 18px;">
-                        <label for="title" style="font-weight: 600; color: var(--navy, #002855); margin-bottom: 6px; display: block;">
+                        <label for="title" style="font-weight: 600; color: var(--navy, #001440); margin-bottom: 6px; display: block;">
                             Headline Title
                         </label>
                         <input type="text" id="title" name="title" class="form-control"
@@ -183,7 +183,7 @@ render_alert($message, $messageType);
 
                     <!-- Custom Message -->
                     <div class="form-group" style="margin-bottom: 18px;">
-                        <label for="message" style="font-weight: 600; color: var(--navy, #002855); margin-bottom: 6px; display: block;">
+                        <label for="message" style="font-weight: 600; color: var(--navy, #001440); margin-bottom: 6px; display: block;">
                             Notice / Explanation Message
                         </label>
                         <textarea id="message" name="message" class="form-control" rows="4"
@@ -193,7 +193,7 @@ render_alert($message, $messageType);
 
                     <!-- Estimated Return Time -->
                     <div class="form-group" style="margin-bottom: 18px;">
-                        <label for="until" style="font-weight: 600; color: var(--navy, #002855); margin-bottom: 6px; display: block;">
+                        <label for="until" style="font-weight: 600; color: var(--navy, #001440); margin-bottom: 6px; display: block;">
                             Expected Completion Time (Optional)
                         </label>
                         <input type="text" id="until" name="until" class="form-control"
@@ -205,9 +205,9 @@ render_alert($message, $messageType);
                     <!-- Emergency Contacts Toggle -->
                     <div class="form-group" style="margin-bottom: 18px;">
                         <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
-                            <input type="checkbox" name="show_contact" value="1" <?php echo ($settings['show_contact'] ?? '1') === '1' ? 'checked' : ''; ?> style="width: 18px; height: 18px; accent-color: var(--navy, #002855);">
+                            <input type="checkbox" name="show_contact" value="1" <?php echo ($settings['show_contact'] ?? '1') === '1' ? 'checked' : ''; ?> style="width: 18px; height: 18px; accent-color: var(--navy, #001440);">
                             <div>
-                                <strong style="font-size: 0.92rem; color: var(--navy, #002855);">Show Emergency Contact Details</strong>
+                                <strong style="font-size: 0.92rem; color: var(--navy, #001440);">Show Emergency Contact Details</strong>
                                 <p class="text-muted" style="margin: 0; font-size: 0.82rem;">Displays quick telephone and email buttons on the maintenance page so parents can still reach the school.</p>
                             </div>
                         </label>
@@ -215,7 +215,7 @@ render_alert($message, $messageType);
 
                     <!-- IP Whitelist -->
                     <div class="form-group" style="margin-bottom: 24px;">
-                        <label for="whitelist" style="font-weight: 600; color: var(--navy, #002855); margin-bottom: 6px; display: block;">
+                        <label for="whitelist" style="font-weight: 600; color: var(--navy, #001440); margin-bottom: 6px; display: block;">
                             IP Address Whitelist (Optional)
                         </label>
                         <input type="text" id="whitelist" name="whitelist" class="form-control"
@@ -241,8 +241,8 @@ render_alert($message, $messageType);
     <div>
         <div class="card" style="margin-bottom: 24px;">
             <div class="card-header">
-                <h3 style="margin: 0; font-size: 1.05rem; color: var(--navy, #002855);">
-                    <i class="fas fa-info-circle" style="color: var(--navy, #002855); margin-right: 8px;"></i>
+                <h3 style="margin: 0; font-size: 1.05rem; color: var(--navy, #001440);">
+                    <i class="fas fa-info-circle" style="color: var(--navy, #001440); margin-right: 8px;"></i>
                     How Maintenance Mode Works
                 </h3>
             </div>
@@ -266,7 +266,7 @@ render_alert($message, $messageType);
 
         <div class="card">
             <div class="card-header">
-                <h3 style="margin: 0; font-size: 1.05rem; color: var(--navy, #002855);">
+                <h3 style="margin: 0; font-size: 1.05rem; color: var(--navy, #001440);">
                     <i class="fas fa-shield-alt" style="color: var(--gold-dark, #e6c200); margin-right: 8px;"></i>
                     Live Preview Shortcut
                 </h3>

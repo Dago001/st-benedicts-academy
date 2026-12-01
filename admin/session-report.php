@@ -55,7 +55,7 @@ render_alert($message, $messageType);
 <div class="card" style="margin-bottom:20px;">
     <div class="card-body form-inline" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
         <div>
-            <h3 style="margin:0; font-size:1.15rem; color:#002147;"><i class="fas fa-file-invoice" style="color:#f59e0b;"></i> Academic Session Overview (<?php echo e($session); ?>)</h3>
+            <h3 style="margin:0; font-size:1.15rem; color:#001440;"><i class="fas fa-file-invoice" style="color:#f59e0b;"></i> Academic Session Overview (<?php echo e($session); ?>)</h3>
             <span class="text-muted" style="font-size:0.85rem;">Consolidated institutional metrics and student analytics</span>
         </div>
         <div style="display:flex; gap:10px;">
@@ -68,7 +68,7 @@ render_alert($message, $messageType);
 
 <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom:24px;">
     <div class="stat-card">
-        <div class="stat-icon" style="background: rgba(0,33,71,0.1);"><i class="fas fa-user-graduate" style="color:#002147;"></i></div>
+        <div class="stat-icon" style="background: rgba(0, 20, 64,0.1);"><i class="fas fa-user-graduate" style="color:#001440;"></i></div>
         <div class="stat-content">
             <h3><?php echo $totalStudents; ?></h3>
             <p>Enrolled Students</p>

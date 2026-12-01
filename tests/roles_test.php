@@ -233,7 +233,7 @@ test('generate_student_official_email cleans hyphens and lowercase', $email2 ===
 $sampleTemplate = Mailer::formatTemplate('Results Published', '<p>Test content</p>', 'https://stbenedictsacademy.com.ng/login', 'Sign In');
 test('Mailer::formatTemplate produces responsive mobile email', strpos($sampleTemplate, '<meta name="viewport" content="width=device-width, initial-scale=1.0">') !== false);
 test('Mailer::formatTemplate contains school logo URL', strpos($sampleTemplate, 'assets/images/logo.png') !== false);
-test('Mailer::formatTemplate contains primary school color #002855', strpos($sampleTemplate, '#002855') !== false);
+test('Mailer::formatTemplate contains primary school color #001440', strpos($sampleTemplate, '#001440') !== false);
 test('Mailer::formatTemplate contains school email mail@stbenedictsacademy.com.ng', strpos($sampleTemplate, 'mail@stbenedictsacademy.com.ng') !== false);
 test('Mailer::formatTemplate includes call-to-action button', strpos($sampleTemplate, 'Sign In') !== false);
 

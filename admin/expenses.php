@@ -62,7 +62,7 @@ render_alert($message, $messageType);
         </div>
     </div>
     <div class="stat-card">
-        <div class="stat-icon" style="background: rgba(0,33,71,0.1);"><i class="fas fa-wallet" style="color:#002147;"></i></div>
+        <div class="stat-icon" style="background: rgba(0, 20, 64,0.1);"><i class="fas fa-wallet" style="color:#001440;"></i></div>
         <div class="stat-content">
             <h3>₦<?php echo number_format($totalExpenses, 2); ?></h3>
             <p>Total Cumulative Expenses</p>

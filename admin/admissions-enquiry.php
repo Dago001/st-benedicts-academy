@@ -99,7 +99,7 @@ render_alert($message, $messageType);
     margin: 0;
     font-size: 1.1rem;
     font-weight: 700;
-    color: #002147;
+    color: #001440;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -127,13 +127,13 @@ render_alert($message, $messageType);
     white-space: nowrap;
 }
 .enquiry-filter-pill:hover {
-    color: #002147;
+    color: #001440;
     background: rgba(255, 255, 255, 0.7);
 }
 .enquiry-filter-pill.active {
-    background: #c8102e;
+    background: #660033;
     color: #ffffff;
-    box-shadow: 0 1px 3px rgba(200, 16, 46, 0.25);
+    box-shadow: 0 1px 3px rgba(102, 0, 51, 0.25);
 }
 .enquiry-filter-pill .pill-count {
     display: inline-flex;

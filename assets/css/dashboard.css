@@ -10,7 +10,7 @@
 /* Sidebar */
 .dashboard-sidebar {
     width: 280px;
-    background: linear-gradient(180deg, var(--navy) 0%, #001a3a 100%);
+    background: linear-gradient(180deg, var(--navy) 0%, #000c29 100%);
     color: var(--white);
     position: fixed;
     height: 100vh;

@@ -480,7 +480,7 @@ if (!function_exists('generateEmployeeId')) {
                                 <input type="text" id="login_email_display" class="form-control" readonly
                                        value="<?php echo htmlspecialchars($teacher['email'] ?? ''); ?>"
                                        placeholder="Synced with email entered above"
-                                       style="background: #f8fafc; font-weight: 600; color: #002855;">
+                                       style="background: #f8fafc; font-weight: 600; color: #001440;">
                                 <small class="form-text text-muted">This official email is the teacher's login username.</small>
                             </div>
 

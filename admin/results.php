@@ -905,8 +905,8 @@ function getGradeClass($grade) {
         <!-- Summary Stats -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(0,40,85,0.1);">
-                    <i class="fas fa-chart-line" style="color: #002855;"></i>
+                <div class="stat-icon" style="background: rgba(0, 20, 64,0.1);">
+                    <i class="fas fa-chart-line" style="color: #001440;"></i>
                 </div>
                 <div class="stat-content">
                     <h3><?php echo count($results); ?></h3>

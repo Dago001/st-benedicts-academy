@@ -341,7 +341,7 @@ render_alert($message, $messageType);
     gap: 6px;
 }
 .btn-back-students {
-    background: #002147;
+    background: #001440;
     color: #ffffff;
     padding: 8px 16px;
     border-radius: 8px;
@@ -354,7 +354,7 @@ render_alert($message, $messageType);
     transition: background 0.2s;
 }
 .btn-back-students:hover {
-    background: #003366;
+    background: #001440;
     color: #FFD700;
 }
 
@@ -389,7 +389,7 @@ render_alert($message, $messageType);
 .adm-section-title {
     font-size: 1.05rem;
     font-weight: 700;
-    color: #002147;
+    color: #001440;
     margin: 0;
 }
 .adm-section-title small {
@@ -507,7 +507,7 @@ render_alert($message, $messageType);
 <div class="admission-form-wrapper">
     <div class="admission-top-bar">
         <div>
-            <h2 style="margin:0; font-size:1.35rem; color:#002147;">New Admission</h2>
+            <h2 style="margin:0; font-size:1.35rem; color:#001440;">New Admission</h2>
             <p class="adm-title-sub">Register a new student into the Academy database</p>
         </div>
         <div class="adm-top-actions">
@@ -787,7 +787,7 @@ render_alert($message, $messageType);
             <div class="adm-form-group" style="max-width: 400px;">
                 <label for="transport_fee">Transport Fee Amount (Yearly Total)</label>
                 <div style="display:flex; align-items:center; gap:8px;">
-                    <span style="font-size:1.1rem; font-weight:700; color:#002147;">&#8358;</span>
+                    <span style="font-size:1.1rem; font-weight:700; color:#001440;">&#8358;</span>
                     <input type="number" step="0.01" min="0" id="transport_fee" name="transport_fee" class="form-control" value="0.00">
                 </div>
                 <span class="adm-input-hint"><i class="fas fa-info-circle"></i> Enter the total transport fee for the full year (based on route). Enter 0 for no transport.</span>

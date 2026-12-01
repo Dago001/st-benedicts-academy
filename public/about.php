@@ -251,7 +251,7 @@ if (empty($leadership)) {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(0,40,85,0.3) 0%, rgba(196,30,58,0.3) 100%);
+    background: linear-gradient(135deg, rgba(0, 20, 64,0.3) 0%, rgba(102, 0, 51,0.3) 100%);
     z-index: 1;
     pointer-events: none;
 }

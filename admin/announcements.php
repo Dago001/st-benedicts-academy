@@ -336,13 +336,13 @@ $announcements = $db->getRows(
 }
 
 .badge.audience-students {
-    background: rgba(0, 40, 85, 0.1);
-    color: #002855;
+    background: rgba(0, 20, 64, 0.1);
+    color: #001440;
 }
 
 .badge.audience-teachers {
-    background: rgba(196, 30, 58, 0.1);
-    color: #c41e3a;
+    background: rgba(102, 0, 51, 0.1);
+    color: #660033;
 }
 
 .badge.audience-parents {
@@ -361,8 +361,8 @@ $announcements = $db->getRows(
 }
 
 .badge.priority-normal {
-    background: rgba(0, 40, 85, 0.1);
-    color: #002855;
+    background: rgba(0, 20, 64, 0.1);
+    color: #001440;
 }
 
 .badge.priority-high {

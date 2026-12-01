@@ -36,7 +36,7 @@
     font-size: 24px;
 }
 
-.stat-icon.primary { background: rgba(0, 40, 85, 0.1); color: var(--navy); }
+.stat-icon.primary { background: rgba(0, 20, 64, 0.1); color: var(--navy); }
 .stat-icon.success { background: rgba(40, 167, 69, 0.1); color: var(--success); }
 .stat-icon.warning { background: rgba(255, 193, 7, 0.1); color: var(--warning); }
 .stat-icon.danger { background: rgba(220, 53, 69, 0.1); color: var(--danger); }

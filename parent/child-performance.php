@@ -222,8 +222,8 @@ if ($selectedChildId) {
         <!-- Performance Summary Cards -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(0,40,85,0.1);">
-                    <i class="fas fa-book" style="color: #002855;"></i>
+                <div class="stat-icon" style="background: rgba(0, 20, 64,0.1);">
+                    <i class="fas fa-book" style="color: #001440;"></i>
                 </div>
                 <div class="stat-content">
                     <h3><?php echo $performanceSummary['total_subjects'] ?? 0; ?></h3>
@@ -387,7 +387,7 @@ new Chart(ctx1, {
                 return round(($r['score'] / $r['max_score']) * 100, 1);
             }, $results)); ?>,
             backgroundColor: '#ffd700',
-            borderColor: '#002855',
+            borderColor: '#001440',
             borderWidth: 1
         }]
     },

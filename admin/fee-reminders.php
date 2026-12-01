@@ -23,14 +23,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send_email_reminder']
     if ($pEmail !== '' && Security::validateEmail($pEmail)) {
         $subject = "Fee Reminder: {$childName} - " . SCHOOL_NAME;
         $body = "<div style='font-family:Arial,sans-serif; max-width:600px; margin:0 auto; padding:20px; border:1px solid #e2e8f0; border-radius:10px;'>"
-              . "<h2 style='color:#002147; border-bottom:2px solid #FFD700; padding-bottom:8px;'>St. Benedict's Early Years British Academy</h2>"
+              . "<h2 style='color:#001440; border-bottom:2px solid #FFD700; padding-bottom:8px;'>St. Benedict's Early Years British Academy</h2>"
               . "<p>Dear Parent / Guardian,</p>"
               . "<p>This is a gentle reminder regarding the outstanding school fee balance of <strong>₦" . number_format($amtDue, 2) . "</strong> for your ward, <strong>" . e($childName) . "</strong>.</p>"
               . "<div style='background:#f8fafc; padding:14px; border-radius:8px; margin:16px 0;'>"
               . "<strong>Official School Bank Account:</strong><br>"
               . "Bank: <strong>" . e(school_bank_name()) . "</strong><br>"
               . "Account Name: <strong>" . e(school_account_name()) . "</strong><br>"
-              . "Account Number: <strong style='color:#c8102e; font-size:1.1rem;'>" . e(school_account_number()) . "</strong>"
+              . "Account Number: <strong style='color:#660033; font-size:1.1rem;'>" . e(school_account_number()) . "</strong>"
               . "</div>"
               . "<p>Please send proof of transfer to our bursary or call <strong>" . e(school_phone()) . "</strong> for any assistance.</p>"
               . "<p>Warm regards,<br><strong>Bursary Office</strong><br>" . e(SCHOOL_NAME) . "</p>"

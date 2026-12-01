@@ -3,7 +3,7 @@
 // Expects config/config.php + config/security.php to be loaded by the page.
 require_once __DIR__ . '/layout.php';
 $currentPage = basename($_SERVER['PHP_SELF'], '.php');
-$assetVersion = '38';
+$assetVersion = '39';
 
 /** <link>/<script nonce="<?php echo CSP_NONCE; ?>"> only for assets that actually exist, so a missing file never causes a 404. */
 if (!function_exists('asset_exists')) {
@@ -31,7 +31,7 @@ if (function_exists('enforce_maintenance_mode')) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#002855">
+    <meta name="theme-color" content="#001440">
     <title><?php echo e(SITE_NAME); ?> - <?php echo e($pageTitle ?? 'Home'); ?></title>
 
     <meta name="description" content="<?php echo e($pageDescription ?? "ST. BENEDICT'S EARLY YEARS BRITISH ACADEMY - Providing quality British Early Years education in Enugu, Nigeria"); ?>">
@@ -44,9 +44,9 @@ if (function_exists('enforce_maintenance_mode')) {
     <meta name="robots" content="noindex, nofollow">
     <?php endif; ?>
 
-    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo BASE_URL; ?>/assets/images/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo BASE_URL; ?>/assets/images/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="<?php echo BASE_URL; ?>/assets/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo BASE_URL; ?>/assets/images/apple-touch-icon.png?v=<?php echo $assetVersion; ?>">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo BASE_URL; ?>/assets/images/favicon-32x32.png?v=<?php echo $assetVersion; ?>">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?php echo BASE_URL; ?>/assets/images/favicon-16x16.png?v=<?php echo $assetVersion; ?>">
     <link rel="manifest" href="<?php echo BASE_URL; ?>/assets/images/site.webmanifest">
 
     <link rel="preload" href="<?php echo BASE_URL; ?>/assets/vendor/fonts/inter-400-4516.woff2" as="font" type="font/woff2" crossorigin>
@@ -86,7 +86,7 @@ if (function_exists('enforce_maintenance_mode')) {
             <div class="stb-crest-spin-container">
                 <div class="stb-crest-aura"></div>
                 <div class="stb-crest-ring"></div>
-                <img src="<?php echo BASE_URL; ?>/assets/images/logo.png" alt="St. Benedict's Academy Crest" class="stb-crest-image">
+                <img src="<?php echo BASE_URL; ?>/assets/images/logo.png?v=<?php echo $assetVersion; ?>" alt="St. Benedict's Academy Crest" class="stb-crest-image">
             </div>
             <div class="stb-crest-text-wrap">
                 <div class="stb-preloader-school">ST. BENEDICT'S ACADEMY</div>
@@ -105,7 +105,7 @@ if (function_exists('enforce_maintenance_mode')) {
             <div class="nav-container">
                 <div class="logo">
                     <a href="<?php echo BASE_URL; ?>/">
-                        <img src="<?php echo BASE_URL; ?>/assets/images/logo.png" alt="<?php echo e(SITE_NAME); ?>">
+                        <img src="<?php echo BASE_URL; ?>/assets/images/logo.png?v=<?php echo $assetVersion; ?>" alt="<?php echo e(SITE_NAME); ?>">
                         <span class="school-name">ST. BENEDICT'S<br><small>Early Years British Academy</small></span>
                     </a>
                 </div>

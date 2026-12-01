@@ -7,12 +7,12 @@
 /* ===== CSS VARIABLES ===== */
 :root {
     /* Brand Colors */
-    --navy: #002855;
-    --navy-dark: #001a3a;
-    --navy-light: #1a3a6b;
-    --red: #c41e3a;
-    --red-dark: #a01830;
-    --red-light: #d4455e;
+    --navy: #001440;
+    --navy-dark: #000c29;
+    --navy-light: #0d265c;
+    --red: #660033;
+    --red-dark: #4d0026;
+    --red-light: #8a1c52;
     --gold: #ffd700;
     --gold-dark: #e6c200;
     --gold-light: #ffdf4d;
@@ -99,7 +99,7 @@
 
 /* Dark Mode Variables */
 body.dark-mode {
-    --navy: #1a3a6b;
+    --navy: #0d265c;
     --navy-dark: #0a1a3a;
     --navy-light: #2a4a7b;
     --white: #1a1a1a;
@@ -310,7 +310,7 @@ img {
 
 .btn:focus {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(0, 40, 85, 0.3);
+    box-shadow: 0 0 0 3px rgba(0, 20, 64, 0.3);
 }
 
 .btn:disabled {
@@ -1302,7 +1302,7 @@ textarea.form-control {
 
 .event-item:hover {
     transform: translateX(5px);
-    border-color: rgba(0, 40, 85, 0.12);
+    border-color: rgba(0, 20, 64, 0.12);
 }
 
 .event-date {
@@ -1652,7 +1652,7 @@ textarea.form-control {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(0,40,85,0.3) 0%, rgba(196,30,58,0.3) 100%);
+    background: linear-gradient(135deg, rgba(0, 20, 64,0.3) 0%, rgba(102, 0, 51,0.3) 100%);
     z-index: 1;
 }
 
@@ -2152,7 +2152,7 @@ textarea.form-control {
 .login-form input:focus {
     outline: none;
     border-color: var(--navy);
-    box-shadow: 0 0 0 3px rgba(0, 40, 85, 0.1);
+    box-shadow: 0 0 0 3px rgba(0, 20, 64, 0.1);
 }
 
 .login-footer {
@@ -3959,7 +3959,7 @@ textarea.form-control {
 .stb-preloader-backdrop {
     position: absolute !important;
     inset: 0 !important;
-    background: radial-gradient(circle at center, rgba(0, 40, 85, 0.94) 0%, rgba(0, 16, 38, 0.98) 100%) !important;
+    background: radial-gradient(circle at center, rgba(0, 20, 64, 0.94) 0%, rgba(0, 16, 38, 0.98) 100%) !important;
     backdrop-filter: blur(10px) !important;
     -webkit-backdrop-filter: blur(10px) !important;
 }

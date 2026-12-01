@@ -106,7 +106,7 @@ $performanceData = $db->getRows(
 <style>
 /* Results page specific styles */
 .summary-card {
-    background: linear-gradient(135deg, #002855 0%, #001a3a 100%);
+    background: linear-gradient(135deg, #001440 0%, #000c29 100%);
     color: white;
     border-radius: 10px;
     padding: 25px;
@@ -240,7 +240,7 @@ $performanceData = $db->getRows(
 
 .form-group label {
     font-size: 13px;
-    color: #002855;
+    color: #001440;
     font-weight: 500;
     margin-bottom: 5px;
 }
@@ -254,7 +254,7 @@ $performanceData = $db->getRows(
 
 .btn-accent {
     background: #ffd700;
-    color: #002855;
+    color: #001440;
     border: none;
     padding: 10px 20px;
     border-radius: 4px;
@@ -479,7 +479,7 @@ $performanceData = $db->getRows(
                         backgroundColor: 'rgba(255, 215, 0, 0.1)',
                         tension: 0.4,
                         fill: true,
-                        pointBackgroundColor: '#002855',
+                        pointBackgroundColor: '#001440',
                         pointBorderColor: '#fff',
                         pointBorderWidth: 2,
                         pointRadius: 5
@@ -537,7 +537,7 @@ $performanceData = $db->getRows(
                             return round(($r['score'] / $r['max_score']) * 100, 1);
                         }, $results)); ?>,
                         backgroundColor: '#ffd700',
-                        borderColor: '#002855',
+                        borderColor: '#001440',
                         borderWidth: 1
                     }]
                 },
