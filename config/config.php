@@ -153,4 +153,4 @@ define('SCHOOL_HOURS', [
     'Monday' => '8:00 AM - 4:00 PM', 'Tuesday' => '8:00 AM - 4:00 PM', 'Wednesday' => '8:00 AM - 4:00 PM',
     'Thursday' => '8:00 AM - 4:00 PM', 'Friday' => '8:00 AM - 2:00 PM', 'Saturday' => 'Closed', 'Sunday' => 'Closed',
 ]);
-define('SCHOOL_MOTTO', 'Christo Duce, Una Sapientia et Virtute Crescimus');
+define('SCHOOL_MOTTO', 'Christo Duce, Simul Crescimus');

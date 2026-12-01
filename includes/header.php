@@ -90,7 +90,7 @@ if (function_exists('enforce_maintenance_mode')) {
             </div>
             <div class="stb-crest-text-wrap">
                 <div class="stb-preloader-school">ST. BENEDICT'S ACADEMY</div>
-                <div class="stb-preloader-motto">Christo Dulce Simul Crescimus</div>
+                <div class="stb-preloader-motto">Christo Duce, Simul Crescimus</div>
             </div>
             <div class="stb-preloader-loader-bar">
                 <span class="stb-loader-fill"></span>

@@ -14,7 +14,7 @@ function cms_registry() {
             'address'  => ['Address', 'textarea', 'Plot 560 A A Ngbowo street New G.R.A TRANS- EKULU, Enugu.', ''],
             'hours'    => ['Opening hours (one per line: Day: time)', 'textarea', "Monday: 8:00 AM - 4:00 PM\nTuesday: 8:00 AM - 4:00 PM\nWednesday: 8:00 AM - 4:00 PM\nThursday: 8:00 AM - 4:00 PM\nFriday: 8:00 AM - 2:00 PM\nSaturday: Closed\nSunday: Closed", ''],
             'founded_year' => ['Year founded (used for "years of excellence")', 'text', '2010', ''],
-            'motto'    => ['School motto', 'text', 'Christo Duce, Una Sapientia et Virtute Crescimus', ''],
+            'motto'    => ['School motto', 'text', 'Christo Duce, Simul Crescimus', ''],
             'motto_translation' => ['Motto translation', 'text', 'With Christ as our guide, together we grow in wisdom and virtue', ''],
             'facebook' => ['Facebook page URL', 'text', '', 'Leave blank to hide the icon'],
             'instagram'=> ['Instagram URL', 'text', '', ''],
@@ -162,7 +162,13 @@ function school_address() {
     }
     return $addr;
 }
-function school_motto()   { return cms('school.motto'); }
+function school_motto() {
+    $m = cms('school.motto');
+    if (stripos($m, 'Una Sapientia') !== false || stripos($m, 'Christo Dulce') !== false) {
+        return 'Christo Duce, Simul Crescimus';
+    }
+    return $m;
+}
 function school_hours() {
     $out = [];
     foreach (cms_lines('school.hours') as $line) {

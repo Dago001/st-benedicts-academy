@@ -327,7 +327,7 @@ if (!function_exists('send_result_notification_email')) {
                    . "</div>"
                    . "<p>Click the button below to sign in to your student dashboard to review your subject scores and teacher remarks.</p>";
 
-            $sFooter = "Keep up the excellent learning! Christo Duce, Una Sapientia et Virtute Crescimus.";
+            $sFooter = "Keep up the excellent learning! Christo Duce, Simul Crescimus.";
             $sHtml = Mailer::formatTemplate($title, $sBody, $portalUrl, 'Check My Results', $sFooter);
             $studentSent = Mailer::send($stEmail, $subject, $sHtml);
         }
