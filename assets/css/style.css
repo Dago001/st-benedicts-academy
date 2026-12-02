@@ -91,7 +91,7 @@
 
     /* Layout */
     --header-height: 80px;
-    --sidebar-width: 280px;
+    --sidebar-width: 270px;
     --sidebar-collapsed-width: 80px;
     --container-max-width: 1280px;
     --container-padding: var(--spacing-lg);

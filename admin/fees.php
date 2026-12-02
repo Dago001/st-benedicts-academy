@@ -671,6 +671,12 @@ function getPaymentStatus($paid, $total) {
     padding: 2px 7px;
     border-radius: 999px;
 }
+.tab-content > .tab-pane {
+    display: none !important;
+}
+.tab-content > .tab-pane.active {
+    display: block !important;
+}
 @media (max-width: 1024px) {
     .fee-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

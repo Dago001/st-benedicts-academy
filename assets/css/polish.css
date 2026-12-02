@@ -24,6 +24,20 @@
 html {
     font-size: 15px;
     scroll-behavior: auto;
+    scrollbar-gutter: stable;
+}
+@media (min-width: 769px) {
+    html {
+        overflow-y: scroll;
+    }
+}
+@media (min-width: 992px) {
+    body .dashboard-main,
+    body.in-portal .dashboard-main,
+    body .sidebar,
+    body.in-portal .sidebar {
+        transition: none !important;
+    }
 }
 @media (max-width: 768px) {
     html {
