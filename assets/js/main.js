@@ -486,6 +486,35 @@ function toggleTheme() {
     }
 }
 
+// Universal handler for Bootstrap-style [data-toggle="tab"] buttons without requiring Bootstrap JS
+document.addEventListener('click', function(e) {
+    const tabLink = e.target.closest('[data-toggle="tab"]');
+    if (!tabLink) return;
+    const targetSelector = tabLink.getAttribute('href') || tabLink.getAttribute('data-target');
+    if (!targetSelector || targetSelector.charAt(0) !== '#') return;
+    const targetPane = document.querySelector(targetSelector);
+    if (!targetPane) return;
+
+    e.preventDefault();
+    const navContainer = tabLink.closest('.nav, .nav-tabs, .nav-pills, ul');
+    if (navContainer) {
+        navContainer.querySelectorAll('[data-toggle="tab"]').forEach(function(el) {
+            el.classList.remove('active');
+            el.setAttribute('aria-selected', 'false');
+        });
+    }
+    tabLink.classList.add('active');
+    tabLink.setAttribute('aria-selected', 'true');
+
+    const paneContainer = targetPane.parentElement;
+    if (paneContainer) {
+        paneContainer.querySelectorAll(':scope > .tab-pane').forEach(function(pane) {
+            pane.classList.remove('active', 'show');
+        });
+    }
+    targetPane.classList.add('active', 'show');
+});
+
 // Ensure consistent brand light theme across all portal pages (prevents late color-inversion FOUC)
 if (document.body && document.body.classList.contains('dark-mode')) {
     document.body.classList.remove('dark-mode');

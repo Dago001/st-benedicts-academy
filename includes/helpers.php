@@ -539,3 +539,38 @@ if (!function_exists('save_attendance')) {
         return $count;
     }
 }
+
+
+if (!function_exists('school_whatsapp_url')) {
+    /**
+     * Build the official WhatsApp direct-chat URL for the school admin.
+     * Uses CMS `school.whatsapp` when configured, falling back to `school_phone()`.
+     */
+    function school_whatsapp_url($message = "Hello St. Benedict's Academy, I would like to chat with the admin.", $phoneOverride = null) {
+        $raw = $phoneOverride !== null ? trim((string)$phoneOverride) : '';
+        if ($raw === '' && function_exists('cms')) {
+            try {
+                $raw = trim((string)cms('school.whatsapp', ''));
+            } catch (Throwable $e) {
+                $raw = '';
+            }
+        }
+        if ($raw === '') {
+            $raw = defined('SCHOOL_PHONE') ? SCHOOL_PHONE : '09044472688';
+        }
+        $digits = preg_replace('/\D+/', '', $raw);
+        if ($digits === '') {
+            $digits = '2349044472688';
+        } elseif (strlen($digits) === 11 && $digits[0] === '0') {
+            $digits = '234' . substr($digits, 1);
+        } elseif (strlen($digits) === 10) {
+            $digits = '234' . $digits;
+        }
+        $url = 'https://wa.me/' . $digits;
+        $msg = trim((string)$message);
+        if ($msg !== '') {
+            $url .= '?text=' . rawurlencode($msg);
+        }
+        return $url;
+    }
+}

@@ -622,6 +622,14 @@ test('polish.css suppresses load-time transitions under html.is-preload', strpos
 test('preloader.js persists stb_navigating across navigation and releases is-preload after settled paint', strpos($preloaderCheck, "sessionStorage.setItem('stb_navigating', '1')") !== false && strpos($preloaderCheck, "root.classList.remove('is-preload')") !== false);
 test('main.js does not apply late dark-mode class at end of body', strpos($mainJsCheck, "document.body.classList.add('dark-mode')") === false);
 
+// Fee Collection Tab Switching & Floating WhatsApp Chat Button
+test('admin/fees.php binds click handler for #feeTabs [data-toggle="tab"] switching', strpos($adminFeesTabCheck, '#feeTabs [data-toggle="tab"]') !== false);
+test('main.js provides universal [data-toggle="tab"] click handler', strpos($mainJsCheck, "closest('[data-toggle=\"tab\"]')") !== false);
+test('school_whatsapp_url() generates valid international wa.me link', function_exists('school_whatsapp_url') && strpos(school_whatsapp_url('Hello', '09044472688'), 'https://wa.me/2349044472688?text=Hello') === 0);
+$footerCheckWa = file_get_contents(__DIR__ . '/../includes/footer.php');
+test('includes/footer.php renders floating WhatsApp chat button on public pages', strpos($footerCheckWa, 'id="stbWhatsappFloat"') !== false && strpos($footerCheckWa, 'school_whatsapp_url()') !== false);
+test('polish.css styles .stb-whatsapp-float floating button', strpos($polishCheck, '.stb-whatsapp-float') !== false);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

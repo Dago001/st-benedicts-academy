@@ -98,6 +98,18 @@ $isBackendPortal = !empty($inPortal) ||
     </div>
 
     <?php if (!Security::isLoggedIn() && !defined('NO_CHATBOT')) { include __DIR__ . '/chatbot_widget.php'; } ?>
+    <?php if (!$isBackendPortal && !defined('NO_CHATBOT') && function_exists('school_whatsapp_url')): ?>
+    <a href="<?php echo e(school_whatsapp_url()); ?>"
+       class="stb-whatsapp-float"
+       id="stbWhatsappFloat"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat with Admin on WhatsApp"
+       title="Chat with Admin on WhatsApp">
+        <span class="stb-whatsapp-icon" aria-hidden="true"><i class="fab fa-whatsapp"></i></span>
+        <span class="stb-whatsapp-label">Chat on WhatsApp</span>
+    </a>
+    <?php endif; ?>
     <!-- JavaScript -->
     <script src="<?php echo BASE_URL; ?>/assets/js/main.js?v=<?php echo $assetVersion ?? '20'; ?>"></script>
     <?php foreach (($extraJS ?? []) as $js): if (is_file(ROOT_PATH . '/assets/js/' . basename($js))): ?>

@@ -1466,6 +1466,40 @@ window.onclick = function(event) {
     }
 }
 
+// Fee Collection Tab Switching (#feeTabs)
+document.addEventListener('DOMContentLoaded', function() {
+    const tabLinks = document.querySelectorAll('#feeTabs [data-toggle="tab"]');
+    tabLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetSelector = this.getAttribute('href');
+            if (!targetSelector || targetSelector.charAt(0) !== '#') return;
+            const targetPane = document.querySelector(targetSelector);
+            if (!targetPane) return;
+
+            tabLinks.forEach(function(item) {
+                item.classList.remove('active');
+                item.setAttribute('aria-selected', 'false');
+            });
+            this.classList.add('active');
+            this.setAttribute('aria-selected', 'true');
+
+            const tabContainer = targetPane.parentElement;
+            if (tabContainer) {
+                tabContainer.querySelectorAll(':scope > .tab-pane').forEach(function(pane) {
+                    pane.classList.remove('active', 'show');
+                });
+            }
+            targetPane.classList.add('active', 'show');
+
+            // Readjust DataTables columns when revealing a hidden tab
+            if (window.jQuery && $.fn.dataTable) {
+                $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
+            }
+        });
+    });
+});
+
 // Initialize DataTables
 $(document).ready(function() {
     if ($.fn.DataTable) {

@@ -28,7 +28,7 @@
             <input type="text" id="chatbotInput" maxlength="300" placeholder="Ask about admissions, fees, programmes..." enterkeyhint="send">
             <button type="submit" id="chatbotSend" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
         </form>
-        <p class="chatbot-footer">For urgent matters call <a href="tel:<?php echo e(school_phone()); ?>"><?php echo e(school_phone()); ?></a></p>
+        <p class="chatbot-footer">For urgent matters call <a href="tel:<?php echo e(school_phone()); ?>"><?php echo e(school_phone()); ?></a><?php if (function_exists('school_whatsapp_url')): ?> &middot; <a href="<?php echo e(school_whatsapp_url()); ?>" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp Admin</a><?php endif; ?></p>
     </section>
 </div>
 <link rel="stylesheet" href="<?php echo e(BASE_URL); ?>/assets/css/chatbot.css?v=3">
