@@ -764,21 +764,26 @@ function getPaymentStatus($paid, $total) {
         <?php endif; ?>
 
         <!-- Tabs -->
+        <?php
+        $activeFeeTab = in_array($_GET['tab'] ?? '', ['structures', 'payments', 'outstanding', 'online'], true)
+            ? $_GET['tab']
+            : 'payments';
+        ?>
         <div class="card">
             <div class="card-header">
                 <ul class="nav nav-tabs" id="feeTabs" role="tablist">
                     <li class="nav-item">
-                        <a class="nav-link active" id="structures-tab" data-toggle="tab" href="#feeStructures" role="tab">
+                        <a class="nav-link <?php echo $activeFeeTab === 'structures' ? 'active' : ''; ?>" id="structures-tab" data-toggle="tab" href="#feeStructures" role="tab">
                             <i class="fas fa-list"></i> Fee Structures
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" id="payments-tab" data-toggle="tab" href="#payments" role="tab">
-                            <i class="fas fa-history"></i> Recent Payments
+                        <a class="nav-link <?php echo $activeFeeTab === 'payments' ? 'active' : ''; ?>" id="payments-tab" data-toggle="tab" href="#payments" role="tab">
+                            <i class="fas fa-history"></i> Fee Collection &amp; Payments
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" id="outstanding-tab" data-toggle="tab" href="#outstanding" role="tab">
+                        <a class="nav-link <?php echo $activeFeeTab === 'outstanding' ? 'active' : ''; ?>" id="outstanding-tab" data-toggle="tab" href="#outstanding" role="tab">
                             <i class="fas fa-exclamation-triangle"></i> Outstanding Fees
                             <?php if (count($outstandingList) > 0): ?>
                             <span class="badge badge-danger"><?php echo count($outstandingList); ?></span>
@@ -786,7 +791,7 @@ function getPaymentStatus($paid, $total) {
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" id="online-app-tab" data-toggle="tab" href="#onlineAppPayments" role="tab">
+                        <a class="nav-link <?php echo $activeFeeTab === 'online' ? 'active' : ''; ?>" id="online-app-tab" data-toggle="tab" href="#onlineAppPayments" role="tab">
                             <i class="fas fa-bolt"></i> Online Application &amp; Paystack Payments
                             <span class="badge badge-info"><?php echo count($appPaymentsLedger); ?></span>
                         </a>
@@ -796,7 +801,7 @@ function getPaymentStatus($paid, $total) {
             <div class="card-body">
                 <div class="tab-content">
                     <!-- Fee Structures Tab -->
-                    <div class="tab-pane active" id="feeStructures" role="tabpanel">
+                    <div class="tab-pane <?php echo $activeFeeTab === 'structures' ? 'active' : ''; ?>" id="feeStructures" role="tabpanel">
                         <?php if (!empty($feeStructures)): ?>
                         <div class="table-responsive">
                             <table class="data-table" id="feeStructuresTable">
@@ -864,7 +869,7 @@ function getPaymentStatus($paid, $total) {
                     </div>
 
                     <!-- Payments Tab -->
-                    <div class="tab-pane" id="payments" role="tabpanel">
+                    <div class="tab-pane <?php echo $activeFeeTab === 'payments' ? 'active' : ''; ?>" id="payments" role="tabpanel">
                         <?php if (!empty($recentPayments)): ?>
                         <div class="table-responsive">
                             <table class="data-table" id="paymentsTable">
@@ -944,7 +949,7 @@ function getPaymentStatus($paid, $total) {
                     </div>
 
                     <!-- Outstanding Tab - NOW WITH REAL-TIME CALCULATIONS -->
-                    <div class="tab-pane" id="outstanding" role="tabpanel">
+                    <div class="tab-pane <?php echo $activeFeeTab === 'outstanding' ? 'active' : ''; ?>" id="outstanding" role="tabpanel">
                         <?php if (!empty($outstandingList)): ?>
                         <div class="table-responsive">
                             <table class="data-table">
@@ -1030,7 +1035,7 @@ function getPaymentStatus($paid, $total) {
                     </div>
 
                     <!-- Online Application & Paystack Payments Tab -->
-                    <div class="tab-pane" id="onlineAppPayments" role="tabpanel">
+                    <div class="tab-pane <?php echo $activeFeeTab === 'online' ? 'active' : ''; ?>" id="onlineAppPayments" role="tabpanel">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; background:#f8fafc; border:1px solid #e2e8f0; padding:14px 18px; border-radius:10px;">
                             <div>
                                 <strong><i class="fas fa-shield-alt" style="color:#001440;"></i> Paystack &amp; Official Zenith Bank (`<?php echo e(school_account_number()); ?>`) Verification</strong>

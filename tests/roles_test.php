@@ -595,6 +595,16 @@ $_GET = ['tab' => 'system'];
 test('nav_item_is_active highlights ONLY Admin Settings on settings?tab=system', nav_item_is_active('settings?tab=system', 'settings', $setSiblings) === true && nav_item_is_active('settings', 'settings', $setSiblings) === false);
 $_GET = [];
 
+// Verify zero duplicate URLs in admin sidebar
+$_SESSION['user_id'] = 1;
+$_SESSION['user_role'] = 'super_admin';
+$adminNavFlat = nav_items('super_admin');
+$adminNavUrls = array_column($adminNavFlat, 0);
+test('Admin sidebar has zero duplicate URLs', count($adminNavUrls) === count(array_unique($adminNavUrls)));
+
+$adminFeesTabCheck = file_get_contents(__DIR__ . '/../admin/fees.php');
+test('admin/fees.php switches active tab based on ?tab= query param', strpos($adminFeesTabCheck, '$activeFeeTab') !== false && strpos($adminFeesTabCheck, "\$activeFeeTab === 'structures'") !== false && strpos($adminFeesTabCheck, "\$activeFeeTab === 'payments'") !== false);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

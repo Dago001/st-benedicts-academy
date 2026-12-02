@@ -71,8 +71,9 @@ if (!function_exists('nav_sections')) {
             if ($isAdmin) {
                 $sections['ADMIN'] = [
                     ['administrators', 'Admin & System Roles', 'fa-user-shield', ''],
-                    ['site-content', 'Admin Settings', 'fa-sliders-h', ''],
-                    ['site-content', 'Settings', 'fa-cog', ''],
+                    ['site-content', 'Website & Settings', 'fa-cog', ''],
+                    ['maintenance', 'Maintenance Mode', 'fa-tools', ''],
+                    ['audit-logs', 'Audit Logs', 'fa-history', ''],
                 ];
             }
 
