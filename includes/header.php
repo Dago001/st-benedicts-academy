@@ -3,7 +3,7 @@
 // Expects config/config.php + config/security.php to be loaded by the page.
 require_once __DIR__ . '/layout.php';
 $currentPage = basename($_SERVER['PHP_SELF'], '.php');
-$assetVersion = '42';
+$assetVersion = '43';
 
 /** <link>/<script nonce="<?php echo CSP_NONCE; ?>"> only for assets that actually exist, so a missing file never causes a 404. */
 if (!function_exists('asset_exists')) {
@@ -45,7 +45,7 @@ if (function_exists('enforce_maintenance_mode')) {
             setTimeout(function () {
                 root.classList.remove('stb-arrival-loading');
                 root.classList.remove('is-preload');
-            }, 2500);
+            }, 1200);
         })();
     </script>
     <style>
@@ -114,11 +114,13 @@ if (function_exists('enforce_maintenance_mode')) {
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/mobile.css?v=<?php echo $assetVersion; ?>">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/polish.css?v=<?php echo $assetVersion; ?>">
     <?php if ($isLoggedIn): ?>
+    <?php if (in_array($currentPage, ['dashboard', 'fees', 'attendance', 'results', 'child-performance', 'reports', 'income-expense', 'salary-report', 'session-report', 'attendance-report'], true)): ?>
     <script src="<?php echo BASE_URL; ?>/assets/vendor/chartjs/chart.umd.min.js?v=1"></script>
+    <?php endif; ?>
     <script src="<?php echo BASE_URL; ?>/assets/vendor/jquery/jquery-3.6.0.min.js"></script>
     <script src="<?php echo BASE_URL; ?>/assets/vendor/datatables/jquery.dataTables.min.js?v=1"></script>
     <?php endif; ?>
-    <?php if (function_exists('turnstile_script')) echo turnstile_script(); ?>
+    <?php if (!$inPortal && function_exists('turnstile_script')) echo turnstile_script(); ?>
 </head>
 <body class="<?php echo $isLoggedIn ? 'is-auth role-' . e($_SESSION['user_role']) . ($inPortal ? ' in-portal' : '') : 'is-public'; ?>">
     <!-- Global Branded Page Transition Spinner (St. Benedict's Crest) -->

@@ -189,7 +189,7 @@ test('includes/header.php displays official school crest logo in preloader', str
 
 $preloaderJs = file_get_contents(__DIR__ . '/../assets/js/preloader.js');
 test('preloader.js intercepts navigation links for logo spin', strpos($preloaderJs, 'navigateWithSpinner') !== false);
-test('preloader.js spin duration is between 1-2 seconds (1000ms - 2000ms)', preg_match('/DURATION_MS\s*=\s*(1[0-9]{3}|2000)/', $preloaderJs) === 1);
+test('preloader.js navigates immediately without artificial 1s+ blocking delay (DURATION_MS = 0)', preg_match('/DURATION_MS\s*=\s*0\b/', $preloaderJs) === 1);
 
 test('polish.css defines 3D logo spin keyframes (stb3dSpin)', strpos($polishCss, '@keyframes stb3dSpin') !== false);
 test('polish.css defines preloader aura and ring animation', strpos($polishCss, 'stbAuraPulse') !== false && strpos($polishCss, 'stbRingRotate') !== false);

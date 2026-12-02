@@ -10,7 +10,7 @@
         var navTimer = null;
         var safetyTimer = null;
         var revealTimer = null;
-        var DURATION_MS = 1000; // 1.0s spin before showing destination page
+        var DURATION_MS = 0; // Instant navigation: start fetching the next page immediately without artificial delay
 
         function getPreloader() {
             return document.getElementById('stbPagePreloader');
@@ -65,14 +65,19 @@
             markNavigating();
             showPreloader();
 
-            navTimer = setTimeout(function() {
+            if (DURATION_MS > 0) {
+                navTimer = setTimeout(function() {
+                    window.location.href = url;
+                }, DURATION_MS);
+            } else {
+                // Navigate immediately so Chrome starts fetching the destination page at t=0ms
                 window.location.href = url;
-            }, DURATION_MS);
+            }
 
             // Safety timeout: dismiss if navigation is aborted or delayed
             safetyTimer = setTimeout(function() {
                 hidePreloader();
-            }, 7000);
+            }, 5000);
         }
 
         // Global link click handler (runs in bubble phase so button/onclick handlers run first)
@@ -167,22 +172,17 @@
             hidePreloader();
         });
 
-        // Reveal page cleanly only after all stylesheets, bottom <style>, DataTables & DOM scripts settle
+        // Reveal page cleanly right after DOM + stylesheets + inline <style> + DataTables settle
+        // (No need to wait for slow external images/scripts in window.load)
         function revealSettledPage() {
             requestAnimationFrame(function() {
-                requestAnimationFrame(function() {
-                    hidePreloader();
-                });
+                hidePreloader();
             });
         }
 
-        if (document.readyState === 'complete') {
-            revealSettledPage();
-        } else {
-            window.addEventListener('load', revealSettledPage);
-            // Fallback so a slow external image/font never holds the preloader open
-            revealTimer = setTimeout(revealSettledPage, 900);
-        }
+        revealSettledPage();
+        // Hard safety fallback in case rAF is throttled in a background tab
+        revealTimer = setTimeout(hidePreloader, 350);
     }
 
     if (document.readyState === 'loading') {
