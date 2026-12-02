@@ -604,6 +604,7 @@ test('Admin sidebar has zero duplicate URLs', count($adminNavUrls) === count(arr
 
 $adminFeesTabCheck = file_get_contents(__DIR__ . '/../admin/fees.php');
 test('admin/fees.php switches active tab based on ?tab= query param', strpos($adminFeesTabCheck, '$activeFeeTab') !== false && strpos($adminFeesTabCheck, "\$activeFeeTab === 'structures'") !== false && strpos($adminFeesTabCheck, "\$activeFeeTab === 'payments'") !== false);
+test('admin/fees.php separates Fee Structure vs Fee Collection views and removes header-actions', strpos($adminFeesTabCheck, '$isStructuresView') !== false && strpos($adminFeesTabCheck, '<div class="header-actions">') === false);
 
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";

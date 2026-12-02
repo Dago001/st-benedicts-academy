@@ -680,23 +680,18 @@ function getPaymentStatus($paid, $total) {
 }
 </style>
 
+<?php
+$activeFeeTab = in_array($_GET['tab'] ?? '', ['structures', 'payments', 'outstanding', 'online'], true)
+    ? $_GET['tab']
+    : 'payments';
+$isStructuresView = ($activeFeeTab === 'structures');
+?>
 <div class="dashboard-container">
     <?php render_sidebar('admin'); ?>
 
     <main class="dashboard-main">
         <div class="dashboard-header">
-            <h1>Fee Management</h1>
-            <div class="header-actions">
-                <button class="btn btn-primary" onclick="showAddFeeModal()">
-                    <i class="fas fa-plus"></i> Add Fee Structure
-                </button>
-                <button class="btn btn-success" onclick="showRecordPaymentModal()">
-                    <i class="fas fa-money-bill-wave"></i> Record Payment
-                </button>
-                <a href="export?type=fees" class="btn btn-outline">
-                    <i class="fas fa-download"></i> Export
-                </a>
-            </div>
+            <h1><?php echo $isStructuresView ? 'Fee Structure' : 'Fee Collection'; ?></h1>
         </div>
 
         <?php if ($message): ?>
@@ -707,7 +702,8 @@ function getPaymentStatus($paid, $total) {
         </div>
         <?php endif; ?>
 
-        <!-- Executive 4-Card Fee Summary -->
+        <?php if (!$isStructuresView): ?>
+        <!-- Executive 4-Card Fee Summary (Fee Collection View Only) -->
         <?php
         $collectionRate = $totalExpectedFees > 0
             ? round(($summary['total_collected'] / $totalExpectedFees) * 100, 1)
@@ -750,53 +746,52 @@ function getPaymentStatus($paid, $total) {
                 <div class="fee-kpi-meta">Collected vs expected</div>
             </div>
         </div>
-
-        <!-- Monthly Collection Chart -->
-        <?php if (!empty($monthlyCollection)): ?>
-        <div class="card">
-            <div class="card-header">
-                <h3><i class="fas fa-chart-bar"></i> Monthly Collection (Last 12 Months)</h3>
-            </div>
-            <div class="card-body">
-                <canvas id="monthlyChart" width="400" height="200"></canvas>
-            </div>
-        </div>
         <?php endif; ?>
 
-        <!-- Tabs -->
-        <?php
-        $activeFeeTab = in_array($_GET['tab'] ?? '', ['structures', 'payments', 'outstanding', 'online'], true)
-            ? $_GET['tab']
-            : 'payments';
-        ?>
+        <!-- Main Card -->
         <div class="card">
-            <div class="card-header">
-                <ul class="nav nav-tabs" id="feeTabs" role="tablist">
-                    <li class="nav-item">
-                        <a class="nav-link <?php echo $activeFeeTab === 'structures' ? 'active' : ''; ?>" id="structures-tab" data-toggle="tab" href="#feeStructures" role="tab">
-                            <i class="fas fa-list"></i> Fee Structures
+            <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                <?php if ($isStructuresView): ?>
+                    <h3 style="margin:0;"><i class="fas fa-list-alt"></i> Class Fee Structures (<?php echo count($feeStructures); ?>)</h3>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <button class="btn btn-sm btn-primary" onclick="showAddFeeModal()">
+                            <i class="fas fa-plus"></i> Add Fee Structure
+                        </button>
+                        <a href="export?type=fees" class="btn btn-sm btn-outline">
+                            <i class="fas fa-download"></i> Export
                         </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?php echo $activeFeeTab === 'payments' ? 'active' : ''; ?>" id="payments-tab" data-toggle="tab" href="#payments" role="tab">
-                            <i class="fas fa-history"></i> Fee Collection &amp; Payments
+                    </div>
+                <?php else: ?>
+                    <ul class="nav nav-tabs" id="feeTabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link <?php echo $activeFeeTab === 'payments' ? 'active' : ''; ?>" id="payments-tab" data-toggle="tab" href="#payments" role="tab">
+                                <i class="fas fa-history"></i> Fee Collection &amp; Payments
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link <?php echo $activeFeeTab === 'outstanding' ? 'active' : ''; ?>" id="outstanding-tab" data-toggle="tab" href="#outstanding" role="tab">
+                                <i class="fas fa-exclamation-triangle"></i> Outstanding Fees
+                                <?php if (count($outstandingList) > 0): ?>
+                                <span class="badge badge-danger"><?php echo count($outstandingList); ?></span>
+                                <?php endif; ?>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link <?php echo $activeFeeTab === 'online' ? 'active' : ''; ?>" id="online-app-tab" data-toggle="tab" href="#onlineAppPayments" role="tab">
+                                <i class="fas fa-bolt"></i> Online &amp; Paystack Payments
+                                <span class="badge badge-info"><?php echo count($appPaymentsLedger); ?></span>
+                            </a>
+                        </li>
+                    </ul>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <button class="btn btn-sm btn-success" onclick="showRecordPaymentModal()">
+                            <i class="fas fa-money-bill-wave"></i> Record Payment
+                        </button>
+                        <a href="export?type=fees" class="btn btn-sm btn-outline">
+                            <i class="fas fa-download"></i> Export
                         </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?php echo $activeFeeTab === 'outstanding' ? 'active' : ''; ?>" id="outstanding-tab" data-toggle="tab" href="#outstanding" role="tab">
-                            <i class="fas fa-exclamation-triangle"></i> Outstanding Fees
-                            <?php if (count($outstandingList) > 0): ?>
-                            <span class="badge badge-danger"><?php echo count($outstandingList); ?></span>
-                            <?php endif; ?>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?php echo $activeFeeTab === 'online' ? 'active' : ''; ?>" id="online-app-tab" data-toggle="tab" href="#onlineAppPayments" role="tab">
-                            <i class="fas fa-bolt"></i> Online Application &amp; Paystack Payments
-                            <span class="badge badge-info"><?php echo count($appPaymentsLedger); ?></span>
-                        </a>
-                    </li>
-                </ul>
+                    </div>
+                <?php endif; ?>
             </div>
             <div class="card-body">
                 <div class="tab-content">
@@ -1140,6 +1135,18 @@ function getPaymentStatus($paid, $total) {
                 </div>
             </div>
         </div>
+
+        <?php if (!$isStructuresView && !empty($monthlyCollection)): ?>
+        <!-- Monthly Collection Chart (Fee Collection View Only, Below Payments Table) -->
+        <div class="card" style="margin-top:20px;">
+            <div class="card-header">
+                <h3><i class="fas fa-chart-bar"></i> Monthly Collection (Last 12 Months)</h3>
+            </div>
+            <div class="card-body">
+                <canvas id="monthlyChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+        <?php endif; ?>
     </main>
 </div>
 
