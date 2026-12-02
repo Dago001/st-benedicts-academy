@@ -57,7 +57,13 @@ class SystemSchema
                 $db->exec("UPDATE site_content SET content_value = 'Christo Duce, Simul Crescimus' WHERE content_key = 'school.motto' AND (content_value LIKE '%Una Sapientia%' OR content_value LIKE '%Christo Dulce%')");
                 $db->exec("UPDATE site_content SET content_value = '2024' WHERE content_key IN ('school.founded_year', 'about.stat1_value') AND content_value = '2010'");
                 $db->exec("DELETE FROM site_content WHERE content_key IN ('about.story_lead', 'about.story_p1', 'about.story_p2', 'about.story_title') AND content_value LIKE '%2010%'");
+                $db->exec("DELETE FROM site_content WHERE content_key LIKE 'home.prog%' AND (content_value LIKE '%Reception%' OR content_value LIKE '%Year 1%')");
+                $db->exec("DELETE FROM site_content WHERE content_key LIKE 'academics.stage%' AND (content_value LIKE '%Reception%' OR content_value LIKE '%Year 1%')");
             } catch (Throwable $e) {}
+
+            // Ensure official school classes & backend subjects exist
+            self::ensureOfficialClasses($db);
+            self::ensureOfficialSubjects($db);
 
             // 2. Expand students table with extra fields from the New Admission form
             $studentCols = self::getTableColumns($db, 'students');
@@ -235,6 +241,76 @@ class SystemSchema
             error_log("backfillStudentOfficialEmails error: " . $e->getMessage());
         }
         return $updated;
+    }
+
+    private static function ensureOfficialClasses(PDO $db): void
+    {
+        try {
+            $official = [
+                'Day Care', 'Pre-Nursery',
+                'Nursery 1', 'Nursery 2',
+                'Primary 1', 'Primary 2', 'Primary 3', 'Primary 4', 'Primary 5', 'Primary 6'
+            ];
+            $year = function_exists('currentAcademicYear') ? currentAcademicYear() : (date('Y') . '-' . (date('Y') + 1));
+
+            foreach ($official as $clsName) {
+                $chk = $db->prepare("SELECT id FROM classes WHERE class_name = ? LIMIT 1");
+                $chk->execute([$clsName]);
+                if (!$chk->fetchColumn()) {
+                    $ins = $db->prepare("INSERT INTO classes (class_name, section, academic_year, capacity, is_active) VALUES (?, 'A', ?, 30, 1)");
+                    $ins->execute([$clsName, $year]);
+                }
+            }
+
+            // Safely deactivate legacy placeholder classes (Reception, Year 1, Year 2) only if no students are enrolled in them
+            $legacy = ['Reception', 'Year 1', 'Year 2'];
+            foreach ($legacy as $oldName) {
+                $stmt = $db->prepare("SELECT c.id FROM classes c LEFT JOIN students s ON s.class_id = c.id WHERE c.class_name = ? AND c.is_active = 1 GROUP BY c.id HAVING COUNT(s.id) = 0");
+                $stmt->execute([$oldName]);
+                foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $oldId) {
+                    $up = $db->prepare("UPDATE classes SET is_active = 0 WHERE id = ?");
+                    $up->execute([$oldId]);
+                }
+            }
+        } catch (Throwable $e) {
+            error_log("SystemSchema::ensureOfficialClasses warning: " . $e->getMessage());
+        }
+    }
+
+    /**
+     * Backend-only seeding of the 14 official school subjects into `subjects` table.
+     */
+    private static function ensureOfficialSubjects(PDO $db): void
+    {
+        try {
+            $subjects = [
+                ['ENG', 'English', 'English language, comprehension, grammar, and communication'],
+                ['MTH', 'Maths', 'Mathematics and foundational numeracy'],
+                ['IGB', 'Igbo', 'Igbo language and cultural literacy'],
+                ['ART', 'Art', 'Creative art and visual expression'],
+                ['CLR', 'Coloring', 'Early years coloring, motor control, and visual recognition'],
+                ['WRT', 'Writing', 'Handwriting, penmanship, and written expression'],
+                ['VRB', 'Verbal Reasoning', 'Logical word relationships, comprehension, and verbal aptitude'],
+                ['QNT', 'Quantitative Reasoning', 'Numerical logic, patterns, and mathematical reasoning'],
+                ['CRS', 'Christian Religious Studies (CRS)', 'Christian faith, scripture, and moral formation'],
+                ['PHN', 'Phonics', 'Phonemic awareness, letter sounds, and early reading'],
+                ['PSC', 'Primary Science', 'Foundational science, observation, and discovery'],
+                ['SST', 'Social Studies', 'Community, citizenship, civic awareness, and environment'],
+                ['ACF', 'Arts and Craft', 'Hands-on creative arts, crafts, and design'],
+                ['PHE', 'Physical and Health Education', 'Physical fitness, sports, hygiene, and health education'],
+            ];
+
+            foreach ($subjects as [$code, $name, $desc]) {
+                $chk = $db->prepare("SELECT id FROM subjects WHERE subject_code = ? OR LOWER(subject_name) = LOWER(?) LIMIT 1");
+                $chk->execute([$code, $name]);
+                if (!$chk->fetchColumn()) {
+                    $ins = $db->prepare("INSERT INTO subjects (subject_name, subject_code, description, class_id, is_active) VALUES (?, ?, ?, NULL, 1)");
+                    $ins->execute([$name, $code, $desc]);
+                }
+            }
+        } catch (Throwable $e) {
+            error_log("SystemSchema::ensureOfficialSubjects warning: " . $e->getMessage());
+        }
     }
 
     private static function getTableColumns(PDO $db, string $table): array

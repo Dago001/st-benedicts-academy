@@ -525,6 +525,25 @@ test('uploads/.htaccess disables PHP execution', is_file(__DIR__ . '/../uploads/
 $cfgContent = file_get_contents(__DIR__ . '/../config/config.php');
 test('config.php removes X-Powered-By and sets no-store for authenticated sessions', strpos($cfgContent, "header_remove('X-Powered-By')") !== false && strpos($cfgContent, 'Cache-Control: no-store') !== false);
 
+echo "\n=== 19. OFFICIAL CLASSES (DAY CARE TO PRIMARY 6) & BACKEND-ONLY SUBJECTS ===\n";
+$officialClasses = school_official_classes();
+test('school_official_classes returns 10 classes from Day Care to Primary 6', count($officialClasses) === 10 && $officialClasses[0] === 'Day Care' && $officialClasses[1] === 'Pre-Nursery' && $officialClasses[9] === 'Primary 6');
+
+$sysSchema = file_get_contents(__DIR__ . '/../includes/SystemSchema.php');
+test('SystemSchema defines ensureOfficialClasses and ensureOfficialSubjects', strpos($sysSchema, 'function ensureOfficialClasses') !== false && strpos($sysSchema, 'function ensureOfficialSubjects') !== false);
+$expectedSubjects = ['English', 'Maths', 'Igbo', 'Art', 'Coloring', 'Writing', 'Verbal Reasoning', 'Quantitative Reasoning', 'Christian Religious Studies (CRS)', 'Phonics', 'Primary Science', 'Social Studies', 'Arts and Craft', 'Physical and Health Education'];
+$allSubjPresent = true;
+foreach ($expectedSubjects as $subjName) {
+    if (strpos($sysSchema, "'{$subjName}'") === false) { $allSubjPresent = false; break; }
+}
+test('SystemSchema seeds all 14 official backend subjects', $allSubjPresent);
+
+$adminSubj = file_get_contents(__DIR__ . '/../admin/subjects.php');
+test('admin/subjects.php invokes SystemSchema::ensureAll()', strpos($adminSubj, 'SystemSchema::ensureAll()') !== false);
+
+$acadCheck = file_get_contents(__DIR__ . '/../public/academics.php');
+test('public/academics.php includes Stage 4 (Primary 1-6) and keeps 14 backend subjects off frontend', strpos($acadCheck, 'academics.stage4_title') !== false && strpos($acadCheck, 'Quantitative Reasoning') === false);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

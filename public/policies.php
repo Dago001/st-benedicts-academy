@@ -74,9 +74,10 @@ include __DIR__ . '/../includes/header.php';
                     
                     <h4 style="color:var(--brand, #001440); margin-top:16px; margin-bottom:6px;">Enrolment Stages:</h4>
                     <ul style="padding-left: 20px; margin-bottom: 16px;">
-                        <li><strong>Crèche &amp; Toddlers (3 months – 2 years):</strong> Developmental milestone observation and family interview.</li>
-                        <li><strong>Nursery 1 &amp; 2 (3 – 4 years):</strong> Social interaction, motor skills, and foundational communication assessment.</li>
-                        <li><strong>Reception &amp; Primary (5 – 11 years):</strong> Diagnostic literacy, numeracy, and cognitive aptitude evaluation.</li>
+                        <li><strong>Day Care (3 months – 2 years):</strong> Developmental milestone observation and family interview.</li>
+                        <li><strong>Pre-Nursery (2 – 3 years):</strong> Early social interaction, motor skills, and communication readiness.</li>
+                        <li><strong>Nursery 1 – 2 (3 – 5 years):</strong> Phonics, foundational literacy, numeracy, and social development assessment.</li>
+                        <li><strong>Primary 1 – 6 (5 – 11 years):</strong> Diagnostic literacy, numeracy, and cognitive aptitude evaluation.</li>
                         <li><strong>Required Records:</strong> Certified birth certificate, current immunization records, two passport photographs, and previous academic transcripts where applicable.</li>
                     </ul>
                     <p style="margin-top: 10px;">

@@ -2,8 +2,10 @@
 // admin/subjects.php - Subject Management
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/security.php';
+require_once __DIR__ . '/../includes/SystemSchema.php';
 
 Security::requireRole('admin');
+SystemSchema::ensureAll();
 
 $pageTitle = 'Subject Management';
 $extraCSS = ['admin.css'];

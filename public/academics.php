@@ -626,7 +626,7 @@ if ($db) {
                 </div>
             </div>
 
-            <!-- Year 1-2 Stage -->
+            <!-- Nursery 1-2 Stage -->
             <div class="stage-card">
                 <div class="stage-age"><?php echo cms_e('academics.stage3_age'); ?></div>
                 <h3 class="stage-title"><?php echo cms_e('academics.stage3_title'); ?></h3>
@@ -634,6 +634,17 @@ if ($db) {
                     <p><?php echo cms_e('academics.stage3_text'); ?></p>
                     <h4>Key Learning Areas:</h4>
                     <ul><?php foreach (cms_lines('academics.stage3_areas') as $li): ?><li><?php echo e($li); ?></li><?php endforeach; ?></ul>
+                </div>
+            </div>
+
+            <!-- Primary 1-6 Stage -->
+            <div class="stage-card">
+                <div class="stage-age"><?php echo cms_e('academics.stage4_age'); ?></div>
+                <h3 class="stage-title"><?php echo cms_e('academics.stage4_title'); ?></h3>
+                <div class="stage-content">
+                    <p><?php echo cms_e('academics.stage4_text'); ?></p>
+                    <h4>Key Learning Areas:</h4>
+                    <ul><?php foreach (cms_lines('academics.stage4_areas') as $li): ?><li><?php echo e($li); ?></li><?php endforeach; ?></ul>
                 </div>
             </div>
         </div>

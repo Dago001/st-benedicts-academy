@@ -245,7 +245,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $classes = [];
 if ($db) {
     try {
-        $classes = $db->getRows("SELECT id, class_name, section FROM classes WHERE is_active = 1 ORDER BY class_name, section");
+        require_once __DIR__ . '/../includes/SystemSchema.php';
+        SystemSchema::ensureAll();
+        $classes = $db->getRows("SELECT id, class_name, section FROM classes WHERE is_active = 1 ORDER BY FIELD(class_name, 'Day Care', 'Pre-Nursery', 'Nursery 1', 'Nursery 2', 'Primary 1', 'Primary 2', 'Primary 3', 'Primary 4', 'Primary 5', 'Primary 6'), class_name, section");
     } catch (Exception $e) {
         error_log("Error fetching classes: " . $e->getMessage());
     }
@@ -253,13 +255,9 @@ if ($db) {
 
 // Fallback classes if database fails
 if (empty($classes)) {
-    $classes = [
-        ['id' => 1, 'class_name' => 'Nursery 1', 'section' => 'A'],
-        ['id' => 2, 'class_name' => 'Nursery 2', 'section' => 'A'],
-        ['id' => 3, 'class_name' => 'Reception', 'section' => 'A'],
-        ['id' => 4, 'class_name' => 'Year 1', 'section' => 'A'],
-        ['id' => 5, 'class_name' => 'Year 2', 'section' => 'A']
-    ];
+    foreach (school_official_classes() as $idx => $clsName) {
+        $classes[] = ['id' => $idx + 1, 'class_name' => $clsName, 'section' => 'A'];
+    }
 }
 ?>
 

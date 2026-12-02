@@ -22,7 +22,7 @@ class SchoolBot
             'admission' => ['k' => ['admission' => 4, 'admissions' => 4, 'apply' => 4, 'application' => 4, 'enrol' => 4, 'enroll' => 4, 'enrolment' => 4, 'enrollment' => 4, 'register' => 3, 'registration' => 3, 'join' => 2, 'process' => 2, 'admit' => 3, 'form' => 1, 'assessment' => 3, 'interview' => 3, 'deadline' => 2, 'vacancy' => 3, 'space' => 1, 'place' => 1],
                            'p' => ['how to apply' => 6, 'how do i apply' => 6, 'admission process' => 6, 'get admission' => 5, 'new student' => 3, 'new pupil' => 3]],
             'age'      => ['k' => ['age' => 3, 'old' => 3, 'years' => 1, 'eligible' => 3, 'eligibility' => 3, 'minimum' => 2, 'maximum' => 2, 'toddler' => 2], 'p' => ['how old' => 5, 'age limit' => 5, 'what age' => 5, 'age range' => 5]],
-            'programs' => ['k' => ['program' => 4, 'programs' => 4, 'programme' => 4, 'programmes' => 4, 'class' => 3, 'classes' => 3, 'nursery' => 3, 'reception' => 3, 'year' => 2, 'level' => 2, 'grade' => 2, 'offer' => 2, 'stage' => 2, 'primary' => 2, 'creche' => 2, 'kindergarten' => 3], 'p' => ['year 1' => 4, 'year 2' => 4, 'which classes' => 5]],
+            'programs' => ['k' => ['program' => 4, 'programs' => 4, 'programme' => 4, 'programmes' => 4, 'class' => 3, 'classes' => 3, 'daycare' => 4, 'prenursery' => 4, 'nursery' => 3, 'reception' => 3, 'year' => 2, 'level' => 2, 'grade' => 2, 'offer' => 2, 'stage' => 2, 'primary' => 4, 'creche' => 3, 'kindergarten' => 3], 'p' => ['day care' => 5, 'pre nursery' => 5, 'nursery 1' => 4, 'nursery 2' => 4, 'primary 1' => 4, 'primary 6' => 4, 'which classes' => 5]],
             'curriculum' => ['k' => ['curriculum' => 5, 'syllabus' => 4, 'eyfs' => 5, 'british' => 3, 'subject' => 3, 'subjects' => 3, 'teach' => 3, 'taught' => 3, 'learn' => 2, 'learning' => 2, 'phonics' => 3, 'assessment' => 1, 'assess' => 3, 'progress' => 2, 'report' => 2, 'play' => 2, 'academics' => 4, 'academic' => 3], 'p' => ['what do you teach' => 6, 'how do you teach' => 5]],
             'contact'  => ['k' => ['contact' => 4, 'phone' => 4, 'call' => 3, 'email' => 4, 'mail' => 2, 'number' => 3, 'reach' => 3, 'whatsapp' => 3, 'talk' => 2, 'speak' => 2, 'office' => 2, 'telephone' => 4], 'p' => ['get in touch' => 5, 'phone number' => 6, 'email address' => 6]],
             'location' => ['k' => ['where' => 3, 'location' => 4, 'address' => 4, 'located' => 4, 'directions' => 4, 'map' => 3, 'enugu' => 3, 'situated' => 3, 'find' => 1, 'ekulu' => 3, 'gra' => 2], 'p' => ['where are you' => 6, 'where is the school' => 6, 'how do i get' => 4]],
@@ -92,7 +92,12 @@ class SchoolBot
 
     private static function classFilter($norm)
     {
-        $map = ['nursery' => 'Nursery', 'reception' => 'Reception', 'year 1' => 'Year 1', 'year one' => 'Year 1', 'year 2' => 'Year 2', 'year two' => 'Year 2', 'primary 1' => 'Year 1', 'primary 2' => 'Year 2'];
+        $map = [
+            'day care' => 'Day Care', 'daycare' => 'Day Care',
+            'pre-nursery' => 'Pre-Nursery', 'pre nursery' => 'Pre-Nursery', 'prenursery' => 'Pre-Nursery',
+            'nursery' => 'Nursery',
+            'primary' => 'Primary', 'reception' => 'Nursery', 'year 1' => 'Primary 1', 'year 2' => 'Primary 2'
+        ];
         foreach ($map as $needle => $name) {
             if (strpos($norm, $needle) !== false) return $name;
         }
@@ -181,23 +186,23 @@ class SchoolBot
                        'note' => 'After applying, our admissions team contacts you within 3-5 working days. You can check progress any time: send me your application number and the email you used.'];
 
             case 'age':
-                return self::r(['We admit children from age 2 to 7: Nursery (ages 2-3), Reception (ages 4-5) and Year 1-2 (ages 5-7).'],
-                    [self::link('Online application', '/public/apply.php')], ['Our programmes', 'Admission requirements']);
+                return self::r(['We admit children from 3 months to 11 years across four stages: Day Care (3 months – 2 years), Pre-Nursery (ages 2–3), Nursery 1–2 (ages 3–5), and Primary 1–6 (ages 5–11).'],
+                    [self::link('Online application', '/public/apply')], ['Our programmes', 'Admission requirements']);
 
             case 'programs':
                 $filter = self::classFilter($norm);
                 $all = [
-                    'Nursery' => 'Ages 2-3: structured play, social interaction and early communication skills.',
-                    'Reception' => 'Ages 4-5: early literacy, numeracy and social skills in preparation for formal learning.',
-                    'Year 1-2' => 'Ages 5-7: core subjects following the British curriculum, in a hands-on, engaging way.',
+                    'Day Care'      => '3 months – 2 years: safe, loving care with sensory play and gentle developmental routines.',
+                    'Pre-Nursery'   => 'Ages 2–3: structured play, social interaction, motor skills, and early communication.',
+                    'Nursery 1 - 2' => 'Ages 3–5: early phonics, reading, writing, foundational numeracy, and school readiness.',
+                    'Primary 1 - 6' => 'Ages 5–11: comprehensive British-oriented primary curriculum building mastery in core subjects.',
                 ];
                 $list = [];
                 foreach ($all as $k => $v) {
                     if (!$filter || stripos($k, substr($filter, 0, 4)) !== false) $list[] = "$k - $v";
                 }
-                $rows = $db->getRows('SELECT DISTINCT class_name FROM classes WHERE is_active = 1 ORDER BY class_name');
-                $note = $rows ? 'Currently open classes: ' . implode(', ', array_column($rows, 'class_name')) . '.' : '';
-                return self::r(['We follow the British Early Years Foundation Stage (EYFS):'], [self::link('Academics', '/public/academics.php')], ['School fees', 'Age requirements', 'How to apply'])
+                $note = 'Official classes: ' . implode(', ', school_official_classes()) . '.';
+                return self::r(['We offer four progressive stages from Day Care through Primary 6:'], [self::link('Academics', '/public/academics')], ['School fees', 'Age requirements', 'How to apply'])
                     + ['list' => $list, 'note' => $note];
 
             case 'curriculum':

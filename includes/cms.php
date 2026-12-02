@@ -40,14 +40,14 @@ function cms_registry() {
             'goal'    => ['Our Goal', 'textarea', 'To provide every child with a happy, safe, and faith-filled foundation for life, learning, and purpose.', ''],
             'programs_title'    => ['Programs heading', 'text', 'Our Programs', ''],
             'programs_subtitle' => ['Programs sub-heading', 'text', "Age-appropriate learning pathways designed to nurture every child's potential", ''],
-            'prog1_title' => ['Program 1 name', 'text', 'Nursery', ''], 'prog1_age' => ['Program 1 ages', 'text', 'Ages 2-3', ''],
-            'prog1_text' => ['Program 1 description', 'text', 'Introduction to structured play, social interaction, and early communication skills.', ''],
-            'prog2_title' => ['Program 2 name', 'text', 'Reception', ''], 'prog2_age' => ['Program 2 ages', 'text', 'Ages 4-5', ''],
-            'prog2_text' => ['Program 2 description', 'text', 'Preparation for formal learning with focus on early literacy, numeracy, and social skills.', ''],
-            'prog3_title' => ['Program 3 name', 'text', 'Year 1-2', ''], 'prog3_age' => ['Program 3 ages', 'text', 'Ages 5-7', ''],
-            'prog3_text' => ['Program 3 description', 'text', 'Building solid foundations in core subjects following the British curriculum.', ''],
-            'prog4_title' => ['Program 4 name', 'text', 'Extra-Curricular', ''], 'prog4_age' => ['Program 4 ages', 'text', 'All Ages', ''],
-            'prog4_text' => ['Program 4 description', 'text', 'Enrichment activities to discover and nurture individual talents.', ''],
+            'prog1_title' => ['Program 1 name', 'text', 'Day Care', ''], 'prog1_age' => ['Program 1 ages', 'text', '3 Months - 2 Years', ''],
+            'prog1_text' => ['Program 1 description', 'text', 'Safe, loving care with sensory play, early bonding, and gentle developmental routines.', ''],
+            'prog2_title' => ['Program 2 name', 'text', 'Pre-Nursery', ''], 'prog2_age' => ['Program 2 ages', 'text', 'Ages 2-3', ''],
+            'prog2_text' => ['Program 2 description', 'text', 'Introduction to structured play, social interaction, motor skills, and early communication.', ''],
+            'prog3_title' => ['Program 3 name', 'text', 'Nursery 1 - 2', ''], 'prog3_age' => ['Program 3 ages', 'text', 'Ages 3-5', ''],
+            'prog3_text' => ['Program 3 description', 'text', 'Early phonics, reading, writing, foundational numeracy, creativity, and school readiness.', ''],
+            'prog4_title' => ['Program 4 name', 'text', 'Primary 1 - 6', ''], 'prog4_age' => ['Program 4 ages', 'text', 'Ages 5-11', ''],
+            'prog4_text' => ['Program 4 description', 'text', 'Comprehensive British-oriented primary curriculum building mastery in core subjects and leadership.', ''],
             'news_title'    => ['News heading', 'text', 'Latest News & Events', 'The posts themselves are managed under News & Events'],
             'news_subtitle' => ['News sub-heading', 'text', 'Keep up with the exciting activities at our school', ''],
             'cta_title' => ['Call-to-action heading', 'text', 'Ready to Give Your Child the Best Start?', ''],
@@ -73,15 +73,18 @@ function cms_registry() {
         'academics' => ['Academics page', 'fa-book-open', [
             'overview' => ['Curriculum overview', 'textarea', 'Our curriculum follows the British Early Years Foundation Stage (EYFS) framework, adapted to nurture the whole child - academically, socially, and spiritually. We believe in learning through play, exploration, and guided discovery.', ''],
             'approach' => ['Teaching approach', 'textarea', "We use a child-centered approach where each child's interests and abilities guide their learning journey. Our teachers observe, plan, and assess to ensure every child reaches their full potential.", ''],
-            'stage1_age' => ['Stage 1 ages', 'text', 'Ages 2-3', ''], 'stage1_title' => ['Stage 1 name', 'text', 'Nursery', ''],
-            'stage1_text' => ['Stage 1 description', 'textarea', 'The Nursery stage focuses on developing independence, social skills, and early communication through structured play and exploration.', ''],
-            'stage1_areas' => ['Stage 1 learning areas (one per line)', 'textarea', "Communication and language\nPhysical development\nPersonal, social and emotional development\nEarly literacy and numeracy\nCreative expression", ''],
-            'stage2_age' => ['Stage 2 ages', 'text', 'Ages 4-5', ''], 'stage2_title' => ['Stage 2 name', 'text', 'Reception', ''],
-            'stage2_text' => ['Stage 2 description', 'textarea', 'Reception builds on Nursery learning with more structured activities preparing children for formal education.', ''],
-            'stage2_areas' => ['Stage 2 learning areas (one per line)', 'textarea', "Phonics and early reading\nWriting development\nNumber concepts and problem-solving\nUnderstanding the world\nExpressive arts and design", ''],
-            'stage3_age' => ['Stage 3 ages', 'text', 'Ages 5-7', ''], 'stage3_title' => ['Stage 3 name', 'text', 'Year 1 & 2', ''],
-            'stage3_text' => ['Stage 3 description', 'textarea', 'Years 1 and 2 introduce more formal learning while maintaining a hands-on, engaging approach.', ''],
-            'stage3_areas' => ['Stage 3 learning areas (one per line)', 'textarea', "Reading comprehension\nCreative writing\nMathematics mastery\nScience investigation\nHistory and geography\nComputing skills", ''],
+            'stage1_age' => ['Stage 1 ages', 'text', '3 Months - 2 Years', ''], 'stage1_title' => ['Stage 1 name', 'text', 'Day Care', ''],
+            'stage1_text' => ['Stage 1 description', 'textarea', 'A warm, secure home-away-from-home providing gentle care, sensory stimulation, and early developmental milestones.', ''],
+            'stage1_areas' => ['Stage 1 learning areas (one per line)', 'textarea', "Sensory & motor play\nEarly communication & songs\nSafe rest & feeding routines\nSocial bonding & comfort", ''],
+            'stage2_age' => ['Stage 2 ages', 'text', 'Ages 2-3', ''], 'stage2_title' => ['Stage 2 name', 'text', 'Pre-Nursery', ''],
+            'stage2_text' => ['Stage 2 description', 'textarea', 'Pre-Nursery nurtures independence, early social skills, and joyful communication through structured play and guided discovery.', ''],
+            'stage2_areas' => ['Stage 2 learning areas (one per line)', 'textarea', "Communication and language\nPhysical & motor development\nPersonal, social and emotional growth\nPre-literacy & number songs\nCreative play & expression", ''],
+            'stage3_age' => ['Stage 3 ages', 'text', 'Ages 3-5', ''], 'stage3_title' => ['Stage 3 name', 'text', 'Nursery 1 - 2', ''],
+            'stage3_text' => ['Stage 3 description', 'textarea', 'Nursery 1 and 2 build strong early phonics, reading, writing, numeracy, and confidence for primary education.', ''],
+            'stage3_areas' => ['Stage 3 learning areas (one per line)', 'textarea', "Phonics and early reading\nHandwriting & expression\nNumber concepts & problem-solving\nUnderstanding the world\nExpressive arts and design", ''],
+            'stage4_age' => ['Stage 4 ages', 'text', 'Ages 5-11', ''], 'stage4_title' => ['Stage 4 name', 'text', 'Primary 1 - 6', ''],
+            'stage4_text' => ['Stage 4 description', 'textarea', 'Primary 1 through 6 deliver a rigorous British-oriented curriculum fostering academic excellence, critical thinking, and character.', ''],
+            'stage4_areas' => ['Stage 4 learning areas (one per line)', 'textarea', "English language & reading comprehension\nMathematics mastery\nScience & investigation\nICT & computing skills\nSocial studies, history & geography\nMoral values & creative arts", ''],
             'quote' => ['Quote text', 'text', 'Play is the highest form of research.', ''],
             'quote_by' => ['Quote author', 'text', '- Albert Einstein', ''],
             'approach_image' => ['Approach image', 'image', '', ''],
@@ -175,6 +178,22 @@ function school_hours() {
         if (strpos($line, ':') !== false) { [$d, $t] = explode(':', $line, 2); $out[trim($d)] = trim($t); }
     }
     return $out ?: SCHOOL_HOURS;
+}
+
+/** Official School Classes in progression order: Day Care, Pre-Nursery, Nursery 1-2, Primary 1-6 */
+function school_official_classes() {
+    return [
+        'Day Care',
+        'Pre-Nursery',
+        'Nursery 1',
+        'Nursery 2',
+        'Primary 1',
+        'Primary 2',
+        'Primary 3',
+        'Primary 4',
+        'Primary 5',
+        'Primary 6',
+    ];
 }
 
 /** Educational Philosophy: The Six Developmental Pillars */

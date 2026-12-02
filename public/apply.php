@@ -4,7 +4,9 @@ require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/security.php';
 require_once __DIR__ . '/../includes/ApplicationHelper.php';
 require_once __DIR__ . '/../includes/application-components.php';
+require_once __DIR__ . '/../includes/SystemSchema.php';
 
+SystemSchema::ensureAll();
 ApplicationHelper::ensureSchema();
 
 $pageTitle = 'Apply Now - Online Admission Application';
@@ -17,10 +19,15 @@ $message = '';
 $messageType = '';
 $applied = null;
 
-// Get available classes
+// Get available classes ordered by official school progression
 $classes = $db->getRows(
-    "SELECT * FROM classes WHERE is_active = 1 ORDER BY class_name"
+    "SELECT * FROM classes WHERE is_active = 1 ORDER BY FIELD(class_name, 'Day Care', 'Pre-Nursery', 'Nursery 1', 'Nursery 2', 'Primary 1', 'Primary 2', 'Primary 3', 'Primary 4', 'Primary 5', 'Primary 6'), class_name, section"
 );
+if (empty($classes)) {
+    foreach (school_official_classes() as $idx => $clsName) {
+        $classes[] = ['id' => $idx + 1, 'class_name' => $clsName, 'section' => ''];
+    }
+}
 
 $catalog = ApplicationHelper::getDocumentCatalog();
 
