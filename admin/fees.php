@@ -4,8 +4,10 @@ require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/security.php';
 require_once __DIR__ . '/../includes/ApplicationHelper.php';
 require_once __DIR__ . '/../includes/paystack.php';
+require_once __DIR__ . '/../includes/SystemSchema.php';
 
 Security::requireRole('admin');
+SystemSchema::ensureAll();
 ApplicationHelper::ensureSchema();
 
 $pageTitle = 'Fee Management';
@@ -1190,8 +1192,8 @@ function getPaymentStatus($paid, $total) {
                     <select id="fee_structure_id" name="fee_structure_id" class="form-control">
                         <option value="">-- Select Fee Type (Optional) --</option>
                         <?php foreach ($feeStructures as $fee): ?>
-                        <option value="<?php echo e($fee['id']); ?>">
-                            <?php echo htmlspecialchars($fee['fee_type'] . ' - ' . $fee['term'] . ' ' . $fee['academic_year'] . ' (₦' . number_format($fee['amount'], 2) . ')'); ?>
+                        <option value="<?php echo e($fee['id']); ?>" data-amount="<?php echo e($fee['amount']); ?>">
+                            <?php echo htmlspecialchars($fee['fee_type'] . ' (' . trim(($fee['class_name'] ?? '') . ' ' . ($fee['section'] ?? '')) . ') - ' . $fee['term'] . ' ' . $fee['academic_year'] . ' (₦' . number_format($fee['amount'], 2) . ')'); ?>
                         </option>
                         <?php endforeach; ?>
                     </select>

@@ -61,9 +61,10 @@ class SystemSchema
                 $db->exec("DELETE FROM site_content WHERE content_key LIKE 'academics.stage%' AND (content_value LIKE '%Reception%' OR content_value LIKE '%Year 1%')");
             } catch (Throwable $e) {}
 
-            // Ensure official school classes & backend subjects exist
+            // Ensure official school classes, backend subjects & official fee structures exist
             self::ensureOfficialClasses($db);
             self::ensureOfficialSubjects($db);
+            self::ensureOfficialFeeStructures($db);
 
             // 2. Expand students table with extra fields from the New Admission form
             $studentCols = self::getTableColumns($db, 'students');
@@ -310,6 +311,62 @@ class SystemSchema
             }
         } catch (Throwable $e) {
             error_log("SystemSchema::ensureOfficialSubjects warning: " . $e->getMessage());
+        }
+    }
+
+    /**
+     * Removes legacy 2024-2025 demo fee rows (if unreferenced by payments) and seeds
+     * the official school fee structure across all active official classes.
+     */
+    private static function ensureOfficialFeeStructures(PDO $db): void
+    {
+        try {
+            // 1. Safely remove old 2024-2025 demo rows (150k Tuition, 50k Dev Levy, 25k Sports) only if no payments link to them
+            $db->exec(
+                "DELETE fs FROM fee_structure fs
+                 LEFT JOIN payments p ON p.fee_structure_id = fs.id
+                 WHERE fs.academic_year = '2024-2025'
+                   AND fs.fee_type IN ('Tuition Fee', 'Development Levy', 'Sports Fee')
+                   AND fs.amount IN (150000.00, 50000.00, 25000.00)
+                   AND p.id IS NULL"
+            );
+
+            // 2. Seed official fee items for current academic year across all active classes
+            $year = function_exists('currentAcademicYear') ? currentAcademicYear() : (date('Y') . '-' . (date('Y') + 1));
+            $officialFees = [
+                ['Form',                          2000.00,  1, 'Admission application form fee'],
+                ['Registration Fee',              10000.00, 1, 'New student registration fee'],
+                ['Tuition Fee',                   45000.00, 1, 'Termly tuition fee'],
+                ['Development Fee',               2000.00,  1, 'School development levy'],
+                ['PTA Levy',                      2000.00,  1, 'Parents Teachers Association levy'],
+                ['Exam Fee',                      2000.00,  1, 'Termly examination fee'],
+                ['Uniform',                       10000.00, 0, 'Official school uniform'],
+                ['1 Pair of Stocking',            1500.00,  0, '1 pair of school stockings'],
+                ['1 P.E. Uniform',                9000.00,  0, 'Physical Education uniform'],
+                ['1 Friday Wear',                 5000.00,  0, 'Official Friday wear'],
+                ['1 Outing Polo',                 5000.00,  0, 'Official school outing polo'],
+                ['1 Tie',                         1500.00,  0, 'Official school tie'],
+                ['Textbooks / Writing Materials', 36000.00, 0, 'Textbooks and writing materials'],
+            ];
+
+            $classes = $db->query("SELECT id FROM classes WHERE is_active = 1")->fetchAll(PDO::FETCH_COLUMN);
+            if (!$classes) {
+                return;
+            }
+
+            $chk = $db->prepare("SELECT id FROM fee_structure WHERE class_id = ? AND fee_type = ? AND academic_year = ? LIMIT 1");
+            $ins = $db->prepare("INSERT INTO fee_structure (class_id, fee_type, amount, term, academic_year, is_mandatory, description) VALUES (?, ?, ?, 'Term 1', ?, ?, ?)");
+
+            foreach ($classes as $classId) {
+                foreach ($officialFees as [$feeType, $amount, $mandatory, $desc]) {
+                    $chk->execute([$classId, $feeType, $year]);
+                    if (!$chk->fetchColumn()) {
+                        $ins->execute([$classId, $feeType, $amount, $year, $mandatory, $desc]);
+                    }
+                }
+            }
+        } catch (Throwable $e) {
+            error_log("SystemSchema::ensureOfficialFeeStructures warning: " . $e->getMessage());
         }
     }
 

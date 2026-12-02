@@ -544,6 +544,10 @@ test('admin/subjects.php invokes SystemSchema::ensureAll()', strpos($adminSubj, 
 $acadCheck = file_get_contents(__DIR__ . '/../public/academics.php');
 test('public/academics.php includes Stage 4 (Primary 1-6) and keeps 14 backend subjects off frontend', strpos($acadCheck, 'academics.stage4_title') !== false && strpos($acadCheck, 'Quantitative Reasoning') === false);
 
+test('SystemSchema defines ensureOfficialFeeStructures with official fees', strpos($sysSchema, 'function ensureOfficialFeeStructures') !== false && strpos($sysSchema, "'Tuition Fee'") !== false && strpos($sysSchema, '45000.00') !== false && strpos($sysSchema, "'Textbooks / Writing Materials'") !== false);
+$adminFees = file_get_contents(__DIR__ . '/../admin/fees.php');
+test('admin/fees.php invokes SystemSchema::ensureAll()', strpos($adminFees, 'SystemSchema::ensureAll()') !== false);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);
