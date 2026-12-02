@@ -2,8 +2,11 @@
 // student/results.php - Student Results View
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/security.php';
+require_once __DIR__ . '/../includes/SystemSchema.php';
+require_once __DIR__ . '/../includes/FeeBalanceHelper.php';
 
 Security::requireRole('student');
+SystemSchema::ensureAll();
 
 $pageTitle = 'My Results';
 $extraJS = ['results.js', 'chart.js'];
@@ -49,11 +52,15 @@ $terms = $db->getRows(
 $selectedTerm = in_array($_GET['term'] ?? '', ['Term 1', 'Term 2', 'Term 3'], true) ? $_GET['term'] : ($terms[0]['term'] ?? '');
 $selectedYear = preg_match('/^\d{4}-\d{4}$/', $_GET['year'] ?? '') ? $_GET['year'] : ($terms[0]['academic_year'] ?? '');
 
+// Enforce fee clearance before student can view results
+$feeClearance = FeeBalanceHelper::canViewResults((int)$student['id'], $selectedYear ?: currentAcademicYear());
+$resultsLocked = !$feeClearance['allowed'];
+
 // Get results for selected term
 $results = [];
 $termSummary = [];
 
-if ($selectedTerm && $selectedYear) {
+if (!$resultsLocked && $selectedTerm && $selectedYear) {
     $results = $db->getRows(
         "SELECT r.*, s.subject_name, s.subject_code
          FROM results r
@@ -91,8 +98,8 @@ if ($selectedTerm && $selectedYear) {
 }
 
 
-// Get performance chart data
-$performanceData = $db->getRows(
+// Get performance chart data (only when fee clearance is met)
+$performanceData = $resultsLocked ? [] : $db->getRows(
     "SELECT r.term, r.academic_year, AVG((r.score / r.max_score) * 100) as average
      FROM results r
      WHERE r.student_id = ? AND r.is_approved = 1
@@ -352,7 +359,7 @@ $performanceData = $db->getRows(
 
                     <button type="submit" class="btn btn-primary">View Results</button>
 
-                    <?php if (!empty($results)): ?>
+                    <?php if (!$resultsLocked && !empty($results)): ?>
                     <a href="report-card?term=<?php echo urlencode($selectedTerm); ?>&year=<?php echo urlencode($selectedYear); ?>" target="_blank" rel="noopener"
                        class="btn btn-accent">
                         <i class="fas fa-download"></i> Download Report
@@ -363,7 +370,9 @@ $performanceData = $db->getRows(
             </div>
         </div>
 
-        <?php if (!empty($results)): ?>
+        <?php if ($resultsLocked): ?>
+            <?php FeeBalanceHelper::renderResultsLockedCard($feeClearance['status'], BASE_URL . '/student/fees'); ?>
+        <?php elseif (!empty($results)): ?>
         <!-- Results Table -->
         <div class="card">
             <div class="card-header">
@@ -514,7 +523,7 @@ $performanceData = $db->getRows(
         <?php endif; ?>
 
         <!-- Performance by Subject Chart -->
-        <?php if (!empty($results)): ?>
+        <?php if (!$resultsLocked && !empty($results)): ?>
         <div class="card">
             <div class="card-header">
                 <h3><i class="fas fa-chart-bar"></i> Performance by Subject</h3>

@@ -1,6 +1,8 @@
 <?php
 // includes/report_card.php - printable term report card (approved results only)
 
+require_once __DIR__ . '/FeeBalanceHelper.php';
+
 function render_report_card($studentId, $term, $year) {
     $db = db();
     $studentId = (int)$studentId;
@@ -10,6 +12,25 @@ function render_report_card($studentId, $term, $year) {
          FROM students s JOIN users u ON s.user_id = u.id LEFT JOIN classes c ON s.class_id = c.id
          LEFT JOIN teachers t ON c.teacher_id = t.id LEFT JOIN users tu ON t.user_id = tu.id WHERE s.id = ?", [$studentId]) : null;
     if (!st_ok($st)) { http_response_code(404); }
+
+    // Enforce fee clearance before students/parents can view or print the report card
+    if ($st) {
+        $clearance = FeeBalanceHelper::canViewResults($studentId, $year);
+        if (!$clearance['allowed']) {
+            http_response_code(403);
+            $status = $clearance['status'];
+            $feesLink = (($_SESSION['user_role'] ?? '') === 'parent')
+                ? (BASE_URL . '/parent/fees?child=' . $studentId)
+                : (BASE_URL . '/student/fees');
+            ?><!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report Card Locked - <?php echo e(SCHOOL_NAME); ?></title><meta name="robots" content="noindex">
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;margin:0;padding:24px 16px;color:#1b2a41}.wrap{max-width:760px;margin:0 auto}.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#660033;color:#fff;text-decoration:none;font-weight:700}table{width:100%;border-collapse:collapse}th,td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left;font-size:.9rem}th{background:#f8fafc}</style></head><body><div class="wrap">
+<?php FeeBalanceHelper::renderResultsLockedCard($status, $feesLink); ?>
+</div></body></html><?php
+            return;
+        }
+    }
     $rows = $st ? $db->getRows(
         "SELECT sub.subject_name,
                 SUM(CASE WHEN r.assessment_type IN ('test','assignment','project') THEN r.score ELSE 0 END) AS ca,

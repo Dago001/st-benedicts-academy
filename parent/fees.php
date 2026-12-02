@@ -2,8 +2,11 @@
 // parent/fees.php - View Fee Status
 require_once '../config/config.php';
 require_once '../config/security.php';
+require_once '../includes/SystemSchema.php';
+require_once '../includes/FeeBalanceHelper.php';
 
 Security::requireRole('parent');
+SystemSchema::ensureAll();
 
 $pageTitle = 'Fee Status';
 $extraCSS = ['dashboard.css'];
@@ -93,13 +96,8 @@ if ($selectedChildId) {
     );
 
     if ($child && $child['class_id']) {
-        // Get fee structure for child's class
-        $feeStructure = $db->getRows(
-            "SELECT * FROM fee_structure
-             WHERE class_id = ? AND academic_year = ?
-             ORDER BY term, is_mandatory DESC",
-            [$child['class_id'], $selectedYear]
-        );
+        $childFeeStatus = FeeBalanceHelper::getStudentFeeStatus((int)$selectedChildId, $selectedYear);
+        $feeStructure = $childFeeStatus['items'];
 
         // Get payments made
         $payments = $db->getRows(
@@ -112,31 +110,19 @@ if ($selectedChildId) {
             [$selectedChildId, $selectedYear]
         );
 
-        // Calculate summary
-        $totalFees = 0;
-        $totalPaid = 0;
         $totalPending = 0;
-
-        foreach ($feeStructure as $fee) {
-            $totalFees += $fee['amount'];
-        }
-
         foreach ($payments as $payment) {
-            if ($payment['status'] === 'completed') {
-                $totalPaid += $payment['amount'];
-            } elseif ($payment['status'] === 'pending') {
+            if ($payment['status'] === 'pending') {
                 $totalPending += $payment['amount'];
             }
         }
 
-        $balance = $totalFees - $totalPaid;
-
         $summary = [
-            'total_fees' => $totalFees,
-            'total_paid' => $totalPaid,
+            'total_fees' => $childFeeStatus['total_fees'],
+            'total_paid' => $childFeeStatus['total_paid'],
             'total_pending' => $totalPending,
-            'balance' => $balance,
-            'payment_percentage' => $totalFees > 0 ? round(($totalPaid / $totalFees) * 100, 2) : 0
+            'balance' => $childFeeStatus['outstanding_debt'],
+            'payment_percentage' => $childFeeStatus['payment_percent']
         ];
     }
 }
@@ -247,39 +233,44 @@ if ($selectedChildId) {
                         <?php echo e($summary['payment_percentage']); ?>% Paid
                     </div>
                 </div>
+                <?php if (($summary['balance'] ?? 0) > 0.01): ?>
+                <div class="alert alert-warning" style="background:#fffbeb; border:1px solid #fcd34d; color:#78350f; border-radius:10px; padding:12px 16px; margin-bottom:16px;">
+                    <i class="fas fa-lock" style="color:#660033; margin-right:6px;"></i>
+                    <strong>Outstanding Debt (₦<?php echo number_format($summary['balance'], 2); ?>):</strong>
+                    You may pay individual fee items in instalments, but any unpaid fees for <strong><?php echo e(trim(($child['class_name'] ?? '') . ' ' . ($child['section'] ?? ''))); ?></strong> remain as outstanding debt that must be cleared before viewing your child's academic results.
+                </div>
+                <?php endif; ?>
+
                 <div class="row mt-4">
                     <div class="col-md-6">
-                        <h5>Fee Structure</h5>
+                        <h5>Class Fee Breakdown (<?php echo e(trim(($child['class_name'] ?? '') . ' ' . ($child['section'] ?? ''))); ?>)</h5>
                         <table class="table table-sm">
                             <thead>
                                 <tr>
                                     <th>Fee Type</th>
-                                    <th>Term</th>
-                                    <th class="text-right">Amount (₦)</th>
+                                    <th class="text-right">Fee (₦)</th>
+                                    <th class="text-right">Paid (₦)</th>
+                                    <th class="text-right">Debt (₦)</th>
                                     <th>Status</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php foreach ($feeStructure as $fee): ?>
                                 <tr>
-                                    <td><?php echo htmlspecialchars($fee['fee_type']); ?></td>
-                                    <td><?php echo e($fee['term']); ?></td>
-                                    <td class="text-right"><?php echo number_format($fee['amount'], 2); ?></td>
                                     <td>
-                                        <?php
-                                        // Check if this fee has been paid
-                                        $paid = false;
-                                        foreach ($payments as $p) {
-                                            if ($p['fee_structure_id'] == $fee['id'] && $p['status'] == 'completed') {
-                                                $paid = true;
-                                                break;
-                                            }
-                                        }
-                                        ?>
-                                        <?php if ($paid): ?>
+                                        <?php echo htmlspecialchars($fee['fee_type']); ?>
+                                        <br><small class="text-muted"><?php echo e($fee['term']); ?></small>
+                                    </td>
+                                    <td class="text-right"><?php echo number_format($fee['amount'], 2); ?></td>
+                                    <td class="text-right" style="color:#15803d;"><?php echo number_format($fee['paid_amount'], 2); ?></td>
+                                    <td class="text-right" style="color:<?php echo $fee['balance'] > 0 ? '#660033' : '#15803d'; ?>; font-weight:700;"><?php echo number_format($fee['balance'], 2); ?></td>
+                                    <td>
+                                        <?php if ($fee['status'] === 'paid'): ?>
                                         <span class="badge badge-success">Paid</span>
+                                        <?php elseif ($fee['status'] === 'partial'): ?>
+                                        <span class="badge badge-warning">Partial</span>
                                         <?php else: ?>
-                                        <span class="badge badge-warning">Pending</span>
+                                        <span class="badge badge-danger">Unpaid</span>
                                         <?php endif; ?>
                                     </td>
                                 </tr>
@@ -287,8 +278,10 @@ if ($selectedChildId) {
                             </tbody>
                             <tfoot>
                                 <tr class="font-weight-bold">
-                                    <td colspan="2">TOTAL</td>
+                                    <td>TOTAL</td>
                                     <td class="text-right">₦<?php echo number_format($summary['total_fees'], 2); ?></td>
+                                    <td class="text-right" style="color:#15803d;">₦<?php echo number_format($summary['total_paid'], 2); ?></td>
+                                    <td class="text-right" style="color:#660033;">₦<?php echo number_format($summary['balance'], 2); ?></td>
                                     <td></td>
                                 </tr>
                             </tfoot>

@@ -548,6 +548,41 @@ test('SystemSchema defines ensureOfficialFeeStructures with official fees', strp
 $adminFees = file_get_contents(__DIR__ . '/../admin/fees.php');
 test('admin/fees.php invokes SystemSchema::ensureAll()', strpos($adminFees, 'SystemSchema::ensureAll()') !== false);
 
+echo "\n=== 20. CLASS-SPECIFIC FEES, PARTIAL PAYMENT DEBT & RESULTS CLEARANCE GATE ===\n";
+require_once __DIR__ . '/../includes/FeeBalanceHelper.php';
+test('FeeBalanceHelper defines getStudentFeeStatus, canViewResults, renderResultsLockedCard', method_exists('FeeBalanceHelper', 'getStudentFeeStatus') && method_exists('FeeBalanceHelper', 'canViewResults') && method_exists('FeeBalanceHelper', 'renderResultsLockedCard'));
+
+// Test renderResultsLockedCard HTML output with partial/unpaid debt
+ob_start();
+FeeBalanceHelper::renderResultsLockedCard([
+    'class_name' => 'Nursery 2 A',
+    'academic_year' => '2026-2027',
+    'total_fees' => 63000.0,
+    'total_paid' => 45000.0,
+    'outstanding_debt' => 18000.0,
+    'unpaid_items' => [
+        ['fee_type' => 'Registration Fee', 'term' => 'Term 1', 'amount' => 10000.0, 'paid_amount' => 0.0, 'balance' => 10000.0, 'status' => 'unpaid'],
+        ['fee_type' => 'Uniform', 'term' => 'Term 1', 'amount' => 10000.0, 'paid_amount' => 2000.0, 'balance' => 8000.0, 'status' => 'partial'],
+    ],
+], '/student/fees');
+$lockedHtml = ob_get_clean();
+test('renderResultsLockedCard renders outstanding debt, unpaid & partial items, and pay link', strpos($lockedHtml, '18,000.00') !== false && strpos($lockedHtml, 'Registration Fee') !== false && strpos($lockedHtml, 'Partial') !== false && strpos($lockedHtml, '/student/fees') !== false);
+
+$stFees = file_get_contents(__DIR__ . '/../student/fees.php');
+test('student/fees.php uses FeeBalanceHelper::getStudentFeeStatus', strpos($stFees, 'FeeBalanceHelper::getStudentFeeStatus') !== false);
+
+$prFees = file_get_contents(__DIR__ . '/../parent/fees.php');
+test('parent/fees.php uses FeeBalanceHelper::getStudentFeeStatus and shows Debt column', strpos($prFees, 'FeeBalanceHelper::getStudentFeeStatus') !== false && strpos($prFees, 'Debt (₦)') !== false);
+
+$stRes = file_get_contents(__DIR__ . '/../student/results.php');
+test('student/results.php enforces FeeBalanceHelper::canViewResults and renders locked card once', strpos($stRes, 'FeeBalanceHelper::canViewResults') !== false && substr_count($stRes, 'renderResultsLockedCard') === 1);
+
+$prPerf = file_get_contents(__DIR__ . '/../parent/child-performance.php');
+test('parent/child-performance.php enforces FeeBalanceHelper::canViewResults', strpos($prPerf, 'FeeBalanceHelper::canViewResults') !== false && strpos($prPerf, 'renderResultsLockedCard') !== false);
+
+$rcFile = file_get_contents(__DIR__ . '/../includes/report_card.php');
+test('includes/report_card.php enforces FeeBalanceHelper::canViewResults with HTTP 403', strpos($rcFile, 'FeeBalanceHelper::canViewResults') !== false && strpos($rcFile, 'http_response_code(403)') !== false);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

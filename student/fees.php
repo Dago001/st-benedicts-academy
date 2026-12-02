@@ -2,8 +2,11 @@
 // student/fee.php - Student Fee View Page (Redesigned with Attendance UI)
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/security.php';
+require_once __DIR__ . '/../includes/SystemSchema.php';
+require_once __DIR__ . '/../includes/FeeBalanceHelper.php';
 
 Security::requireRole('student');
+SystemSchema::ensureAll();
 
 $pageTitle = 'My Fees';
 $extraCSS = ['dashboard.css'];
@@ -49,25 +52,14 @@ $academicYears = $db->getRows(
     [$student['class_id']]
 );
 
-// Get all fee structures for student's class
-$feeStructures = $db->getRows(
-    "SELECT fs.*,
-            COALESCE((
-                SELECT SUM(amount)
-                FROM payments
-                WHERE fee_structure_id = fs.id
-                AND student_id = ?
-                AND status = 'completed'
-            ), 0) as paid_amount
-     FROM fee_structure fs
-     WHERE fs.class_id = ? AND fs.academic_year = ?
-     ORDER BY fs.term, fs.is_mandatory DESC, fs.fee_type",
-    [$student['id'], $student['class_id'], $selectedAcademicYear]
-);
+// Get itemized class-specific fee status (supports partial payments & outstanding debt)
+$feeStatus = FeeBalanceHelper::getStudentFeeStatus((int)$student['id'], $selectedAcademicYear);
+$feeStructures = $feeStatus['items'];
+$totalFees = $feeStatus['total_fees'];
+$totalPaid = $feeStatus['total_paid'];
+$outstandingBalance = $feeStatus['outstanding_debt'];
+$paymentPercentage = $feeStatus['payment_percent'];
 
-// Calculate totals
-$totalFees = 0;
-$totalPaid = 0;
 $outstandingByTerm = [
     'Term 1' => ['total' => 0, 'paid' => 0],
     'Term 2' => ['total' => 0, 'paid' => 0],
@@ -75,17 +67,11 @@ $outstandingByTerm = [
 ];
 
 foreach ($feeStructures as $fee) {
-    $totalFees += $fee['amount'];
-    $totalPaid += $fee['paid_amount'];
-
     if (isset($outstandingByTerm[$fee['term']])) {
         $outstandingByTerm[$fee['term']]['total'] += $fee['amount'];
         $outstandingByTerm[$fee['term']]['paid'] += $fee['paid_amount'];
     }
 }
-
-$outstandingBalance = $totalFees - $totalPaid;
-$paymentPercentage = $totalFees > 0 ? round(($totalPaid / $totalFees) * 100, 1) : 0;
 
 // Get payment history for selected year
 $paymentHistory = $db->getRows(
@@ -641,6 +627,16 @@ function getStatusBadge($paid, $total) {
                 </div>
             </div>
         </div>
+
+        <?php if ($outstandingBalance > 0.01): ?>
+        <div class="alert alert-warning" style="background:#fffbeb; border:1px solid #fcd34d; color:#78350f; border-radius:10px; padding:14px 18px; margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div>
+                <i class="fas fa-exclamation-triangle" style="color:#b45309; margin-right:6px;"></i>
+                <strong>Outstanding Fee Debt (₦<?php echo number_format($outstandingBalance, 2); ?>):</strong>
+                You can pay individual fees in part, but all unpaid fees for <strong><?php echo e($feeStatus['class_name']); ?></strong> remain as outstanding debt and must be cleared before viewing your academic results.
+            </div>
+        </div>
+        <?php endif; ?>
 
         <!-- Summary Cards -->
         <div class="stats-grid">

@@ -2,8 +2,11 @@
 // parent/child-performance.php - View Child's Academic Performance
 require_once '../config/config.php';
 require_once '../config/security.php';
+require_once '../includes/SystemSchema.php';
+require_once '../includes/FeeBalanceHelper.php';
 
 Security::requireRole('parent');
+SystemSchema::ensureAll();
 
 $pageTitle = 'Child Performance';
 $extraCSS = ['dashboard.css'];
@@ -61,14 +64,16 @@ if ($selectedChildId) {
     );
 }
 
-// Get child's performance data
+// Get child's performance data (gated behind class fee clearance)
 $results = [];
 $attendance = [];
 $performanceSummary = [];
+$feeClearance = $selectedChildId ? FeeBalanceHelper::canViewResults((int)$selectedChildId, $selectedYear) : ['allowed' => true, 'status' => null];
+$resultsLocked = !$feeClearance['allowed'];
 
 if ($selectedChildId && $selectedTerm && $selectedYear) {
-    // Get academic results
-    $results = $db->getRows(
+    // Get academic results only if class fees are cleared
+    $results = $resultsLocked ? [] : $db->getRows(
         "SELECT r.*, s.subject_name
          FROM results r
          JOIN subjects s ON r.subject_id = s.id
@@ -219,6 +224,9 @@ if ($selectedChildId) {
             </div>
         </div>
 
+        <?php if ($resultsLocked): ?>
+            <?php FeeBalanceHelper::renderResultsLockedCard($feeClearance['status'], BASE_URL . '/parent/fees?child=' . (int)$selectedChildId); ?>
+        <?php else: ?>
         <!-- Performance Summary Cards -->
         <div class="stats-grid">
             <div class="stat-card">
@@ -329,6 +337,7 @@ if ($selectedChildId) {
         </div>
 
         <!-- Attendance Summary -->
+        <?php endif; // end !$resultsLocked ?>
         <?php if ($attendance && $attendance['total_days'] > 0): ?>
         <div class="card">
             <div class="card-header">
