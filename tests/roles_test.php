@@ -583,6 +583,18 @@ test('parent/child-performance.php enforces FeeBalanceHelper::canViewResults', s
 $rcFile = file_get_contents(__DIR__ . '/../includes/report_card.php');
 test('includes/report_card.php enforces FeeBalanceHelper::canViewResults with HTTP 403', strpos($rcFile, 'FeeBalanceHelper::canViewResults') !== false && strpos($rcFile, 'http_response_code(403)') !== false);
 
+// Sidebar single-item active matching with query params
+$feeSiblings = [['fees?tab=structures', 'Fee Structure'], ['fees', 'Fee Collection']];
+$_GET = ['tab' => 'structures'];
+test('nav_item_is_active highlights ONLY Fee Structure on fees?tab=structures', nav_item_is_active('fees?tab=structures', 'fees', $feeSiblings) === true && nav_item_is_active('fees', 'fees', $feeSiblings) === false);
+$_GET = [];
+test('nav_item_is_active highlights ONLY Fee Collection on fees (no query)', nav_item_is_active('fees?tab=structures', 'fees', $feeSiblings) === false && nav_item_is_active('fees', 'fees', $feeSiblings) === true);
+
+$setSiblings = [['settings?tab=system', 'Admin Settings'], ['settings', 'Settings']];
+$_GET = ['tab' => 'system'];
+test('nav_item_is_active highlights ONLY Admin Settings on settings?tab=system', nav_item_is_active('settings?tab=system', 'settings', $setSiblings) === true && nav_item_is_active('settings', 'settings', $setSiblings) === false);
+$_GET = [];
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

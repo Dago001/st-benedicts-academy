@@ -156,6 +156,50 @@ if (!function_exists('nav_sections')) {
     }
 }
 
+if (!function_exists('nav_item_is_active')) {
+    /**
+     * Exact active-state check supporting query parameters (e.g. fees?tab=structures vs fees,
+     * settings?tab=system vs settings) so ONLY ONE sidebar item is ever highlighted.
+     */
+    function nav_item_is_active($itemFile, $activePage, $allItems = []) {
+        $parts = explode('?', (string)$itemFile, 2);
+        $base  = $parts[0];
+        $query = $parts[1] ?? '';
+
+        if ($activePage !== $base) {
+            return false;
+        }
+
+        if ($query !== '') {
+            parse_str($query, $reqParams);
+            foreach ($reqParams as $k => $v) {
+                if (!isset($_GET[$k]) || (string)$_GET[$k] !== (string)$v) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        foreach ($allItems as $other) {
+            $oParts = explode('?', (string)($other[0] ?? ''), 2);
+            if ($oParts[0] === $base && !empty($oParts[1])) {
+                parse_str($oParts[1], $oParams);
+                $matched = true;
+                foreach ($oParams as $k => $v) {
+                    if (!isset($_GET[$k]) || (string)$_GET[$k] !== (string)$v) {
+                        $matched = false;
+                        break;
+                    }
+                }
+                if ($matched) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+}
+
 if (!function_exists('nav_items')) {
     /** Flattened nav items fallback */
     function nav_items($role) {
@@ -263,8 +307,7 @@ if (!function_exists('render_sidebar')) {
                             $url = (strpos($file, '/') !== false || strpos($file, 'http') === 0)
                                 ? (strpos($file, '../') === 0 ? BASE_URL . substr($file, 2) : $file)
                                 : BASE_URL . '/' . $baseRoleDir . '/' . $file;
-                            $checkKey = explode('?', $file)[0];
-                            $isActive = ($active === $checkKey);
+                            $isActive = nav_item_is_active($file, $active, $items);
                         ?>
                         <li class="nav-section-item <?php echo $isActive ? 'active' : ''; ?>">
                             <a href="<?php echo e($url); ?>" class="nav-link-btn <?php echo e($accent); ?><?php echo $isActive ? ' is-active' : ''; ?>"<?php echo $isActive ? ' aria-current="page"' : ''; ?>>
@@ -293,8 +336,7 @@ if (!function_exists('render_sidebar')) {
                             $url = (strpos($file, '/') !== false || strpos($file, 'http') === 0)
                                 ? (strpos($file, '../') === 0 ? BASE_URL . substr($file, 2) : $file)
                                 : BASE_URL . '/' . $baseRoleDir . '/' . $file;
-                            $checkKey = explode('?', $file)[0];
-                            $isActive = ($active === $checkKey);
+                            $isActive = nav_item_is_active($file, $active, $items);
                         ?>
                         <li class="nav-section-item <?php echo $isActive ? 'active' : ''; ?>">
                             <a href="<?php echo e($url); ?>" class="nav-link-btn <?php echo e($accent); ?><?php echo $isActive ? ' is-active' : ''; ?>"<?php echo $isActive ? ' aria-current="page"' : ''; ?>>

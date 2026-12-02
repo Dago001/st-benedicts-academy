@@ -584,6 +584,100 @@ function getPaymentStatus($paid, $total) {
 .payment-progress-bar.danger {
     background: linear-gradient(90deg, #dc3545, #c82333);
 }
+
+/* Clean 4-column executive KPI strip (no orphan cards) */
+.fee-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+.fee-kpi-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 3px rgba(0, 20, 64, 0.04);
+}
+.fee-kpi-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.fee-kpi-value {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #001440;
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+.fee-kpi-meta {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* Clean horizontal fee tabs (zero bullets, zero overlapping underline) */
+#feeTabs.nav-tabs {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 4px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    background: #f1f5f9;
+    border-radius: 10px;
+    border: none !important;
+}
+#feeTabs.nav-tabs .nav-item {
+    list-style: none !important;
+    margin: 0 !important;
+}
+#feeTabs.nav-tabs .nav-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    padding: 8px 14px !important;
+    border-radius: 8px !important;
+    border: none !important;
+    background: transparent !important;
+    color: #475569 !important;
+    font-size: 0.86rem !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+#feeTabs.nav-tabs .nav-link:hover {
+    background: rgba(255, 255, 255, 0.8) !important;
+    color: #001440 !important;
+}
+#feeTabs.nav-tabs .nav-link.active {
+    background: #001440 !important;
+    color: #ffffff !important;
+    box-shadow: 0 1px 3px rgba(0, 20, 64, 0.2);
+}
+#feeTabs.nav-tabs .nav-link.active::after {
+    display: none !important;
+}
+#feeTabs.nav-tabs .nav-link .badge {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+@media (max-width: 1024px) {
+    .fee-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .fee-kpi-strip { grid-template-columns: 1fr; }
+    #feeTabs.nav-tabs { flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
 </style>
 
 <div class="dashboard-container">
@@ -613,84 +707,47 @@ function getPaymentStatus($paid, $total) {
         </div>
         <?php endif; ?>
 
-        <!-- Summary Cards -->
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(0, 20, 64,0.1);">
-                    <i class="fas fa-users" style="color: #001440;"></i>
+        <!-- Executive 4-Card Fee Summary -->
+        <?php
+        $collectionRate = $totalExpectedFees > 0
+            ? round(($summary['total_collected'] / $totalExpectedFees) * 100, 1)
+            : 0;
+        ?>
+        <div class="fee-kpi-strip">
+            <div class="fee-kpi-card">
+                <div class="fee-kpi-label">
+                    <span>Total Collected</span>
+                    <i class="fas fa-check-circle" style="color:#15803d;"></i>
                 </div>
-                <div class="stat-content">
-                    <h3><?php echo e($summary['total_students_with_payments']); ?></h3>
-                    <p>Students with Payments</p>
-                </div>
+                <div class="fee-kpi-value" style="color:#15803d;">₦<?php echo number_format($summary['total_collected'], 2); ?></div>
+                <div class="fee-kpi-meta"><?php echo (int)$summary['total_transactions']; ?> payment(s) &bull; <?php echo (int)$summary['total_students_with_payments']; ?> student(s)</div>
             </div>
 
-            <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(40,167,69,0.1);">
-                    <i class="fas fa-credit-card" style="color: #28a745;"></i>
+            <div class="fee-kpi-card">
+                <div class="fee-kpi-label">
+                    <span>Total Outstanding</span>
+                    <i class="fas fa-clock" style="color:#660033;"></i>
                 </div>
-                <div class="stat-content">
-                    <h3><?php echo e($summary['total_transactions']); ?></h3>
-                    <p>Total Transactions</p>
-                </div>
+                <div class="fee-kpi-value" style="color:#660033;">₦<?php echo number_format($totalOutstanding, 2); ?></div>
+                <div class="fee-kpi-meta"><?php echo count($outstandingList); ?> student(s) with balance</div>
             </div>
 
-            <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(255,193,7,0.1);">
-                    <i class="fas fa-money-bill-wave" style="color: #ffc107;"></i>
+            <div class="fee-kpi-card">
+                <div class="fee-kpi-label">
+                    <span>Expected Fees</span>
+                    <i class="fas fa-calculator" style="color:#001440;"></i>
                 </div>
-                <div class="stat-content">
-                    <h3><?php echo '₦' . number_format($summary['total_collected'], 2); ?></h3>
-                    <p>Total Collected</p>
-                </div>
+                <div class="fee-kpi-value">₦<?php echo number_format($totalExpectedFees, 2); ?></div>
+                <div class="fee-kpi-meta">Current term &amp; class totals</div>
             </div>
 
-            <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(220,53,69,0.1);">
-                    <i class="fas fa-clock" style="color: #dc3545;"></i>
+            <div class="fee-kpi-card">
+                <div class="fee-kpi-label">
+                    <span>Collection Rate</span>
+                    <i class="fas fa-chart-line" style="color:#001440;"></i>
                 </div>
-                <div class="stat-content">
-                    <h3><?php echo '₦' . number_format($totalOutstanding, 2); ?></h3>
-                    <p>Total Outstanding</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Additional Stats -->
-        <div class="stats-grid secondary" style="grid-template-columns: repeat(3, 1fr); margin-top: -10px;">
-            <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(108,117,125,0.1);">
-                    <i class="fas fa-calculator" style="color: #6c757d;"></i>
-                </div>
-                <div class="stat-content">
-                    <h3><?php echo '₦' . number_format($totalExpectedFees, 2); ?></h3>
-                    <p>Total Expected Fees</p>
-                </div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(23,162,184,0.1);">
-                    <i class="fas fa-percent" style="color: #17a2b8;"></i>
-                </div>
-                <div class="stat-content">
-                    <h3><?php
-                        $collectionRate = $totalExpectedFees > 0
-                            ? round(($summary['total_collected'] / $totalExpectedFees) * 100, 1)
-                            : 0;
-                        echo $collectionRate . '%';
-                    ?></h3>
-                    <p>Collection Rate</p>
-                </div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon" style="background: rgba(111,66,193,0.1);">
-                    <i class="fas fa-users" style="color: #6f42c1;"></i>
-                </div>
-                <div class="stat-content">
-                    <h3><?php echo count($outstandingList); ?></h3>
-                    <p>Students with Outstanding</p>
-                </div>
+                <div class="fee-kpi-value"><?php echo $collectionRate; ?>%</div>
+                <div class="fee-kpi-meta">Collected vs expected</div>
             </div>
         </div>
 

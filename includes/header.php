@@ -169,8 +169,7 @@ if (function_exists('enforce_maintenance_mode')) {
                                 $url = (strpos($file, '/') !== false || strpos($file, 'http') === 0)
                                     ? (strpos($file, '../') === 0 ? BASE_URL . substr($file, 2) : $file)
                                     : BASE_URL . '/' . $baseRoleDir . '/' . $file;
-                                $checkKey = explode('?', $file)[0];
-                                $isActive = ($inPortal && $portalActive === $checkKey);
+                                $isActive = ($inPortal && function_exists('nav_item_is_active') && nav_item_is_active($file, $portalActive, $items));
                             ?>
                             <li class="nav-portal nav-portal-direct<?php echo $isActive ? ' active' : ''; ?>">
                                 <a href="<?php echo e($url); ?>" class="nav-portal-link <?php echo e($accent); ?><?php echo $isActive ? ' is-active' : ''; ?>"<?php echo $isActive ? ' aria-current="page"' : ''; ?>>
@@ -197,8 +196,7 @@ if (function_exists('enforce_maintenance_mode')) {
                                         $url = (strpos($file, '/') !== false || strpos($file, 'http') === 0)
                                             ? (strpos($file, '../') === 0 ? BASE_URL . substr($file, 2) : $file)
                                             : BASE_URL . '/' . $baseRoleDir . '/' . $file;
-                                        $checkKey = explode('?', $file)[0];
-                                        $isActive = ($inPortal && $portalActive === $checkKey);
+                                        $isActive = ($inPortal && function_exists('nav_item_is_active') && nav_item_is_active($file, $portalActive, $items));
                                     ?>
                                     <li class="nav-portal-subitem<?php echo $isActive ? ' active' : ''; ?>">
                                         <a href="<?php echo e($url); ?>" class="nav-portal-link <?php echo e($accent); ?><?php echo $isActive ? ' is-active' : ''; ?>"<?php echo $isActive ? ' aria-current="page"' : ''; ?>>
