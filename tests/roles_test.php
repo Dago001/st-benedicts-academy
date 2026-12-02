@@ -606,6 +606,22 @@ $adminFeesTabCheck = file_get_contents(__DIR__ . '/../admin/fees.php');
 test('admin/fees.php switches active tab based on ?tab= query param', strpos($adminFeesTabCheck, '$activeFeeTab') !== false && strpos($adminFeesTabCheck, "\$activeFeeTab === 'structures'") !== false && strpos($adminFeesTabCheck, "\$activeFeeTab === 'payments'") !== false);
 test('admin/fees.php separates Fee Structure vs Fee Collection views and removes header-actions', strpos($adminFeesTabCheck, '$isStructuresView') !== false && strpos($adminFeesTabCheck, '<div class="header-actions">') === false);
 
+// Anti-FOUC / Zero-Bounce Page Transition Guards
+$styleCssCheck = file_get_contents(__DIR__ . '/../assets/css/style.css');
+$dashboardCssCheck = file_get_contents(__DIR__ . '/../assets/css/dashboard.css');
+$headerCheck = file_get_contents(__DIR__ . '/../includes/header.php');
+$polishCheck = file_get_contents(__DIR__ . '/../assets/css/polish.css');
+$preloaderCheck = file_get_contents(__DIR__ . '/../assets/js/preloader.js');
+$mainJsCheck = file_get_contents(__DIR__ . '/../assets/js/main.js');
+
+test('style.css does not transition body background-color/color on page load', strpos($styleCssCheck, 'transition: background-color var(--transition-normal), color var(--transition-normal);') === false);
+test('dashboard.css uses unified 270px sidebar/main offset without load transition', strpos($dashboardCssCheck, 'margin-left: 270px;') !== false && strpos($dashboardCssCheck, 'transition: margin-left') === false);
+test('header.php installs is-preload & stb-arrival-loading guards before stylesheets', strpos($headerCheck, "root.classList.add('is-preload')") !== false && strpos($headerCheck, "root.classList.add('stb-arrival-loading')") !== false);
+test('header.php loads polish.css BEFORE jquery/chartjs scripts to prevent CSSOM delay', strpos($headerCheck, 'assets/css/polish.css') < strpos($headerCheck, 'jquery-3.6.0.min.js'));
+test('polish.css suppresses load-time transitions under html.is-preload', strpos($polishCheck, 'html.is-preload *:not(.stb-page-preloader)') !== false);
+test('preloader.js persists stb_navigating across navigation and releases is-preload after settled paint', strpos($preloaderCheck, "sessionStorage.setItem('stb_navigating', '1')") !== false && strpos($preloaderCheck, "root.classList.remove('is-preload')") !== false);
+test('main.js does not apply late dark-mode class at end of body', strpos($mainJsCheck, "document.body.classList.add('dark-mode')") === false);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

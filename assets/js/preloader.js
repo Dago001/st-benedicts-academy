@@ -9,10 +9,29 @@
         var isNavigating = false;
         var navTimer = null;
         var safetyTimer = null;
-        var DURATION_MS = 1350; // 1.35s spin before showing destination page
+        var revealTimer = null;
+        var DURATION_MS = 1000; // 1.0s spin before showing destination page
 
         function getPreloader() {
             return document.getElementById('stbPagePreloader');
+        }
+
+        function markNavigating() {
+            try { sessionStorage.setItem('stb_navigating', '1'); } catch (e) {}
+        }
+
+        function clearNavigating() {
+            try { sessionStorage.removeItem('stb_navigating'); } catch (e) {}
+        }
+
+        function releasePreloadGuard() {
+            var root = document.documentElement;
+            if (!root) return;
+            requestAnimationFrame(function() {
+                requestAnimationFrame(function() {
+                    root.classList.remove('is-preload');
+                });
+            });
         }
 
         function showPreloader() {
@@ -27,17 +46,23 @@
             isNavigating = false;
             if (navTimer) { clearTimeout(navTimer); navTimer = null; }
             if (safetyTimer) { clearTimeout(safetyTimer); safetyTimer = null; }
+            if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
+            clearNavigating();
+            document.documentElement.classList.remove('stb-arrival-loading');
             var el = getPreloader();
-            if (!el) return;
-            el.classList.remove('is-active');
-            el.classList.add('is-hidden');
-            el.setAttribute('aria-hidden', 'true');
+            if (el) {
+                el.classList.remove('is-active');
+                el.classList.add('is-hidden');
+                el.setAttribute('aria-hidden', 'true');
+            }
+            releasePreloadGuard();
         }
 
         function navigateWithSpinner(url) {
             if (isNavigating) return;
             isNavigating = true;
 
+            markNavigating();
             showPreloader();
 
             navTimer = setTimeout(function() {
@@ -133,6 +158,7 @@
             }
 
             // Show spinning logo while the form submits to the server
+            markNavigating();
             showPreloader();
         });
 
@@ -141,13 +167,21 @@
             hidePreloader();
         });
 
-        // Hide preloader smoothly after page is fully ready
-        if (document.readyState === 'complete') {
-            setTimeout(hidePreloader, 200);
-        } else {
-            window.addEventListener('load', function() {
-                setTimeout(hidePreloader, 200);
+        // Reveal page cleanly only after all stylesheets, bottom <style>, DataTables & DOM scripts settle
+        function revealSettledPage() {
+            requestAnimationFrame(function() {
+                requestAnimationFrame(function() {
+                    hidePreloader();
+                });
             });
+        }
+
+        if (document.readyState === 'complete') {
+            revealSettledPage();
+        } else {
+            window.addEventListener('load', revealSettledPage);
+            // Fallback so a slow external image/font never holds the preloader open
+            revealTimer = setTimeout(revealSettledPage, 900);
         }
     }
 

@@ -3,7 +3,7 @@
 // Expects config/config.php + config/security.php to be loaded by the page.
 require_once __DIR__ . '/layout.php';
 $currentPage = basename($_SERVER['PHP_SELF'], '.php');
-$assetVersion = '40';
+$assetVersion = '41';
 
 /** <link>/<script nonce="<?php echo CSP_NONCE; ?>"> only for assets that actually exist, so a missing file never causes a 404. */
 if (!function_exists('asset_exists')) {
@@ -32,6 +32,46 @@ if (function_exists('enforce_maintenance_mode')) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#001440">
+    <script nonce="<?php echo CSP_NONCE; ?>">
+        (function () {
+            var root = document.documentElement;
+            root.classList.add('is-preload');
+            try {
+                if (sessionStorage.getItem('stb_navigating') === '1') {
+                    root.classList.add('stb-arrival-loading');
+                }
+            } catch (e) {}
+            // Hard fallback: never leave preload/arrival overlay stuck
+            setTimeout(function () {
+                root.classList.remove('stb-arrival-loading');
+                root.classList.remove('is-preload');
+            }, 2500);
+        })();
+    </script>
+    <style>
+        html.is-preload *:not(.stb-page-preloader):not(.stb-page-preloader *),
+        html.is-preload *:not(.stb-page-preloader):not(.stb-page-preloader *)::before,
+        html.is-preload *:not(.stb-page-preloader):not(.stb-page-preloader *)::after {
+            transition: none !important;
+        }
+        html.stb-arrival-loading {
+            background-color: #001440;
+        }
+        html.stb-arrival-loading #stbPagePreloader {
+            display: flex !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
+            position: fixed;
+            inset: 0;
+            z-index: 1000000;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #001440 0%, #000c29 100%);
+        }
+        html.stb-arrival-loading body {
+            overflow: hidden !important;
+        }
+    </style>
     <title><?php echo e(SITE_NAME); ?> - <?php echo e($pageTitle ?? 'Home'); ?></title>
 
     <meta name="description" content="<?php echo e($pageDescription ?? "ST. BENEDICT'S EARLY YEARS BRITISH ACADEMY - Providing quality British Early Years education in Enugu, Nigeria"); ?>">
@@ -66,9 +106,6 @@ if (function_exists('enforce_maintenance_mode')) {
     <?php if ($isLoggedIn): ?>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/vendor/datatables/jquery.dataTables.min.css?v=1">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/sidebar-modern.css?v=<?php echo $assetVersion; ?>">
-    <script src="<?php echo BASE_URL; ?>/assets/vendor/chartjs/chart.umd.min.js?v=1"></script>
-    <script src="<?php echo BASE_URL; ?>/assets/vendor/jquery/jquery-3.6.0.min.js"></script>
-    <script src="<?php echo BASE_URL; ?>/assets/vendor/datatables/jquery.dataTables.min.js?v=1"></script>
     <?php endif; ?>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/style.css?v=<?php echo $assetVersion; ?>">
     <?php foreach (($extraCSS ?? []) as $css): if (asset_exists('css', $css)): ?>
@@ -76,6 +113,11 @@ if (function_exists('enforce_maintenance_mode')) {
     <?php endif; endforeach; ?>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/mobile.css?v=<?php echo $assetVersion; ?>">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/polish.css?v=<?php echo $assetVersion; ?>">
+    <?php if ($isLoggedIn): ?>
+    <script src="<?php echo BASE_URL; ?>/assets/vendor/chartjs/chart.umd.min.js?v=1"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/vendor/jquery/jquery-3.6.0.min.js"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/vendor/datatables/jquery.dataTables.min.js?v=1"></script>
+    <?php endif; ?>
     <?php if (function_exists('turnstile_script')) echo turnstile_script(); ?>
 </head>
 <body class="<?php echo $isLoggedIn ? 'is-auth role-' . e($_SESSION['user_role']) . ($inPortal ? ' in-portal' : '') : 'is-public'; ?>">

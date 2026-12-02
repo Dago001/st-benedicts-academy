@@ -139,7 +139,6 @@ body {
     color: var(--dark-gray);
     background-color: var(--white);
     overflow-x: hidden;
-    transition: background-color var(--transition-normal), color var(--transition-normal);
 }
 
 /* Typography */
@@ -149,7 +148,6 @@ h1, h2, h3, h4, h5, h6 {
     line-height: 1.2;
     margin-bottom: var(--spacing-md);
     color: var(--navy);
-    transition: color var(--transition-normal);
 }
 
 h1 { font-size: var(--font-size-4xl); }

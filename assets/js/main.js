@@ -486,11 +486,15 @@ function toggleTheme() {
     }
 }
 
-// Load saved theme
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme === 'dark') {
-    document.body.classList.add('dark-mode');
+// Ensure consistent brand light theme across all portal pages (prevents late color-inversion FOUC)
+if (document.body && document.body.classList.contains('dark-mode')) {
+    document.body.classList.remove('dark-mode');
 }
+try {
+    if (localStorage.getItem('theme') === 'dark') {
+        localStorage.removeItem('theme');
+    }
+} catch (e) {}
 
 // Export to Excel
 function exportToExcel(tableId, filename) {

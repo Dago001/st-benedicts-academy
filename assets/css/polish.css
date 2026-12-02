@@ -26,6 +26,20 @@ html {
     scroll-behavior: auto;
     scrollbar-gutter: stable;
 }
+/* Suppress all load-time color/layout transitions until first settled paint */
+html.is-preload *:not(.stb-page-preloader):not(.stb-page-preloader *),
+html.is-preload *:not(.stb-page-preloader):not(.stb-page-preloader *)::before,
+html.is-preload *:not(.stb-page-preloader):not(.stb-page-preloader *)::after {
+    transition: none !important;
+}
+html.stb-arrival-loading #stbPagePreloader {
+    display: flex !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+html.stb-arrival-loading body {
+    overflow: hidden !important;
+}
 @media (min-width: 769px) {
     html {
         overflow-y: scroll;
@@ -1405,7 +1419,7 @@ button.close:hover {
 .stb-preloader-backdrop {
     position: absolute !important;
     inset: 0 !important;
-    background: radial-gradient(circle at center, rgba(0, 20, 64, 0.94) 0%, rgba(0, 16, 38, 0.98) 100%) !important;
+    background: radial-gradient(circle at center, #001440 0%, #000c29 100%) !important;
     backdrop-filter: blur(10px) !important;
     -webkit-backdrop-filter: blur(10px) !important;
 }
