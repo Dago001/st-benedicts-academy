@@ -1470,7 +1470,6 @@ try {
                     <i class="fas fa-baby"></i>
                 </div>
                 <h3><?php echo cms_e('home.prog1_title'); ?></h3>
-                <p class="program-age"><?php echo cms_e('home.prog1_age'); ?></p>
                 <p class="program-desc"><?php echo cms_e('home.prog1_text'); ?></p>
                 <a href="<?php echo BASE_URL; ?>/public/academics" class="btn-link">Learn More <i class="fas fa-arrow-right"></i></a>
             </div>
@@ -1480,7 +1479,6 @@ try {
                     <i class="fas fa-child"></i>
                 </div>
                 <h3><?php echo cms_e('home.prog2_title'); ?></h3>
-                <p class="program-age"><?php echo cms_e('home.prog2_age'); ?></p>
                 <p class="program-desc"><?php echo cms_e('home.prog2_text'); ?></p>
                 <a href="<?php echo BASE_URL; ?>/public/academics" class="btn-link">Learn More <i class="fas fa-arrow-right"></i></a>
             </div>
@@ -1490,7 +1488,6 @@ try {
                     <i class="fas fa-user-graduate"></i>
                 </div>
                 <h3><?php echo cms_e('home.prog3_title'); ?></h3>
-                <p class="program-age"><?php echo cms_e('home.prog3_age'); ?></p>
                 <p class="program-desc"><?php echo cms_e('home.prog3_text'); ?></p>
                 <a href="<?php echo BASE_URL; ?>/public/academics" class="btn-link">Learn More <i class="fas fa-arrow-right"></i></a>
             </div>
@@ -1500,7 +1497,6 @@ try {
                     <i class="fas fa-music"></i>
                 </div>
                 <h3><?php echo cms_e('home.prog4_title'); ?></h3>
-                <p class="program-age"><?php echo cms_e('home.prog4_age'); ?></p>
                 <p class="program-desc"><?php echo cms_e('home.prog4_text'); ?></p>
                 <a href="<?php echo BASE_URL; ?>/public/academics" class="btn-link">Learn More <i class="fas fa-arrow-right"></i></a>
             </div>

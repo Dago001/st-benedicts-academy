@@ -186,16 +186,16 @@ class SchoolBot
                        'note' => 'After applying, our admissions team contacts you within 3-5 working days. You can check progress any time: send me your application number and the email you used.'];
 
             case 'age':
-                return self::r(['We admit children from 3 months to 11 years across four stages: Day Care (3 months – 2 years), Pre-Nursery (ages 2–3), Nursery 1–2 (ages 3–5), and Primary 1–6 (ages 5–11).'],
+                return self::r(['We welcome children across four progressive stages — Day Care, Pre-Nursery, Nursery 1–2, and Primary 1–6 — with class placement guided by readiness and assessment rather than rigid age restrictions.'],
                     [self::link('Online application', '/public/apply')], ['Our programmes', 'Admission requirements']);
 
             case 'programs':
                 $filter = self::classFilter($norm);
                 $all = [
-                    'Day Care'      => '3 months – 2 years: safe, loving care with sensory play and gentle developmental routines.',
-                    'Pre-Nursery'   => 'Ages 2–3: structured play, social interaction, motor skills, and early communication.',
-                    'Nursery 1 - 2' => 'Ages 3–5: early phonics, reading, writing, foundational numeracy, and school readiness.',
-                    'Primary 1 - 6' => 'Ages 5–11: comprehensive British-oriented primary curriculum building mastery in core subjects.',
+                    'Day Care'      => 'Safe, loving care with sensory play and gentle developmental routines.',
+                    'Pre-Nursery'   => 'Structured play, social interaction, motor skills, and early communication.',
+                    'Nursery 1 - 2' => 'Early phonics, reading, writing, foundational numeracy, and school readiness.',
+                    'Primary 1 - 6' => 'Comprehensive British-oriented primary curriculum building mastery in core subjects.',
                 ];
                 $list = [];
                 foreach ($all as $k => $v) {

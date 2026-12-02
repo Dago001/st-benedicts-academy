@@ -185,10 +185,10 @@ $schedule = ApplicationHelper::getAdmissionFeeSchedule();
             <div class="sec">
                 <h2><i class="fas fa-book-open"></i> Academic Programmes (British EYFS)</h2>
                 <div class="grid-2">
-                    <div class="box"><h3><?php echo e(cms('home.prog1_title')); ?> (<?php echo e(cms('home.prog1_age')); ?>)</h3><p><?php echo e(cms('home.prog1_text')); ?></p></div>
-                    <div class="box"><h3><?php echo e(cms('home.prog2_title')); ?> (<?php echo e(cms('home.prog2_age')); ?>)</h3><p><?php echo e(cms('home.prog2_text')); ?></p></div>
-                    <div class="box"><h3><?php echo e(cms('home.prog3_title')); ?> (<?php echo e(cms('home.prog3_age')); ?>)</h3><p><?php echo e(cms('home.prog3_text')); ?></p></div>
-                    <div class="box"><h3><?php echo e(cms('home.prog4_title')); ?> (<?php echo e(cms('home.prog4_age')); ?>)</h3><p><?php echo e(cms('home.prog4_text')); ?></p></div>
+                    <div class="box"><h3><?php echo e(cms('home.prog1_title')); ?></h3><p><?php echo e(cms('home.prog1_text')); ?></p></div>
+                    <div class="box"><h3><?php echo e(cms('home.prog2_title')); ?></h3><p><?php echo e(cms('home.prog2_text')); ?></p></div>
+                    <div class="box"><h3><?php echo e(cms('home.prog3_title')); ?></h3><p><?php echo e(cms('home.prog3_text')); ?></p></div>
+                    <div class="box"><h3><?php echo e(cms('home.prog4_title')); ?></h3><p><?php echo e(cms('home.prog4_text')); ?></p></div>
                 </div>
             </div>
 

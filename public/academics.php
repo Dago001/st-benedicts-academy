@@ -604,9 +604,8 @@ if ($db) {
 <section class="key-stages">
     <div class="container">
         <div class="stages-grid">
-            <!-- Nursery Stage -->
+            <!-- Day Care Stage -->
             <div class="stage-card">
-                <div class="stage-age"><?php echo cms_e('academics.stage1_age'); ?></div>
                 <h3 class="stage-title"><?php echo cms_e('academics.stage1_title'); ?></h3>
                 <div class="stage-content">
                     <p><?php echo cms_e('academics.stage1_text'); ?></p>
@@ -615,9 +614,8 @@ if ($db) {
                 </div>
             </div>
 
-            <!-- Reception Stage -->
+            <!-- Pre-Nursery Stage -->
             <div class="stage-card">
-                <div class="stage-age"><?php echo cms_e('academics.stage2_age'); ?></div>
                 <h3 class="stage-title"><?php echo cms_e('academics.stage2_title'); ?></h3>
                 <div class="stage-content">
                     <p><?php echo cms_e('academics.stage2_text'); ?></p>
@@ -628,7 +626,6 @@ if ($db) {
 
             <!-- Nursery 1-2 Stage -->
             <div class="stage-card">
-                <div class="stage-age"><?php echo cms_e('academics.stage3_age'); ?></div>
                 <h3 class="stage-title"><?php echo cms_e('academics.stage3_title'); ?></h3>
                 <div class="stage-content">
                     <p><?php echo cms_e('academics.stage3_text'); ?></p>
@@ -639,7 +636,6 @@ if ($db) {
 
             <!-- Primary 1-6 Stage -->
             <div class="stage-card">
-                <div class="stage-age"><?php echo cms_e('academics.stage4_age'); ?></div>
                 <h3 class="stage-title"><?php echo cms_e('academics.stage4_title'); ?></h3>
                 <div class="stage-content">
                     <p><?php echo cms_e('academics.stage4_text'); ?></p>
