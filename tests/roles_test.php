@@ -621,6 +621,7 @@ test('header.php loads polish.css BEFORE jquery/chartjs scripts to prevent CSSOM
 test('polish.css suppresses load-time transitions under html.is-preload', strpos($polishCheck, 'html.is-preload *:not(.stb-page-preloader)') !== false);
 test('preloader.js persists stb_navigating across navigation and releases is-preload after settled paint', strpos($preloaderCheck, "sessionStorage.setItem('stb_navigating', '1')") !== false && strpos($preloaderCheck, "root.classList.remove('is-preload')") !== false);
 test('main.js does not apply late dark-mode class at end of body', strpos($mainJsCheck, "document.body.classList.add('dark-mode')") === false);
+test('main.js only swaps lazy img.src when data-src is present (prevents undefined broken images)', strpos($mainJsCheck, 'img[loading="lazy"][data-src]') !== false && strpos($mainJsCheck, 'if (img.dataset.src)') !== false);
 
 // Fee Collection Tab Switching & Floating WhatsApp Chat Button
 test('admin/fees.php binds click handler for #feeTabs [data-toggle="tab"] switching', strpos($adminFeesTabCheck, '#feeTabs [data-toggle="tab"]') !== false);

@@ -219,14 +219,16 @@ document.addEventListener('DOMContentLoaded', function() {
         element.addEventListener('mouseleave', hideTooltip);
     });
 
-    // Lazy loading images
-    const lazyImages = document.querySelectorAll('img[loading="lazy"]');
-    if ('IntersectionObserver' in window) {
+    // Lazy loading images (only swap src when data-src is explicitly present)
+    const lazyImages = document.querySelectorAll('img[loading="lazy"][data-src]');
+    if ('IntersectionObserver' in window && lazyImages.length > 0) {
         const imageObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const img = entry.target;
-                    img.src = img.dataset.src;
+                    if (img.dataset.src) {
+                        img.src = img.dataset.src;
+                    }
                     img.classList.add('loaded');
                     imageObserver.unobserve(img);
                 }
