@@ -660,6 +660,11 @@ test('includes/header.php emits og:url, school-logo-share.jpg with version cache
     strpos($headerCheck, 'rel="image_src"') !== false
 );
 
+// Mobile School Assistant Chat Layout
+$chatbotCssCheck = file_get_contents(__DIR__ . '/../assets/css/chatbot.css');
+test('polish.css excludes .chatbot-input from mobile 100% submit button stretch', strpos($polishCheck, 'body form:not(.chatbot-input) button[type="submit"]') !== false);
+test('chatbot.css locks send button to 44x44 circle and uses 100dvh on mobile', strpos($chatbotCssCheck, 'flex: 0 0 44px !important') !== false && strpos($chatbotCssCheck, 'height: 100dvh;') !== false);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

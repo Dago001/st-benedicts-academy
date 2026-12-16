@@ -1717,8 +1717,8 @@ button.close:hover {
         box-sizing: border-box !important;
     }
 
-    body form .btn[type="submit"],
-    body form button[type="submit"],
+    body form:not(.chatbot-input) .btn[type="submit"],
+    body form:not(.chatbot-input) button[type="submit"],
     .expense-form-actions .btn {
         width: 100% !important;
         display: flex !important;

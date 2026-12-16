@@ -31,5 +31,5 @@
         <p class="chatbot-footer">For urgent matters call <a href="tel:<?php echo e(school_phone()); ?>"><?php echo e(school_phone()); ?></a><?php if (function_exists('school_whatsapp_url')): ?> &middot; <a href="<?php echo e(school_whatsapp_url()); ?>" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp Admin</a><?php endif; ?></p>
     </section>
 </div>
-<link rel="stylesheet" href="<?php echo e(BASE_URL); ?>/assets/css/chatbot.css?v=3">
-<script src="<?php echo e(BASE_URL); ?>/assets/js/chatbot.js?v=3" defer></script>
+<link rel="stylesheet" href="<?php echo e(BASE_URL); ?>/assets/css/chatbot.css?v=4">
+<script src="<?php echo e(BASE_URL); ?>/assets/js/chatbot.js?v=4" defer></script>
