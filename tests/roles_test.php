@@ -630,6 +630,26 @@ $footerCheckWa = file_get_contents(__DIR__ . '/../includes/footer.php');
 test('includes/footer.php renders floating WhatsApp chat button on public pages', strpos($footerCheckWa, 'id="stbWhatsappFloat"') !== false && strpos($footerCheckWa, 'school_whatsapp_url()') !== false);
 test('polish.css styles .stb-whatsapp-float floating button', strpos($polishCheck, '.stb-whatsapp-float') !== false);
 
+// Landing Page Hero Slider & Strategic Campus Photos
+test('assets/images/hero-playground-1..3.jpg exist for hero slider and campus showcase',
+    is_file(__DIR__ . '/../assets/images/hero-playground-1.jpg') &&
+    is_file(__DIR__ . '/../assets/images/hero-playground-2.jpg') &&
+    is_file(__DIR__ . '/../assets/images/hero-playground-3.jpg')
+);
+$indexPhotoCheck = file_get_contents(__DIR__ . '/../index.php');
+test('index.php hero slider cycles real school playground photos and renders campus-life-section',
+    strpos($indexPhotoCheck, 'hero-playground-1.jpg') !== false &&
+    strpos($indexPhotoCheck, 'hero-playground-2.jpg') !== false &&
+    strpos($indexPhotoCheck, 'hero-playground-3.jpg') !== false &&
+    strpos($indexPhotoCheck, 'campus-life-section') !== false
+);
+test('about, academics, admissions, and gallery pages feature strategic campus photos',
+    strpos(file_get_contents(__DIR__ . '/../public/about.php'), 'hero-playground-1.jpg') !== false &&
+    strpos(file_get_contents(__DIR__ . '/../public/academics.php'), 'hero-playground-2.jpg') !== false &&
+    strpos(file_get_contents(__DIR__ . '/../public/admissions.php'), 'admissions-campus-strip') !== false &&
+    strpos(file_get_contents(__DIR__ . '/../public/gallery.php'), '$defaultCampusPhotos') !== false
+);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

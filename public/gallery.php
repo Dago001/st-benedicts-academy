@@ -100,6 +100,34 @@ if (empty($categories)) {
         ['category' => 'culture']
     ];
 }
+
+// Default campus showcase photos when database gallery has no uploads yet
+$defaultCampusPhotos = [
+    [
+        'image_url' => BASE_URL . '/assets/images/hero-playground-1.jpg',
+        'title' => 'Vibrant Outdoor Playground',
+        'description' => 'Pupils enjoying active outdoor play on our safe artificial turf playground.',
+        'category' => 'sports',
+    ],
+    [
+        'image_url' => BASE_URL . '/assets/images/hero-playground-2.jpg',
+        'title' => 'Early Years Confidence & Play',
+        'description' => 'Developing motor skills and joyful friendships in St. Benedict\'s uniform.',
+        'category' => 'academics',
+    ],
+    [
+        'image_url' => BASE_URL . '/assets/images/hero-playground-3.jpg',
+        'title' => 'Safe & Nurturing Environment',
+        'description' => 'Colourful educational murals and child-friendly recreation spaces.',
+        'category' => 'events',
+    ],
+];
+if (empty($featuredImages)) {
+    $featuredImages = $defaultCampusPhotos;
+}
+if (empty($images)) {
+    $images = $defaultCampusPhotos;
+}
 ?>
 
 <!-- Page-Specific Styles -->
@@ -833,9 +861,11 @@ if (empty($categories)) {
 <section class="featured-slideshow">
     <div class="container">
         <div class="slideshow-container" id="slideshow">
-            <?php foreach ($featuredImages as $index => $image): ?>
+            <?php foreach ($featuredImages as $index => $image):
+                $featSrc = !empty($image['image_url']) ? $image['image_url'] : (BASE_URL . '/uploads/gallery/' . $image['image_path']);
+            ?>
             <div class="slideshow-slide <?php echo $index === 0 ? 'active' : ''; ?>" data-index="<?php echo e($index); ?>">
-                <img src="<?php echo BASE_URL; ?>/uploads/gallery/<?php echo htmlspecialchars($image['image_path']); ?>"
+                <img src="<?php echo htmlspecialchars($featSrc); ?>"
                      alt="<?php echo htmlspecialchars($image['title']); ?>">
                 <div class="slide-caption">
                     <h2><?php echo htmlspecialchars($image['title']); ?></h2>
@@ -888,9 +918,11 @@ if (empty($categories)) {
     <div class="container-fluid">
         <?php if (!empty($images)): ?>
         <div class="gallery-grid" id="galleryGrid">
-            <?php foreach ($images as $index => $image): ?>
+            <?php foreach ($images as $index => $image):
+                $imgSrc = !empty($image['image_url']) ? $image['image_url'] : (BASE_URL . '/uploads/gallery/' . $image['image_path']);
+            ?>
             <div class="gallery-item" data-category="<?php echo htmlspecialchars($image['category'] ?? ''); ?>">
-                <img src="<?php echo BASE_URL; ?>/uploads/gallery/<?php echo htmlspecialchars($image['image_path']); ?>"
+                <img src="<?php echo htmlspecialchars($imgSrc); ?>"
                      alt="<?php echo htmlspecialchars($image['title']); ?>"
                      loading="lazy">
                 <div class="gallery-overlay">
@@ -901,7 +933,7 @@ if (empty($categories)) {
                         <?php endif; ?>
                     </div>
                     <div class="gallery-actions">
-                        <a href="<?php echo BASE_URL; ?>/uploads/gallery/<?php echo htmlspecialchars($image['image_path']); ?>"
+                        <a href="<?php echo htmlspecialchars($imgSrc); ?>"
                            class="gallery-link"
                            data-fancybox="gallery"
                            data-caption="<?php echo htmlspecialchars($image['title']); ?>">
