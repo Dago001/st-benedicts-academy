@@ -652,12 +652,12 @@ test('about, academics, admissions, and gallery pages feature strategic campus p
 );
 
 // Open Graph / WhatsApp Link Preview (Official School Logo + URL)
-$ogInfo = @getimagesize(__DIR__ . '/../assets/images/og-image.jpg');
-test('assets/images/og-image.jpg is branded 1200x630 Open Graph logo card', is_array($ogInfo) && $ogInfo[0] === 1200 && $ogInfo[1] === 630);
-test('includes/header.php emits og:url, og:image with version cache-buster, and og:description for WhatsApp previews',
+$ogInfo = @getimagesize(__DIR__ . '/../assets/images/school-logo-share.jpg');
+test('assets/images/school-logo-share.jpg is branded 600x600 square WhatsApp logo card', is_array($ogInfo) && $ogInfo[0] === 600 && $ogInfo[1] === 600);
+test('includes/header.php emits og:url, school-logo-share.jpg with version cache-buster, and link rel="image_src" for WhatsApp previews',
     strpos($headerCheck, 'property="og:url"') !== false &&
-    strpos($headerCheck, 'assets/images/og-image.jpg?v=') !== false &&
-    strpos($headerCheck, 'property="og:image:width" content="1200"') !== false
+    strpos($headerCheck, 'assets/images/school-logo-share.jpg?v=') !== false &&
+    strpos($headerCheck, 'rel="image_src"') !== false
 );
 
 echo "\n==========================================\n";

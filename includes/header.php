@@ -3,7 +3,7 @@
 // Expects config/config.php + config/security.php to be loaded by the page.
 require_once __DIR__ . '/layout.php';
 $currentPage = basename($_SERVER['PHP_SELF'], '.php');
-$assetVersion = '46';
+$assetVersion = '47';
 
 /** <link>/<script nonce="<?php echo CSP_NONCE; ?>"> only for assets that actually exist, so a missing file never causes a 404. */
 if (!function_exists('asset_exists')) {
@@ -85,7 +85,7 @@ if (function_exists('enforce_maintenance_mode')) {
         $ogUrl = !empty($metaTags['og:url'])
             ? $metaTags['og:url']
             : (rtrim(BASE_URL, '/') . ($_SERVER['REQUEST_URI'] ?? '/'));
-        $ogImage = BASE_URL . '/assets/images/og-image.jpg?v=' . $assetVersion;
+        $ogImage = BASE_URL . '/assets/images/school-logo-share.jpg?v=' . $assetVersion;
     ?>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="<?php echo e(SITE_NAME); ?>">
@@ -95,10 +95,11 @@ if (function_exists('enforce_maintenance_mode')) {
     <meta property="og:image" content="<?php echo e($ogImage); ?>">
     <meta property="og:image:secure_url" content="<?php echo e($ogImage); ?>">
     <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
     <meta property="og:image:alt" content="<?php echo e(SITE_NAME); ?> Official Crest">
-    <meta name="twitter:card" content="summary_large_image">
+    <link rel="image_src" href="<?php echo e($ogImage); ?>">
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="<?php echo e($ogTitle); ?>">
     <meta name="twitter:description" content="<?php echo e($ogDescription); ?>">
     <meta name="twitter:image" content="<?php echo e($ogImage); ?>">
