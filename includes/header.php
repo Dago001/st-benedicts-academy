@@ -3,7 +3,7 @@
 // Expects config/config.php + config/security.php to be loaded by the page.
 require_once __DIR__ . '/layout.php';
 $currentPage = basename($_SERVER['PHP_SELF'], '.php');
-$assetVersion = '45';
+$assetVersion = '46';
 
 /** <link>/<script nonce="<?php echo CSP_NONCE; ?>"> only for assets that actually exist, so a missing file never causes a 404. */
 if (!function_exists('asset_exists')) {
@@ -77,9 +77,31 @@ if (function_exists('enforce_maintenance_mode')) {
     <meta name="description" content="<?php echo e($pageDescription ?? "ST. BENEDICT'S EARLY YEARS BRITISH ACADEMY - Providing quality British Early Years education in Enugu, Nigeria"); ?>">
     <meta name="keywords" content="school, early years, british curriculum, enugu, nursery, primary">
     <meta name="author" content="<?php echo e(SITE_NAME); ?>">
-    <?php if (!$isLoggedIn): ?>
-    <meta property="og:title" content="<?php echo e(SITE_NAME); ?>">
-    <meta property="og:image" content="<?php echo e(BASE_URL); ?>/assets/images/og-image.jpg">
+    <?php if (!$isLoggedIn):
+        $ogTitle = !empty($metaTags['og:title']) ? $metaTags['og:title'] : SITE_NAME;
+        $ogDescription = !empty($metaTags['og:description'])
+            ? $metaTags['og:description']
+            : ($pageDescription ?? "ST. BENEDICT'S EARLY YEARS BRITISH ACADEMY - Providing quality British Early Years education in Enugu, Nigeria");
+        $ogUrl = !empty($metaTags['og:url'])
+            ? $metaTags['og:url']
+            : (rtrim(BASE_URL, '/') . ($_SERVER['REQUEST_URI'] ?? '/'));
+        $ogImage = BASE_URL . '/assets/images/og-image.jpg?v=' . $assetVersion;
+    ?>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?php echo e(SITE_NAME); ?>">
+    <meta property="og:title" content="<?php echo e($ogTitle); ?>">
+    <meta property="og:description" content="<?php echo e($ogDescription); ?>">
+    <meta property="og:url" content="<?php echo e($ogUrl); ?>">
+    <meta property="og:image" content="<?php echo e($ogImage); ?>">
+    <meta property="og:image:secure_url" content="<?php echo e($ogImage); ?>">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="<?php echo e(SITE_NAME); ?> Official Crest">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?php echo e($ogTitle); ?>">
+    <meta name="twitter:description" content="<?php echo e($ogDescription); ?>">
+    <meta name="twitter:image" content="<?php echo e($ogImage); ?>">
     <?php else: ?>
     <meta name="robots" content="noindex, nofollow">
     <?php endif; ?>

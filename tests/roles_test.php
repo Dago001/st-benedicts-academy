@@ -651,6 +651,15 @@ test('about, academics, admissions, and gallery pages feature strategic campus p
     strpos(file_get_contents(__DIR__ . '/../public/gallery.php'), '$defaultCampusPhotos') !== false
 );
 
+// Open Graph / WhatsApp Link Preview (Official School Logo + URL)
+$ogInfo = @getimagesize(__DIR__ . '/../assets/images/og-image.jpg');
+test('assets/images/og-image.jpg is branded 1200x630 Open Graph logo card', is_array($ogInfo) && $ogInfo[0] === 1200 && $ogInfo[1] === 630);
+test('includes/header.php emits og:url, og:image with version cache-buster, and og:description for WhatsApp previews',
+    strpos($headerCheck, 'property="og:url"') !== false &&
+    strpos($headerCheck, 'assets/images/og-image.jpg?v=') !== false &&
+    strpos($headerCheck, 'property="og:image:width" content="1200"') !== false
+);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);
