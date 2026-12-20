@@ -652,7 +652,7 @@ render_alert($message, $messageType);
                 <h3 class="adm-section-title">Basic Information</h3>
             </div>
 
-            <div class="adm-grid-2">
+            <div class="adm-grid-3">
                 <div class="adm-form-group">
                     <label for="admission_number">Adm No *</label>
                     <input type="text" id="admission_number" name="admission_number" class="form-control"
@@ -660,11 +660,16 @@ render_alert($message, $messageType);
                     <span class="adm-input-hint">Unique official student enrollment ID</span>
                 </div>
                 <div class="adm-form-group">
-                    <label for="enquiry_number">Admission Form No (Optional — From Enquiry)</label>
+                    <label for="enquiry_number">Admission Form No (Optional)</label>
                     <input type="text" id="enquiry_number" name="enquiry_number" class="form-control"
                            placeholder="e.g. APP-2026-1001"
                            value="<?php echo e($prefill['form_no'] ?? ''); ?>">
                     <span class="adm-input-hint">Enquiry or portal application reference</span>
+                </div>
+                <div class="adm-form-group">
+                    <label for="pen_number">PEN No (Optional)</label>
+                    <input type="text" id="pen_number" name="pen_number" class="form-control" placeholder="Permanent Education Number">
+                    <span class="adm-input-hint">Unique national or school PEN ID</span>
                 </div>
             </div>
 
@@ -686,20 +691,7 @@ render_alert($message, $messageType);
                 </div>
             </div>
 
-            <div class="adm-grid-2">
-                <div class="adm-form-group">
-                    <label for="father_name">Father's Name</label>
-                    <input type="text" id="father_name" name="father_name" class="form-control"
-                           placeholder="Father's full name" value="<?php echo e($prefill['parent_name'] ?? ''); ?>">
-                </div>
-                <div class="adm-form-group">
-                    <label for="mother_name">Mother's Name</label>
-                    <input type="text" id="mother_name" name="mother_name" class="form-control"
-                           placeholder="Mother's full name">
-                </div>
-            </div>
-
-            <div class="adm-grid-4">
+            <div class="adm-grid-3">
                 <div class="adm-form-group">
                     <label for="date_of_birth">Date of Birth *</label>
                     <input type="date" id="date_of_birth" name="date_of_birth" class="form-control" required
@@ -722,6 +714,19 @@ render_alert($message, $messageType);
                         <?php endforeach; ?>
                     </select>
                 </div>
+            </div>
+
+            <div class="adm-grid-3">
+                <div class="adm-form-group">
+                    <label for="father_name">Father's Name</label>
+                    <input type="text" id="father_name" name="father_name" class="form-control"
+                           placeholder="Father's full name" value="<?php echo e($prefill['parent_name'] ?? ''); ?>">
+                </div>
+                <div class="adm-form-group">
+                    <label for="mother_name">Mother's Name</label>
+                    <input type="text" id="mother_name" name="mother_name" class="form-control"
+                           placeholder="Mother's full name">
+                </div>
                 <div class="adm-form-group">
                     <label for="national_id_number">Parent / Guardian NIN (11 Digits) *</label>
                     <input type="text" id="national_id_number" name="national_id_number" class="form-control"
@@ -735,11 +740,11 @@ render_alert($message, $messageType);
                     <input type="text" id="mother_tongue" name="mother_tongue" class="form-control" placeholder="e.g. Igbo, Yoruba, Hausa, English">
                 </div>
                 <div class="adm-form-group">
-                    <label for="student_photo">Student Passport Photograph (Optional)</label>
+                    <label for="student_photo">Student Passport Photo (Optional)</label>
                     <input type="file" id="student_photo" name="student_photo" class="form-control" accept=".jpg,.jpeg,.png">
                 </div>
                 <div class="adm-form-group">
-                    <label for="parent_photo">Parent / Guardian Photograph (Optional)</label>
+                    <label for="parent_photo">Parent / Guardian Photo (Optional)</label>
                     <input type="file" id="parent_photo" name="parent_photo" class="form-control" accept=".jpg,.jpeg,.png">
                 </div>
             </div>
@@ -754,15 +759,9 @@ render_alert($message, $messageType);
                     <input type="text" id="allergies_details" name="allergies_details" class="form-control" placeholder="Specify any allergies or leave blank">
                 </div>
                 <div class="adm-form-group">
-                    <label for="emergency_contact">Emergency Contact (Name, Relationship &amp; Phone)</label>
-                    <input type="text" id="emergency_contact" name="emergency_contact" class="form-control" placeholder="e.g. Mrs. Ada (Aunt) - 0803...">
+                    <label for="emergency_contact">Emergency Contact</label>
+                    <input type="text" id="emergency_contact" name="emergency_contact" class="form-control" placeholder="Name, Relationship &amp; Phone">
                 </div>
-            </div>
-
-            <div class="adm-form-group" style="max-width: 50%;">
-                <label for="pen_number">PEN No (Optional)</label>
-                <input type="text" id="pen_number" name="pen_number" class="form-control" placeholder="Permanent Education Number">
-                <span class="adm-input-hint">Unique national or school PEN ID (can be left blank)</span>
             </div>
         </div>
 
