@@ -778,6 +778,14 @@ test('parent/dashboard.php notifies parents when Report Sheet is ready and gates
     strpos($parentDashReportCheck, 'FeeBalanceHelper::getStudentFeeStatus((int)$selectedChildId') !== false
 );
 
+// Dynamic State -> LGA Dropdown on New Admission Form
+$newAdmCheck = file_get_contents(__DIR__ . '/../admin/new-admission.php');
+test('admin/new-admission.php uses dynamic State -> LGA location_fields and location-picker.js',
+    strpos($newAdmCheck, 'location_fields(') !== false &&
+    strpos($newAdmCheck, 'location-picker.js') !== false &&
+    strpos($newAdmCheck, 'location_resolve(') !== false
+);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

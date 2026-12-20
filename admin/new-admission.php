@@ -5,6 +5,7 @@ require_once __DIR__ . '/../config/security.php';
 require_once __DIR__ . '/../includes/Student.php';
 require_once __DIR__ . '/../includes/SystemSchema.php';
 require_once __DIR__ . '/../includes/ApplicationHelper.php';
+require_once __DIR__ . '/../includes/locations.php';
 
 Security::requireRole(['super_admin', 'admin', 'head_teacher', 'supervisor']);
 SystemSchema::ensureAll();
@@ -151,8 +152,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email        = trim((string)($_POST['email'] ?? ''));
     $address      = trim((string)($_POST['address'] ?? ''));
     $postalCode   = trim((string)($_POST['postal_code'] ?? ''));
-    $lga          = trim((string)($_POST['lga'] ?? ''));
-    $state        = trim((string)($_POST['state'] ?? ''));
+    $locResolved  = location_resolve($_POST, false);
+    $lga          = !empty($locResolved['ok']) ? (string)($locResolved['lga'] ?? '') : trim((string)($_POST['lga'] ?? ''));
+    $state        = !empty($locResolved['ok']) ? (string)($locResolved['state'] ?? '') : trim((string)($_POST['state'] ?? ''));
     $transportFee = (float)($_POST['transport_fee'] ?? 0.00);
 
     $errors = [];
@@ -301,6 +303,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $pageTitle = 'New Admission - Register Student';
 $extraCSS = ['admin.css', 'dashboard.css'];
+$extraJS = ['location-picker.js'];
 include __DIR__ . '/../includes/header.php';
 dashboard_open('admin', 'New Admission');
 render_alert($message, $messageType);
@@ -763,18 +766,13 @@ render_alert($message, $messageType);
                 </div>
             </div>
 
-            <div class="adm-grid-2">
-                <div class="adm-form-group">
-                    <label for="lga">District / LGA</label>
-                    <input type="text" id="lga" name="lga" class="form-control"
-                           placeholder="e.g. Enugu North / Trans-Ekulu" value="<?php echo e($prefill['lga'] ?? ''); ?>">
-                </div>
-                <div class="adm-form-group">
-                    <label for="state">State</label>
-                    <input type="text" id="state" name="state" class="form-control"
-                           placeholder="e.g. Enugu State" value="<?php echo e($prefill['state'] ?? 'Enugu'); ?>">
-                </div>
-            </div>
+            <?php
+                $locPrefill = [
+                    'state' => $prefill['state'] ?? 'Enugu',
+                    'lga'   => $prefill['lga'] ?? '',
+                ];
+                location_fields($locPrefill, 'Enugu', false);
+            ?>
         </div>
 
         <!-- SECTION 5: Transport Fee -->
