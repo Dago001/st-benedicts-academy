@@ -80,8 +80,13 @@ class Auth {
 
         if (!$ok) {
             Security::logFailedAttempt($email);
-            if ($user && !Security::checkLoginAttempts($email)) {
-                return ['success' => false, 'message' => 'Account temporarily locked after 5 failed login attempts. Please try again after 20 minutes.'];
+            $remaining = Security::getRemainingLoginAttempts($email);
+            if ($remaining !== null) {
+                if ($remaining <= 0) {
+                    return ['success' => false, 'message' => 'Account temporarily locked after 5 failed login attempts. Please try again after 20 minutes.'];
+                }
+                $word = $remaining === 1 ? 'attempt' : 'attempts';
+                return ['success' => false, 'message' => "Invalid email or password. {$remaining} {$word} remaining."];
             }
             return ['success' => false, 'message' => 'Invalid email or password'];
         }

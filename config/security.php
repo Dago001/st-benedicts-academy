@@ -330,6 +330,21 @@ class Security {
         );
     }
 
+    public static function getRemainingLoginAttempts($identifier) {
+        $db = self::getDB();
+        $user = $db->getRow(
+            'SELECT login_attempts, locked_until FROM users WHERE (email = ? OR username = ?) AND deleted_at IS NULL LIMIT 1',
+            [$identifier, $identifier]
+        );
+        if (!$user) {
+            return null;
+        }
+        if ($user['locked_until'] && strtotime($user['locked_until']) > time()) {
+            return 0;
+        }
+        return max(0, MAX_LOGIN_ATTEMPTS - (int)$user['login_attempts']);
+    }
+
     public static function resetLoginAttempts($userId) {
         self::getDB()->query('UPDATE users SET login_attempts = 0, locked_until = NULL WHERE id = ?', [$userId]);
     }
