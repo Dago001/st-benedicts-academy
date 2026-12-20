@@ -3,7 +3,7 @@
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/security.php';
 require_once __DIR__ . '/../includes/helpers.php';
-Security::requireRole('admin');
+Security::requireRole(['super_admin', 'admin', 'head_teacher', 'supervisor']);
 
 $db = db();
 $id = (int)($_GET['id'] ?? $_POST['id'] ?? 0);

@@ -4,7 +4,7 @@ require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/security.php';
 require_once __DIR__ . '/../includes/ApplicationHelper.php';
 require_once __DIR__ . '/../includes/paystack.php';
-Security::requireRole('admin');
+Security::requireRole(['super_admin', 'admin', 'head_teacher', 'supervisor']);
 
 ApplicationHelper::ensureSchema();
 

@@ -3,10 +3,14 @@
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/security.php';
 require_once __DIR__ . '/../includes/export.php';
-Security::requireRole('admin');
+Security::requireRole(['super_admin', 'admin', 'head_teacher', 'supervisor']);
 
 $db = db();
 $type = $_GET['type'] ?? '';
+if ($type === 'fees' && !Security::isAdmin()) {
+    http_response_code(403);
+    die('Access Denied: Insufficient permissions');
+}
 $stamp = date('Ymd');
 $classId = (int)($_GET['class_id'] ?? 0);
 
