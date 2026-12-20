@@ -34,15 +34,16 @@ class ApplicationHelper
             ['label' => 'Textbooks / writing materials', 'amount' => 36000.00],
         ];
 
+        $admissionFeesTotal = array_sum(array_column($admissionFees, 'amount'));
         $pupilsNeedsTotal = array_sum(array_column($pupilsNeeds, 'amount'));
 
         return [
             'form_fee'             => self::APPLICATION_FEE,
             'admission_fees'       => $admissionFees,
-            'admission_fees_total' => 74000.00,
+            'admission_fees_total' => $admissionFeesTotal,
             'pupils_needs'         => $pupilsNeeds,
             'pupils_needs_total'   => $pupilsNeedsTotal,
-            'subtotal'             => 142000.00,
+            'subtotal'             => $admissionFeesTotal + $pupilsNeedsTotal,
         ];
     }
 

@@ -444,8 +444,8 @@ $feeSched = ApplicationHelper::getAdmissionFeeSchedule();
 test('Fee schedule has 6 admission fee items', count($feeSched['admission_fees']) === 6);
 test('Fee schedule has 7 pupils needs items', count($feeSched['pupils_needs']) === 7);
 test('Pupils needs total equals 68000', (float)$feeSched['pupils_needs_total'] === 68000.0);
-test('Admission fees total equals 74000', (float)$feeSched['admission_fees_total'] === 74000.0);
-test('Admission fee schedule sub-total equals 142000', (float)$feeSched['subtotal'] === 142000.0);
+test('Admission fees total equals 63000', (float)$feeSched['admission_fees_total'] === 63000.0);
+test('Admission fee schedule sub-total equals 131000', (float)$feeSched['subtotal'] === 131000.0);
 
 $appCompContent = file_get_contents(__DIR__ . '/../includes/application-components.php');
 test('application-components.php defines renderAdmissionFeeScheduleCard', strpos($appCompContent, 'function renderAdmissionFeeScheduleCard') !== false);
