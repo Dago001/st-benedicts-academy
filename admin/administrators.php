@@ -260,8 +260,7 @@ $pageTitle = 'Admin & System Administrator Roles';
 $extraCSS = ['admin.css', 'dashboard.css'];
 include __DIR__ . '/../includes/header.php';
 
-$addBtnHtml = '<button type="button" class="btn btn-primary" id="btnCreateAdminHeader" onclick="openAddModal()" style="font-size: 12.5px; padding: 6px 14px; font-weight: 600;"><i class="fas fa-user-plus"></i> Create New Administrator</button>';
-dashboard_open('admin', 'Admin & System Roles', $addBtnHtml);
+dashboard_open('admin', 'Admin & System Roles');
 render_alert($message, $messageType);
 ?>
 
