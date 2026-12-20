@@ -55,7 +55,7 @@ function location_label($country, $state, $lga = '') {
  * Prints the state / LGA / "other country" fields.
  * $v: previously submitted values (the raw $_POST), $default: state preselected when nothing was posted.
  */
-function location_fields(array $v = [], $default = 'Enugu', $required = true) {
+function location_fields(array $v = [], $default = '', $required = true) {
     $all = ng_locations();
     $state = array_key_exists('state', $v) ? (string)$v['state'] : $default;
     $lga = (string)($v['lga'] ?? '');

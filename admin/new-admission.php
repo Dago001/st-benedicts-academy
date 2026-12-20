@@ -37,7 +37,7 @@ if ($enquiryId > 0) {
                 'parent_email'    => $norm['parent_email'],
                 'parent_phone'    => $norm['parent_phone'],
                 'address'         => $norm['address'],
-                'state'           => $norm['state_of_origin'] ?: 'Enugu',
+                'state'           => $norm['state_of_origin'] ?: '',
                 'lga'             => $norm['lga'] ?: '',
                 'previous_school' => $norm['previous_school'] ?: '',
             ];
@@ -55,7 +55,7 @@ if ($enquiryId > 0) {
             'parent_email'    => $enq['parent_email'],
             'parent_phone'    => $enq['parent_phone'],
             'address'         => $enq['address'],
-            'state'           => $enq['state'] ?? 'Enugu',
+            'state'           => $enq['state'] ?? '',
             'lga'             => $enq['lga'] ?? '',
             'previous_school' => $enq['previous_school'] ?? '',
         ];
@@ -78,7 +78,7 @@ if ($enquiryId > 0) {
                 'parent_email'    => $norm['parent_email'],
                 'parent_phone'    => $norm['parent_phone'],
                 'address'         => $norm['address'],
-                'state'           => $norm['state_of_origin'] ?: 'Enugu',
+                'state'           => $norm['state_of_origin'] ?: '',
                 'lga'             => $norm['lga'] ?: '',
                 'previous_school' => $norm['previous_school'] ?: '',
             ];
@@ -96,7 +96,7 @@ if ($enquiryId > 0) {
             'parent_email'    => $enq['parent_email'],
             'parent_phone'    => $enq['parent_phone'],
             'address'         => $enq['address'],
-            'state'           => $enq['state'] ?? 'Enugu',
+            'state'           => $enq['state'] ?? '',
             'lga'             => $enq['lga'] ?? '',
             'previous_school' => $enq['previous_school'] ?? '',
         ];
@@ -247,6 +247,54 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ]
             );
 
+            // Record any selected initial class fee payments (parents can pay selected fees now & balance later)
+            $selectedFeeIds = array_values(array_unique(array_filter(array_map('intval', (array)($_POST['selected_fees'] ?? [])))));
+            $feePayAmounts  = (array)($_POST['fee_pay_amount'] ?? []);
+            $payMethod      = in_array($_POST['initial_payment_method'] ?? '', ['cash', 'bank_transfer', 'pos', 'cheque', 'online'], true)
+                ? $_POST['initial_payment_method']
+                : 'cash';
+            $curYear        = currentAcademicYear();
+            $initialPaidSum = 0.0;
+
+            if (!empty($selectedFeeIds) && $classId > 0) {
+                $inClause = implode(',', array_fill(0, count($selectedFeeIds), '?'));
+                $validFees = $db->getRows(
+                    "SELECT id, fee_type, amount, term, academic_year
+                     FROM fee_structure
+                     WHERE id IN ($inClause) AND (class_id = ? OR class_id IS NULL)",
+                    array_merge($selectedFeeIds, [$classId])
+                );
+                foreach ($validFees as $vf) {
+                    $fid = (int)$vf['id'];
+                    $maxAmt = (float)$vf['amount'];
+                    $payAmt = isset($feePayAmounts[$fid]) && is_numeric($feePayAmounts[$fid])
+                        ? (float)$feePayAmounts[$fid]
+                        : $maxAmt;
+                    $payAmt = min($maxAmt, max(0.0, round($payAmt, 2)));
+                    if ($payAmt <= 0) continue;
+
+                    $receiptNo = 'RCP-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(3)));
+                    $db->insert(
+                        "INSERT INTO payments (
+                            student_id, receipt_number, fee_structure_id, amount, payment_date,
+                            payment_method, term, academic_year, status, recorded_by, remarks
+                        ) VALUES (?, ?, ?, ?, CURDATE(), ?, ?, ?, 'completed', ?, ?)",
+                        [
+                            $studentId,
+                            $receiptNo,
+                            $fid,
+                            $payAmt,
+                            $payMethod,
+                            $vf['term'] ?: 'Term 1',
+                            $vf['academic_year'] ?: $curYear,
+                            $_SESSION['user_id'] ?? null,
+                            'Initial admission payment: ' . $vf['fee_type'],
+                        ]
+                    );
+                    $initialPaidSum += $payAmt;
+                }
+            }
+
             // If converted from enquiry / application, mark enquiry as accepted in both admissions & applications
             $formNo = trim((string)($_POST['enquiry_number'] ?? ''));
             $admitRemarks = " [Admitted with Adm No: {$admNo}]";
@@ -299,6 +347,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $messageType = 'error';
         }
     }
+}
+
+// Load active fee_structure items grouped by class_id for dynamic class-fee selection on the form
+$curAcademicYear = currentAcademicYear();
+$allClassFeeRows = $db->getRows(
+    "SELECT id, class_id, fee_type, amount, term, academic_year, is_mandatory
+     FROM fee_structure
+     WHERE academic_year = ?
+     ORDER BY is_mandatory DESC, id ASC",
+    [$curAcademicYear]
+);
+if (empty($allClassFeeRows)) {
+    $allClassFeeRows = $db->getRows(
+        "SELECT id, class_id, fee_type, amount, term, academic_year, is_mandatory
+         FROM fee_structure
+         ORDER BY academic_year DESC, is_mandatory DESC, id ASC"
+    );
+}
+$feesByClass = [];
+foreach ($allClassFeeRows as $fr) {
+    $cidKey = $fr['class_id'] !== null ? (string)(int)$fr['class_id'] : 'all';
+    $feesByClass[$cidKey][] = [
+        'id'           => (int)$fr['id'],
+        'fee_type'     => $fr['fee_type'],
+        'amount'       => (float)$fr['amount'],
+        'term'         => $fr['term'] ?: 'Term 1',
+        'is_mandatory' => (int)($fr['is_mandatory'] ?? 1),
+    ];
 }
 
 $pageTitle = 'New Admission - Register Student';
@@ -768,29 +844,224 @@ render_alert($message, $messageType);
 
             <?php
                 $locPrefill = [
-                    'state' => $prefill['state'] ?? 'Enugu',
+                    'state' => $prefill['state'] ?? '',
                     'lga'   => $prefill['lga'] ?? '',
                 ];
-                location_fields($locPrefill, 'Enugu', false);
+                location_fields($locPrefill, '', false);
             ?>
         </div>
 
-        <!-- SECTION 5: Transport Fee -->
-        <div class="adm-section-card transport-card">
-            <div class="adm-section-header">
-                <div class="adm-section-icon"><i class="fas fa-bus"></i></div>
-                <h3 class="adm-section-title">Transport Fee</h3>
+        <!-- SECTION 5: Class Fees & Initial Payment -->
+        <div class="adm-section-card transport-card" id="classFeesCard">
+            <div class="adm-section-header" style="justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <div class="adm-section-icon"><i class="fas fa-money-bill-wave"></i></div>
+                    <div>
+                        <h3 class="adm-section-title" style="margin:0;">Class Fees &amp; Initial Payment</h3>
+                        <small style="color:#64748b; font-size:0.78rem;">Select the fees the parent is paying now; any unpaid fees remain as balance to pay later.</small>
+                    </div>
+                </div>
+                <div id="feeQuickActions" style="display:none; gap:8px;">
+                    <button type="button" class="btn btn-sm btn-secondary" id="btnSelectAllFees">Select All</button>
+                    <button type="button" class="btn btn-sm btn-secondary" id="btnClearAllFees">Clear All</button>
+                </div>
             </div>
 
-            <div class="adm-form-group" style="max-width: 400px;">
-                <label for="transport_fee">Transport Fee Amount (Yearly Total)</label>
-                <div style="display:flex; align-items:center; gap:8px;">
-                    <span style="font-size:1.1rem; font-weight:700; color:#001440;">&#8358;</span>
-                    <input type="number" step="0.01" min="0" id="transport_fee" name="transport_fee" class="form-control" value="0.00">
+            <div id="classFeesPlaceholder" style="padding:16px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; color:#475569; font-size:0.9rem; text-align:center;">
+                <i class="fas fa-arrow-up" style="margin-right:6px; color:#001440;"></i>
+                Select a <strong>Class</strong> above to load the fee schedule for that class.
+            </div>
+
+            <div id="classFeesContainer" style="display:none;">
+                <div class="table-responsive" style="margin-bottom:14px;">
+                    <table class="table" style="width:100%; border-collapse:collapse;">
+                        <thead>
+                            <tr>
+                                <th style="width:44px; text-align:center;">Pay</th>
+                                <th>Fee Item</th>
+                                <th>Term</th>
+                                <th style="text-align:right;">Fee Amount (&#8358;)</th>
+                                <th style="width:180px; text-align:right;">Paying Now (&#8358;)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="classFeesTableBody"></tbody>
+                    </table>
                 </div>
-                <span class="adm-input-hint"><i class="fas fa-info-circle"></i> Enter the total transport fee for the full year (based on route). Enter 0 for no transport.</span>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:16px;">
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px;">
+                        <div style="font-size:0.72rem; font-weight:700; color:#64748b; text-transform:uppercase;">Total Class Fees</div>
+                        <div id="summaryTotalFees" style="font-size:1.15rem; font-weight:800; color:#001440;">&#8358;0.00</div>
+                    </div>
+                    <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:12px 14px;">
+                        <div style="font-size:0.72rem; font-weight:700; color:#15803d; text-transform:uppercase;">Paying Now (Selected)</div>
+                        <div id="summaryPayingNow" style="font-size:1.15rem; font-weight:800; color:#15803d;">&#8358;0.00</div>
+                    </div>
+                    <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:12px 14px;">
+                        <div style="font-size:0.72rem; font-weight:700; color:#660033; text-transform:uppercase;">Balance to Pay Later</div>
+                        <div id="summaryBalanceLater" style="font-size:1.15rem; font-weight:800; color:#660033;">&#8358;0.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="adm-grid-2" style="margin-top:14px; padding-top:14px; border-top:1px solid #e2e8f0;">
+                <div class="adm-form-group">
+                    <label for="initial_payment_method">Payment Method (for selected fees)</label>
+                    <select id="initial_payment_method" name="initial_payment_method" class="form-control">
+                        <option value="cash">Cash</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                        <option value="pos">POS</option>
+                        <option value="cheque">Cheque</option>
+                        <option value="online">Online / Paystack</option>
+                    </select>
+                </div>
+                <div class="adm-form-group">
+                    <label for="transport_fee">Optional Transport Fee (Yearly Total)</label>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span style="font-size:1.1rem; font-weight:700; color:#001440;">&#8358;</span>
+                        <input type="number" step="0.01" min="0" id="transport_fee" name="transport_fee" class="form-control" value="0.00">
+                    </div>
+                    <span class="adm-input-hint"><i class="fas fa-info-circle"></i> Leave 0.00 if the pupil does not use school transport.</span>
+                </div>
             </div>
         </div>
+
+        <script nonce="<?php echo CSP_NONCE; ?>">
+        (function () {
+            var feesByClass = <?php echo json_encode($feesByClass, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+            var classSelect = document.getElementById('class_id');
+            var placeholder = document.getElementById('classFeesPlaceholder');
+            var container = document.getElementById('classFeesContainer');
+            var quickActions = document.getElementById('feeQuickActions');
+            var tbody = document.getElementById('classFeesTableBody');
+            var elTotal = document.getElementById('summaryTotalFees');
+            var elPaying = document.getElementById('summaryPayingNow');
+            var elBalance = document.getElementById('summaryBalanceLater');
+
+            function fmt(n) {
+                return '\u20A6' + Number(n || 0).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            function recalc() {
+                var totalFees = 0;
+                var payingNow = 0;
+                tbody.querySelectorAll('tr[data-fee-amount]').forEach(function (tr) {
+                    var full = parseFloat(tr.getAttribute('data-fee-amount')) || 0;
+                    var cb = tr.querySelector('input[type="checkbox"]');
+                    var inp = tr.querySelector('input[type="number"]');
+                    totalFees += full;
+                    if (cb && cb.checked) {
+                        var val = parseFloat(inp.value) || 0;
+                        if (val < 0) val = 0;
+                        if (val > full) val = full;
+                        payingNow += val;
+                    }
+                });
+                elTotal.textContent = fmt(totalFees);
+                elPaying.textContent = fmt(payingNow);
+                elBalance.textContent = fmt(Math.max(0, totalFees - payingNow));
+            }
+
+            function renderForClass(classId) {
+                tbody.innerHTML = '';
+                if (!classId) {
+                    placeholder.style.display = 'block';
+                    placeholder.innerHTML = '<i class="fas fa-arrow-up" style="margin-right:6px; color:#001440;"></i> Select a <strong>Class</strong> above to load the fee schedule for that class.';
+                    container.style.display = 'none';
+                    quickActions.style.display = 'none';
+                    return;
+                }
+                var list = (feesByClass[String(classId)] || []).concat(feesByClass['all'] || []);
+                if (!list.length) {
+                    placeholder.style.display = 'block';
+                    placeholder.textContent = 'No fee schedule configured for this class yet.';
+                    container.style.display = 'none';
+                    quickActions.style.display = 'none';
+                    return;
+                }
+                placeholder.style.display = 'none';
+                container.style.display = 'block';
+                quickActions.style.display = 'flex';
+
+                list.forEach(function (item) {
+                    var tr = document.createElement('tr');
+                    tr.setAttribute('data-fee-amount', item.amount);
+
+                    var tdCheck = document.createElement('td');
+                    tdCheck.style.textAlign = 'center';
+                    var cb = document.createElement('input');
+                    cb.type = 'checkbox';
+                    cb.name = 'selected_fees[]';
+                    cb.value = String(item.id);
+                    cb.style.width = '18px';
+                    cb.style.height = '18px';
+                    cb.style.cursor = 'pointer';
+                    tdCheck.appendChild(cb);
+
+                    var tdType = document.createElement('td');
+                    tdType.innerHTML = '<strong>' + String(item.fee_type).replace(/[&<>"']/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]; }) + '</strong>';
+
+                    var tdTerm = document.createElement('td');
+                    tdTerm.textContent = item.term;
+
+                    var tdAmt = document.createElement('td');
+                    tdAmt.style.textAlign = 'right';
+                    tdAmt.style.fontWeight = '700';
+                    tdAmt.textContent = fmt(item.amount);
+
+                    var tdPay = document.createElement('td');
+                    tdPay.style.textAlign = 'right';
+                    var inp = document.createElement('input');
+                    inp.type = 'number';
+                    inp.name = 'fee_pay_amount[' + item.id + ']';
+                    inp.className = 'form-control';
+                    inp.step = '0.01';
+                    inp.min = '0';
+                    inp.max = String(item.amount);
+                    inp.value = '0.00';
+                    inp.disabled = true;
+                    inp.style.textAlign = 'right';
+                    tdPay.appendChild(inp);
+
+                    cb.addEventListener('change', function () {
+                        inp.disabled = !cb.checked;
+                        inp.value = cb.checked ? item.amount.toFixed(2) : '0.00';
+                        recalc();
+                    });
+                    inp.addEventListener('input', recalc);
+
+                    tr.appendChild(tdCheck);
+                    tr.appendChild(tdType);
+                    tr.appendChild(tdTerm);
+                    tr.appendChild(tdAmt);
+                    tr.appendChild(tdPay);
+                    tbody.appendChild(tr);
+                });
+                recalc();
+            }
+
+            if (classSelect) {
+                classSelect.addEventListener('change', function () { renderForClass(this.value); });
+                if (classSelect.value) renderForClass(classSelect.value);
+            }
+            var btnAll = document.getElementById('btnSelectAllFees');
+            var btnClear = document.getElementById('btnClearAllFees');
+            if (btnAll) {
+                btnAll.addEventListener('click', function () {
+                    tbody.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+                        if (!cb.checked) { cb.checked = true; cb.dispatchEvent(new Event('change')); }
+                    });
+                });
+            }
+            if (btnClear) {
+                btnClear.addEventListener('click', function () {
+                    tbody.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+                        if (cb.checked) { cb.checked = false; cb.dispatchEvent(new Event('change')); }
+                    });
+                });
+            }
+        })();
+        </script>
 
         <!-- Submit Bar -->
         <div class="adm-submit-bar">

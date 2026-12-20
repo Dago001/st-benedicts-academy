@@ -778,12 +778,20 @@ test('parent/dashboard.php notifies parents when Report Sheet is ready and gates
     strpos($parentDashReportCheck, 'FeeBalanceHelper::getStudentFeeStatus((int)$selectedChildId') !== false
 );
 
-// Dynamic State -> LGA Dropdown on New Admission Form
+// Dynamic State -> LGA Dropdown & Class-Based Selective Fee Payment on New Admission Form
 $newAdmCheck = file_get_contents(__DIR__ . '/../admin/new-admission.php');
-test('admin/new-admission.php uses dynamic State -> LGA location_fields and location-picker.js',
+$locationsCheck = file_get_contents(__DIR__ . '/../includes/locations.php');
+test('admin/new-admission.php uses dynamic State -> LGA location_fields with empty default (Select state)',
     strpos($newAdmCheck, 'location_fields(') !== false &&
     strpos($newAdmCheck, 'location-picker.js') !== false &&
-    strpos($newAdmCheck, 'location_resolve(') !== false
+    strpos($newAdmCheck, 'location_resolve(') !== false &&
+    strpos($locationsCheck, "function location_fields(array \$v = [], \$default = ''") !== false
+);
+test('admin/new-admission.php dynamically renders class fees and records selected/partial initial payments',
+    strpos($newAdmCheck, '$feesByClass') !== false &&
+    strpos($newAdmCheck, 'selected_fees[]') !== false &&
+    strpos($newAdmCheck, 'fee_pay_amount[') !== false &&
+    strpos($newAdmCheck, 'Balance to Pay Later') !== false
 );
 
 echo "\n==========================================\n";
