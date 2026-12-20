@@ -3,7 +3,7 @@
 // Expects config/config.php + config/security.php to be loaded by the page.
 require_once __DIR__ . '/layout.php';
 $currentPage = basename($_SERVER['PHP_SELF'], '.php');
-$assetVersion = '48';
+$assetVersion = '49';
 
 /** <link>/<script nonce="<?php echo CSP_NONCE; ?>"> only for assets that actually exist, so a missing file never causes a 404. */
 if (!function_exists('asset_exists')) {
@@ -136,6 +136,9 @@ if (function_exists('enforce_maintenance_mode')) {
     <?php endif; endforeach; ?>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/mobile.css?v=<?php echo $assetVersion; ?>">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/polish.css?v=<?php echo $assetVersion; ?>">
+    <?php if ($inPortal): ?>
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/portal-theme.css?v=<?php echo $assetVersion; ?>">
+    <?php endif; ?>
     <?php if ($isLoggedIn): ?>
     <?php if (in_array($currentPage, ['dashboard', 'fees', 'attendance', 'results', 'child-performance', 'reports', 'income-expense', 'salary-report', 'session-report', 'attendance-report'], true)): ?>
     <script src="<?php echo BASE_URL; ?>/assets/vendor/chartjs/chart.umd.min.js?v=1"></script>

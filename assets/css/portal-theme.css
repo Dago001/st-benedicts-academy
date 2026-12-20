@@ -1,0 +1,549 @@
+/* ==========================================================================
+   portal-theme.css — Executive British-Academy SaaS Design System
+   Loaded exclusively on authenticated backend portals (Admin, Teacher, Parent, Student).
+   Strict design guarantees:
+   - Clean hairline card framing (no left accent stripe borders)
+   - Unified 270px desktop sidebar offset (zero layout bounce)
+   - High-contrast accessible typography & tabular-nums metrics
+   ========================================================================== */
+
+body.in-portal {
+    --p-bg: #f4f6fa;
+    --p-surface: #ffffff;
+    --p-surface-subtle: #f8fafd;
+    --p-border: #e5eaf2;
+    --p-border-strong: #d4dce8;
+    --p-navy: #001440;
+    --p-navy-deep: #000b26;
+    --p-burgundy: #660033;
+    --p-burgundy-hover: #4d0026;
+    --p-gold: #d4a017;
+    --p-gold-bright: #ffd700;
+    --p-ink: #0f172a;
+    --p-ink-soft: #475569;
+    --p-ink-muted: #64748b;
+    --p-radius-sm: 8px;
+    --p-radius-md: 12px;
+    --p-radius-lg: 16px;
+    --p-shadow-xs: 0 1px 2px rgba(0, 20, 64, 0.04);
+    --p-shadow-sm: 0 1px 3px rgba(0, 20, 64, 0.05), 0 6px 18px rgba(0, 20, 64, 0.035);
+    --p-shadow-md: 0 8px 24px rgba(0, 20, 64, 0.08), 0 2px 6px rgba(0, 20, 64, 0.04);
+
+    background-color: var(--p-bg) !important;
+    color: var(--p-ink);
+}
+
+/* ---- 1. Executive Canvas & Main Workspace -------------------------------- */
+body.in-portal .dashboard-container,
+body.in-portal .dashboard {
+    background-color: var(--p-bg) !important;
+    min-height: 100vh;
+}
+
+body.in-portal .dashboard-main {
+    background-color: var(--p-bg) !important;
+    padding: 24px 30px 44px !important;
+}
+
+/* ---- 2. Refined Royal Executive Sidebar ---------------------------------- */
+body.in-portal aside.modern-school-sidebar {
+    background: linear-gradient(180deg, #001238 0%, #000b26 100%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+    box-shadow: 4px 0 28px rgba(0, 11, 38, 0.22) !important;
+}
+
+body.in-portal .sidebar-brand-card {
+    padding: 18px 16px 16px !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.16) 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+body.in-portal .sidebar-school-crest {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    padding: 3px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+}
+
+body.in-portal .brand-school-title {
+    font-size: 0.84rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em !important;
+    color: #ffffff !important;
+}
+
+body.in-portal .brand-system-sub {
+    font-size: 0.68rem !important;
+    color: #93a7c8 !important;
+    margin-top: 2px;
+}
+
+body.in-portal .sidebar-section-toggle {
+    border-radius: 10px !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    color: #8ea3c6 !important;
+    padding: 9px 12px !important;
+}
+
+body.in-portal .sidebar-section-toggle:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #e2e8f0 !important;
+}
+
+body.in-portal .sidebar-nav-item a,
+body.in-portal .sidebar-link {
+    border-radius: 10px !important;
+    font-size: 0.86rem !important;
+    font-weight: 500 !important;
+    padding: 9px 12px !important;
+    transition: background-color 0.16s ease, color 0.16s ease !important;
+}
+
+body.in-portal .sidebar-nav-item a.is-active,
+body.in-portal .sidebar-link.is-active {
+    background: linear-gradient(135deg, #0b57d0 0%, #1a73e8 100%) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(11, 87, 208, 0.36) !important;
+}
+
+/* ---- 3. Clean Top Bar Header --------------------------------------------- */
+body.in-portal .dashboard-header {
+    background: var(--p-surface) !important;
+    border: 1px solid var(--p-border) !important;
+    border-radius: var(--p-radius-lg) !important;
+    padding: 16px 22px !important;
+    margin-bottom: 24px !important;
+    box-shadow: var(--p-shadow-xs) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+}
+
+body.in-portal .dashboard-header h1 {
+    font-size: clamp(1.28rem, 2.2vw, 1.6rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.025em !important;
+    color: var(--p-navy) !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+}
+
+body.in-portal .dashboard-header .user-dropdown-trigger {
+    background: var(--p-surface-subtle) !important;
+    border: 1px solid var(--p-border) !important;
+    border-radius: 999px !important;
+    padding: 6px 14px 6px 8px !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+body.in-portal .dashboard-header .user-dropdown-trigger:hover {
+    background: #eef3fa !important;
+    border-color: var(--p-border-strong) !important;
+}
+
+body.in-portal .dashboard-header .user-dropdown-menu {
+    border-radius: 14px !important;
+    border: 1px solid var(--p-border) !important;
+    box-shadow: 0 16px 36px rgba(0, 20, 64, 0.14) !important;
+    overflow: hidden !important;
+}
+
+/* ---- 4. Executive KPI Metric Cards --------------------------------------- */
+body.in-portal .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 18px !important;
+    margin-bottom: 24px !important;
+}
+
+body.in-portal .stat-card,
+body.in-portal .stat-box,
+body.in-portal .kpi-card {
+    background: var(--p-surface) !important;
+    border: 1px solid var(--p-border) !important;
+    border-radius: var(--p-radius-lg) !important;
+    padding: 20px 22px !important;
+    box-shadow: var(--p-shadow-sm) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+}
+
+body.in-portal .stat-card:hover,
+body.in-portal .stat-box:hover,
+body.in-portal .kpi-card:hover {
+    transform: translateY(-2px) !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: var(--p-shadow-md) !important;
+}
+
+body.in-portal .stat-card .stat-icon,
+body.in-portal .stat-box .stat-icon {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 12px !important;
+    font-size: 1.2rem !important;
+    flex-shrink: 0 !important;
+}
+
+body.in-portal .stat-card h3,
+body.in-portal .stat-value,
+body.in-portal .kpi-value {
+    font-variant-numeric: tabular-nums !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--p-navy) !important;
+}
+
+body.in-portal .stat-card p,
+body.in-portal .stat-label,
+body.in-portal .kpi-label {
+    color: var(--p-ink-muted) !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+}
+
+/* ---- 5. Elevated Cards & Dashboard Panels -------------------------------- */
+body.in-portal .card,
+body.in-portal .dashboard-card {
+    background: var(--p-surface) !important;
+    border: 1px solid var(--p-border) !important;
+    border-radius: var(--p-radius-lg) !important;
+    box-shadow: var(--p-shadow-sm) !important;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+body.in-portal .card-header {
+    background: var(--p-surface-subtle) !important;
+    border-bottom: 1px solid var(--p-border) !important;
+    padding: 15px 22px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+body.in-portal .card-header h2,
+body.in-portal .card-header h3,
+body.in-portal .dashboard-card > h3 {
+    font-size: 1.02rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.015em !important;
+    color: var(--p-navy) !important;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body.in-portal .dashboard-card {
+    padding: 20px 22px !important;
+}
+
+body.in-portal .dashboard-card > h3 {
+    padding-bottom: 12px !important;
+    margin-bottom: 16px !important;
+    border-bottom: 1px solid var(--p-border) !important;
+}
+
+body.in-portal .card-body {
+    padding: 20px 22px !important;
+}
+
+/* ---- 6. Modern SaaS Data Tables & DataTables ----------------------------- */
+body.in-portal .table-responsive {
+    border-radius: var(--p-radius-md);
+}
+
+body.in-portal table.data-table,
+body.in-portal table.table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+body.in-portal table.data-table thead th,
+body.in-portal table.table thead th {
+    background: var(--p-navy) !important;
+    color: #ffffff !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    padding: 13px 14px !important;
+    border-bottom: none !important;
+    white-space: nowrap;
+}
+
+body.in-portal table.data-table thead th:first-child,
+body.in-portal table.table thead th:first-child {
+    border-top-left-radius: 10px;
+}
+
+body.in-portal table.data-table thead th:last-child,
+body.in-portal table.table thead th:last-child {
+    border-top-right-radius: 10px;
+}
+
+body.in-portal table.data-table tbody td,
+body.in-portal table.table tbody td {
+    padding: 13px 14px !important;
+    font-size: 0.89rem !important;
+    color: var(--p-ink) !important;
+    border-bottom: 1px solid #edf1f7 !important;
+    vertical-align: middle !important;
+}
+
+body.in-portal table.data-table tbody tr:hover,
+body.in-portal table.table tbody tr:hover {
+    background-color: #f8fafd !important;
+}
+
+body.in-portal .dataTables_wrapper .dataTables_filter input {
+    border: 1px solid var(--p-border-strong) !important;
+    border-radius: 999px !important;
+    padding: 7px 14px !important;
+    font-size: 0.86rem !important;
+    background: var(--p-surface) !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+body.in-portal .dataTables_wrapper .dataTables_filter input:focus {
+    outline: none !important;
+    border-color: var(--p-navy) !important;
+    box-shadow: 0 0 0 3px rgba(0, 20, 64, 0.10) !important;
+}
+
+body.in-portal .dataTables_wrapper .dataTables_length select {
+    border: 1px solid var(--p-border-strong) !important;
+    border-radius: 8px !important;
+    padding: 5px 10px !important;
+    background: var(--p-surface) !important;
+}
+
+body.in-portal .dataTables_wrapper .dataTables_paginate .paginate_button {
+    border-radius: 8px !important;
+    border: 1px solid transparent !important;
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+}
+
+body.in-portal .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+body.in-portal .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+    background: var(--p-navy) !important;
+    color: #ffffff !important;
+    border-color: var(--p-navy) !important;
+}
+
+/* ---- 7. Crisp Form Controls, Buttons & Badges ---------------------------- */
+body.in-portal .form-control,
+body.in-portal select.form-control,
+body.in-portal textarea.form-control {
+    border: 1px solid var(--p-border-strong) !important;
+    border-radius: 10px !important;
+    padding: 10px 13px !important;
+    font-size: 0.9rem !important;
+    background: var(--p-surface) !important;
+    color: var(--p-ink) !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+body.in-portal .form-control:focus {
+    outline: none !important;
+    border-color: var(--p-navy) !important;
+    box-shadow: 0 0 0 3px rgba(0, 20, 64, 0.10) !important;
+}
+
+body.in-portal .btn {
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    font-size: 0.86rem !important;
+    padding: 9px 16px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+body.in-portal .btn-sm,
+body.in-portal .btn-small {
+    padding: 6px 12px !important;
+    font-size: 0.8rem !important;
+    border-radius: 8px !important;
+}
+
+body.in-portal .btn-primary {
+    background: var(--p-burgundy) !important;
+    border-color: var(--p-burgundy) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(102, 0, 51, 0.22) !important;
+}
+
+body.in-portal .btn-primary:hover {
+    background: var(--p-burgundy-hover) !important;
+    border-color: var(--p-burgundy-hover) !important;
+}
+
+body.in-portal .btn-success {
+    background: #15803d !important;
+    border-color: #15803d !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(21, 128, 61, 0.20) !important;
+}
+
+body.in-portal .btn-success:hover {
+    background: #166534 !important;
+    border-color: #166534 !important;
+}
+
+body.in-portal .btn-secondary,
+body.in-portal .btn-outline-secondary {
+    background: #ffffff !important;
+    border: 1px solid var(--p-border-strong) !important;
+    color: var(--p-navy) !important;
+}
+
+body.in-portal .btn-secondary:hover,
+body.in-portal .btn-outline-secondary:hover {
+    background: #f1f5f9 !important;
+    border-color: #94a3b8 !important;
+}
+
+body.in-portal .btn-icon {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 8px !important;
+    background: #f1f5f9 !important;
+    color: var(--p-navy) !important;
+    border: 1px solid var(--p-border) !important;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+
+body.in-portal .btn-icon:hover {
+    background: var(--p-navy) !important;
+    color: #ffffff !important;
+    border-color: var(--p-navy) !important;
+}
+
+body.in-portal .badge {
+    border-radius: 999px !important;
+    font-weight: 700 !important;
+    font-size: 0.74rem !important;
+    padding: 4px 10px !important;
+    letter-spacing: 0.01em;
+}
+
+body.in-portal .badge-success,
+body.in-portal .badge.success {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+}
+
+body.in-portal .badge-warning,
+body.in-portal .badge.warning {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+}
+
+body.in-portal .badge-danger,
+body.in-portal .badge.danger {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+}
+
+body.in-portal .badge-info,
+body.in-portal .badge.info {
+    background: #e0f2fe !important;
+    color: #075985 !important;
+}
+
+/* ---- 8. Parent, Teacher & Student Portal Highlights ---------------------- */
+body.in-portal .child-header {
+    background: linear-gradient(135deg, #001440 0%, #0d265c 100%) !important;
+    color: #ffffff !important;
+    border-radius: var(--p-radius-lg) !important;
+    padding: 20px 24px !important;
+    margin-bottom: 22px !important;
+    box-shadow: var(--p-shadow-md) !important;
+}
+
+body.in-portal .child-header h2 {
+    color: #ffffff !important;
+    margin: 0 0 6px !important;
+    font-size: 1.3rem !important;
+    font-weight: 800 !important;
+}
+
+body.in-portal .child-header .class-info {
+    color: rgba(255, 255, 255, 0.85) !important;
+    margin: 0 !important;
+    font-size: 0.88rem !important;
+}
+
+body.in-portal .child-header .child-avatar {
+    width: 58px !important;
+    height: 58px !important;
+    border-radius: 50% !important;
+    border: 2px solid var(--p-gold-bright) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: var(--p-gold-bright) !important;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+body.in-portal .class-item,
+body.in-portal .pending-item,
+body.in-portal .result-item,
+body.in-portal .announcement-item {
+    background: var(--p-surface-subtle) !important;
+    border: 1px solid var(--p-border) !important;
+    border-radius: var(--p-radius-md) !important;
+    padding: 14px 16px !important;
+    margin-bottom: 10px !important;
+}
+
+body.in-portal .quick-actions .action-card {
+    background: var(--p-surface) !important;
+    border: 1px solid var(--p-border) !important;
+    border-radius: var(--p-radius-md) !important;
+    padding: 18px 16px !important;
+    box-shadow: var(--p-shadow-xs) !important;
+    color: var(--p-navy) !important;
+    font-weight: 700 !important;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+body.in-portal .quick-actions .action-card:hover {
+    transform: translateY(-2px) !important;
+    border-color: var(--p-navy) !important;
+    box-shadow: var(--p-shadow-sm) !important;
+}
+
+/* ---- 9. Responsive Mobile Refinement ------------------------------------- */
+@media (max-width: 991px) {
+    body.in-portal .dashboard-main {
+        padding: 16px 14px 36px !important;
+    }
+    body.in-portal .dashboard-header {
+        padding: 14px 16px !important;
+        border-radius: 14px !important;
+        margin-bottom: 16px !important;
+    }
+    body.in-portal .card-header,
+    body.in-portal .card-body,
+    body.in-portal .dashboard-card {
+        padding: 16px !important;
+    }
+}

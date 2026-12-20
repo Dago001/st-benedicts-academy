@@ -693,6 +693,21 @@ test('includes/api.php uses Security::isAdmin() for maintenance mode bypass',
     strpos($apiBaseCheck, '!Security::isAdmin()') !== false
 );
 
+// Executive Backend Portal Theme (Phase 1 Backend Redesign)
+$portalThemeCss = file_get_contents(__DIR__ . '/../assets/css/portal-theme.css');
+test('assets/css/portal-theme.css exists and has ZERO border-left rules',
+    $portalThemeCss !== false && strpos($portalThemeCss, 'border-left') === false
+);
+test('assets/css/portal-theme.css defines executive portal surfaces, tabular-nums, and SaaS tables',
+    strpos($portalThemeCss, 'body.in-portal') !== false &&
+    strpos($portalThemeCss, 'font-variant-numeric: tabular-nums') !== false &&
+    strpos($portalThemeCss, 'body.in-portal .dashboard-header') !== false
+);
+test('includes/header.php loads portal-theme.css exclusively for $inPortal after polish.css',
+    strpos($headerCheck, 'assets/css/portal-theme.css') !== false &&
+    strpos($headerCheck, 'assets/css/polish.css') < strpos($headerCheck, 'assets/css/portal-theme.css')
+);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);
