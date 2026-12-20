@@ -599,8 +599,13 @@ function exportToExcel(tableId, filename) {
 
     function enhanceActionCell(td) {
         if (!td || td.dataset.erpActionsEnhanced === '1') return;
-        const children = Array.from(td.children).filter(function (ch) {
-            return ch.matches('a, button, form');
+        let container = td;
+        const innerWrap = td.querySelector(':scope > .action-buttons, :scope > .actions, :scope > .btn-group, :scope > div');
+        if (innerWrap && td.children.length === 1) {
+            container = innerWrap;
+        }
+        const children = Array.from(container.children).filter(function (ch) {
+            return ch.matches('a, button, form, span.btn-icon');
         });
         if (children.length < 2) return;
 
@@ -623,12 +628,14 @@ function exportToExcel(tableId, filename) {
             const targetBtn = ch.tagName === 'FORM' ? (ch.querySelector('button[type="submit"], button') || ch) : ch;
             const label = inferActionLabel(targetBtn);
             const hasVisibleText = (targetBtn.textContent || '').replace(/\s+/g, ' ').trim().length > 0;
-            if (!hasVisibleText && targetBtn !== ch.tagName) {
+            if (!hasVisibleText) {
                 const span = document.createElement('span');
                 span.textContent = label;
                 targetBtn.appendChild(span);
             }
-            if (isDangerAction(targetBtn, label)) {
+            if (targetBtn.tagName === 'SPAN') {
+                targetBtn.classList.add('erp-act-disabled');
+            } else if (isDangerAction(targetBtn, label)) {
                 targetBtn.classList.add('erp-act-danger');
             }
             targetBtn.setAttribute('role', 'menuitem');

@@ -653,6 +653,7 @@ body.in-portal .erp-action-dropdown.open .erp-action-menu {
 
 body.in-portal .erp-action-menu > a,
 body.in-portal .erp-action-menu > button,
+body.in-portal .erp-action-menu > span,
 body.in-portal .erp-action-menu > form > button {
     display: flex !important;
     align-items: center !important;
@@ -672,6 +673,12 @@ body.in-portal .erp-action-menu > form > button {
     text-align: left !important;
     cursor: pointer !important;
     box-shadow: none !important;
+}
+
+body.in-portal .erp-action-menu .erp-act-disabled {
+    color: var(--text-muted) !important;
+    opacity: 0.65;
+    cursor: not-allowed !important;
 }
 
 body.in-portal .erp-action-menu > form {
