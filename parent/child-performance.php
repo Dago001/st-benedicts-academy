@@ -276,8 +276,9 @@ if ($selectedChildId) {
                 <h3>Academic Results - <?php echo $selectedTerm . ' ' . $selectedYear; ?></h3>
                 <div class="card-tools">
                     <a href="download-report?child=<?php echo e($selectedChildId); ?>&term=<?php echo e($selectedTerm); ?>&year=<?php echo e($selectedYear); ?>"
+                       target="_blank"
                        class="btn btn-sm btn-primary">
-                        <i class="fas fa-download"></i> Download Report
+                        <i class="fas fa-print"></i> Print Official Report Sheet
                     </a>
                 </div>
             </div>

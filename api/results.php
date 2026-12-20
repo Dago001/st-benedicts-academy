@@ -21,9 +21,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             if (!$studentId || !$termOk($term) || !$yearOk($year)) api_error('Missing or invalid parameters');
             if (!Security::canAccessStudent($studentId)) api_error('Permission denied', 403);
             // Enforce fee-clearance gate for students and parents (cannot bypass UI lock via API)
-            if (!$staff && !FeeBalanceHelper::canViewResults($db, $studentId, $year)) {
-                $feeInfo = FeeBalanceHelper::getStudentFeeStatus($db, $studentId, $year);
-                api_error('Results are locked due to an outstanding fee balance of ₦' . number_format((float)($feeInfo['outstanding_debt'] ?? 0), 2) . '. Please clear pending fees to view results.', 403);
+            if (!$staff) {
+                $clearance = FeeBalanceHelper::canViewResults($studentId, $year);
+                if (empty($clearance['allowed'])) {
+                    $feeInfo = $clearance['status'] ?? [];
+                    api_error('Report sheet is ready but locked due to an outstanding fee balance of ₦' . number_format((float)($feeInfo['outstanding_debt'] ?? 0), 2) . '. Please clear pending fees to view results.', 403);
+                }
             }
             // Only approved results are visible to students and parents
             $sql = "SELECT r.*, s.subject_name FROM results r JOIN subjects s ON r.subject_id = s.id

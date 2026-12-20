@@ -279,25 +279,29 @@ class SystemSchema
     }
 
     /**
-     * Backend-only seeding of the 14 official school subjects into `subjects` table.
+     * Backend-only seeding of the official school & Report Sheet subjects into `subjects` table.
      */
     private static function ensureOfficialSubjects(PDO $db): void
     {
         try {
             $subjects = [
-                ['ENG', 'English', 'English language, comprehension, grammar, and communication'],
-                ['MTH', 'Maths', 'Mathematics and foundational numeracy'],
+                // Official 13 End-of-Term Report Sheet Subjects (in exact report sheet order)
+                ['ENG', 'English Language', 'English language, comprehension, grammar, and communication'],
+                ['MTH', 'Mathematics', 'Mathematics and foundational numeracy'],
                 ['IGB', 'Igbo', 'Igbo language and cultural literacy'],
-                ['ART', 'Art', 'Creative art and visual expression'],
-                ['CLR', 'Coloring', 'Early years coloring, motor control, and visual recognition'],
-                ['WRT', 'Writing', 'Handwriting, penmanship, and written expression'],
+                ['CLR', 'Colouring', 'Early years colouring, motor control, and visual recognition'],
                 ['VRB', 'Verbal Reasoning', 'Logical word relationships, comprehension, and verbal aptitude'],
                 ['QNT', 'Quantitative Reasoning', 'Numerical logic, patterns, and mathematical reasoning'],
-                ['CRS', 'Christian Religious Studies (CRS)', 'Christian faith, scripture, and moral formation'],
+                ['CRK', 'Christian Religious Knowledge', 'Christian faith, scripture, and moral formation'],
+                ['BST', 'Basic Science & Technology', 'Foundational science, observation, technology, and discovery'],
+                ['CVE', 'Civic Education', 'Citizenship, national values, ethics, and civic responsibility'],
+                ['RHY', 'Rhymes', 'Nursery rhymes, rhythm, spoken fluency, and musical expression'],
+                ['CMP', 'Computer Science', 'Early digital literacy, computing basics, and ICT skills'],
+                ['CCA', 'Cultural/Creative Arts', 'Creative arts, crafts, music, drama, and visual expression'],
+                ['SST', 'Social Studies', 'Community, family life, civic awareness, and environment'],
+                // Additional core early-years & primary subjects
                 ['PHN', 'Phonics', 'Phonemic awareness, letter sounds, and early reading'],
-                ['PSC', 'Primary Science', 'Foundational science, observation, and discovery'],
-                ['SST', 'Social Studies', 'Community, citizenship, civic awareness, and environment'],
-                ['ACF', 'Arts and Craft', 'Hands-on creative arts, crafts, and design'],
+                ['WRT', 'Writing', 'Handwriting, penmanship, and written expression'],
                 ['PHE', 'Physical and Health Education', 'Physical fitness, sports, hygiene, and health education'],
             ];
 

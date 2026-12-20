@@ -162,7 +162,7 @@ class FeeBalanceHelper
     public static function canViewResults(int $studentId, ?string $academicYear = null): array
     {
         $role = $_SESSION['user_role'] ?? '';
-        if (in_array($role, ['super_admin', 'admin', 'head_teacher', 'teacher'], true)) {
+        if (in_array($role, ['super_admin', 'admin', 'head_teacher', 'supervisor', 'teacher'], true)) {
             return ['allowed' => true, 'status' => null];
         }
 
@@ -192,9 +192,9 @@ class FeeBalanceHelper
                         <i class="fas fa-lock"></i>
                     </div>
                     <div>
-                        <h3 style="margin:0 0 4px; color:#ffffff; font-size:1.15rem;">Academic Results Locked &mdash; Outstanding Fee Debt</h3>
+                        <h3 style="margin:0 0 4px; color:#ffffff; font-size:1.15rem;">Report Sheet Ready &mdash; Locked Due to Outstanding School Fees</h3>
                         <p style="margin:0; font-size:0.88rem; color:rgba(255,255,255,0.88);">
-                            Please clear your remaining class fees for <strong><?php echo $className; ?></strong> (<?php echo $year; ?>) to unlock and view results.
+                            Your end-of-term report sheet for <strong><?php echo $className; ?></strong> (<?php echo $year; ?>) is ready, but cannot be viewed or printed until all outstanding fees are cleared.
                         </p>
                     </div>
                 </div>

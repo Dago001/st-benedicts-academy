@@ -531,12 +531,12 @@ test('school_official_classes returns 10 classes from Day Care to Primary 6', co
 
 $sysSchema = file_get_contents(__DIR__ . '/../includes/SystemSchema.php');
 test('SystemSchema defines ensureOfficialClasses and ensureOfficialSubjects', strpos($sysSchema, 'function ensureOfficialClasses') !== false && strpos($sysSchema, 'function ensureOfficialSubjects') !== false);
-$expectedSubjects = ['English', 'Maths', 'Igbo', 'Art', 'Coloring', 'Writing', 'Verbal Reasoning', 'Quantitative Reasoning', 'Christian Religious Studies (CRS)', 'Phonics', 'Primary Science', 'Social Studies', 'Arts and Craft', 'Physical and Health Education'];
+$expectedSubjects = ['English Language', 'Mathematics', 'Igbo', 'Colouring', 'Verbal Reasoning', 'Quantitative Reasoning', 'Christian Religious Knowledge', 'Basic Science & Technology', 'Civic Education', 'Rhymes', 'Computer Science', 'Cultural/Creative Arts', 'Social Studies', 'Phonics', 'Writing', 'Physical and Health Education'];
 $allSubjPresent = true;
 foreach ($expectedSubjects as $subjName) {
     if (strpos($sysSchema, "'{$subjName}'") === false) { $allSubjPresent = false; break; }
 }
-test('SystemSchema seeds all 14 official backend subjects', $allSubjPresent);
+test('SystemSchema seeds all 16 official Report Sheet & backend subjects', $allSubjPresent);
 
 $adminSubj = file_get_contents(__DIR__ . '/../admin/subjects.php');
 test('admin/subjects.php invokes SystemSchema::ensureAll()', strpos($adminSubj, 'SystemSchema::ensureAll()') !== false);
@@ -744,6 +744,39 @@ test('ALL 7 roles (super_admin, admin, head_teacher, supervisor, teacher, parent
 if (!empty($roleBlockedLinks)) {
     echo "  Blocked links:\n    - " . implode("\n    - ", $roleBlockedLinks) . "\n";
 }
+
+// Official End-of-Term Report Sheet, 13 Report Sheet Subjects & Parent Print Gating
+$reportCardCheck = file_get_contents(__DIR__ . '/../includes/report_card.php');
+$schemaSubjectsCheck = file_get_contents(__DIR__ . '/../includes/SystemSchema.php');
+$parentDashReportCheck = file_get_contents(__DIR__ . '/../parent/dashboard.php');
+
+test('includes/report_card.php implements official Report Sheet layout (1ST ASSESSMENT 20%, 2ND ASSESSMENT 20%, END OF TERM EXAMINATION 60%, TERM SUMMARY 100%, Affective & Psychomotor 8 traits)',
+    strpos($reportCardCheck, '1ST ASSESSMENT') !== false &&
+    strpos($reportCardCheck, '2ND ASSESSMENT') !== false &&
+    strpos($reportCardCheck, 'END OF TERM') !== false &&
+    strpos($reportCardCheck, 'TERM SUMMARY') !== false &&
+    strpos($reportCardCheck, 'Affective and Psychomotor') !== false &&
+    strpos($reportCardCheck, 'Self Confidence') !== false &&
+    strpos($reportCardCheck, 'Headmistress Comments:') !== false &&
+    strpos($reportCardCheck, 'Next Term Begins on:') !== false
+);
+test('includes/SystemSchema.php integrates all 13 official Report Sheet subjects',
+    strpos($schemaSubjectsCheck, 'English Language') !== false &&
+    strpos($schemaSubjectsCheck, 'Mathematics') !== false &&
+    strpos($schemaSubjectsCheck, 'Colouring') !== false &&
+    strpos($schemaSubjectsCheck, 'Christian Religious Knowledge') !== false &&
+    strpos($schemaSubjectsCheck, 'Basic Science & Technology') !== false &&
+    strpos($schemaSubjectsCheck, 'Civic Education') !== false &&
+    strpos($schemaSubjectsCheck, 'Rhymes') !== false &&
+    strpos($schemaSubjectsCheck, 'Computer Science') !== false &&
+    strpos($schemaSubjectsCheck, 'Cultural/Creative Arts') !== false &&
+    strpos($schemaSubjectsCheck, 'Social Studies') !== false
+);
+test('parent/dashboard.php notifies parents when Report Sheet is ready and gates print button on fee clearance',
+    strpos($parentDashReportCheck, 'End-of-Term Report Sheet is Ready!') !== false &&
+    strpos($parentDashReportCheck, 'Print Official Report Sheet') !== false &&
+    strpos($parentDashReportCheck, 'FeeBalanceHelper::getStudentFeeStatus((int)$selectedChildId') !== false
+);
 
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";

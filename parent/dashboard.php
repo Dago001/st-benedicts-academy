@@ -54,16 +54,29 @@ $attendanceSummary = [];
 $feeStatus = [];
 $childFeeDetails = null;
 $canViewChildResults = true;
+$latestApprovedReport = null;
 
 if ($selectedChildId) {
     // Fee status using canonical FeeBalanceHelper (consistent with parent/fees.php & results clearance gate)
-    $childFeeDetails = FeeBalanceHelper::getStudentFeeStatus($db, $selectedChildId, currentAcademicYear());
-    $canViewChildResults = !empty($childFeeDetails['can_view_results']);
+    $childFeeDetails = FeeBalanceHelper::getStudentFeeStatus((int)$selectedChildId, currentAcademicYear());
+    $canViewChildResults = !empty($childFeeDetails['is_cleared']);
     $feeStatus = [
         'paid' => (float)($childFeeDetails['total_paid'] ?? 0),
         'outstanding' => (float)($childFeeDetails['outstanding_debt'] ?? 0),
         'total' => (float)($childFeeDetails['total_fees'] ?? 0),
     ];
+
+    // Check whether an approved End-of-Term Report Sheet is ready for this child
+    // (Owing parents are told the report sheet is ready, but CANNOT view or print it)
+    $latestApprovedReport = $db->getRow(
+        "SELECT term, academic_year, COUNT(*) AS subject_count
+         FROM results
+         WHERE student_id = ? AND is_approved = 1
+         GROUP BY term, academic_year
+         ORDER BY academic_year DESC, term DESC
+         LIMIT 1",
+        [$selectedChildId]
+    );
 
     // Only load child's results when fee clearance is satisfied
     if ($canViewChildResults) {
@@ -229,6 +242,36 @@ $announcements = $db->getRows(
                 </div>
             </div>
         </div>
+
+        <!-- End-of-Term Report Sheet Status Banner -->
+        <?php if (!empty($latestApprovedReport)): ?>
+        <div class="dashboard-card" style="margin-bottom:22px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; background:<?php echo $canViewChildResults ? '#f0fdf4' : '#fffbeb'; ?> !important; border:1px solid <?php echo $canViewChildResults ? '#bbf7d0' : '#fde68a'; ?> !important;">
+            <div style="display:flex; align-items:center; gap:14px;">
+                <div style="width:46px; height:46px; border-radius:12px; background:<?php echo $canViewChildResults ? '#15803d' : '#660033'; ?>; color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.25rem; flex-shrink:0;">
+                    <i class="fas <?php echo $canViewChildResults ? 'fa-file-alt' : 'fa-lock'; ?>"></i>
+                </div>
+                <div>
+                    <h4 style="margin:0 0 3px; color:#001440; font-size:1rem;">
+                        <?php echo e($latestApprovedReport['term'] . ' (' . $latestApprovedReport['academic_year'] . ')'); ?> End-of-Term Report Sheet is Ready!
+                    </h4>
+                    <?php if ($canViewChildResults): ?>
+                    <p style="margin:0; font-size:0.86rem; color:#166534;">All school fees have been cleared. You can view and print your child's official report sheet now.</p>
+                    <?php else: ?>
+                    <p style="margin:0; font-size:0.86rem; color:#7c2d12;">Your child's report sheet is ready, but you cannot view or print it until your outstanding school fee balance of <strong><?php echo formatCurrency($feeStatus['outstanding'] ?? 0); ?></strong> is cleared.</p>
+                    <?php endif; ?>
+                </div>
+            </div>
+            <?php if ($canViewChildResults): ?>
+            <a href="download-report?child=<?php echo e($selectedChildId); ?>&term=<?php echo e(urlencode($latestApprovedReport['term'])); ?>&year=<?php echo e(urlencode($latestApprovedReport['academic_year'])); ?>" target="_blank" class="btn btn-success">
+                <i class="fas fa-print"></i> Print Official Report Sheet
+            </a>
+            <?php else: ?>
+            <a href="fees?child=<?php echo e($selectedChildId); ?>" class="btn btn-primary">
+                <i class="fas fa-credit-card"></i> Clear Outstanding Fees
+            </a>
+            <?php endif; ?>
+        </div>
+        <?php endif; ?>
 
         <div class="dashboard-grid">
             <!-- Recent Results -->
