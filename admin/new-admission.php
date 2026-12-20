@@ -112,8 +112,11 @@ if ($latestAdm && preg_match('/ADM-\d+-(\d+)/', $latestAdm['admission_number'], 
 }
 $defaultAdmNumber = "ADM-{$currentYearShort}-{$nextSequence}";
 
-// Active Classes list
-$classes = $db->getRows("SELECT id, class_name, section, academic_year FROM classes WHERE is_active = 1 ORDER BY class_name, section");
+// Active Classes list in official school progression order
+$classes = $db->getRows(
+    "SELECT id, class_name, section, academic_year FROM classes WHERE is_active = 1
+     ORDER BY FIELD(class_name, 'Day Care', 'Pre-Nursery', 'Nursery 1', 'Nursery 2', 'Primary 1', 'Primary 2', 'Primary 3', 'Primary 4', 'Primary 5', 'Primary 6'), class_name, section"
+);
 
 // Handle Submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

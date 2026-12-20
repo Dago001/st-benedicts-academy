@@ -255,12 +255,49 @@ class SystemSchema
             $year = function_exists('currentAcademicYear') ? currentAcademicYear() : (date('Y') . '-' . (date('Y') + 1));
 
             foreach ($official as $clsName) {
-                $chk = $db->prepare("SELECT id FROM classes WHERE class_name = ? LIMIT 1");
+                $chk = $db->prepare("SELECT id FROM classes WHERE class_name = ? AND is_active = 1 LIMIT 1");
                 $chk->execute([$clsName]);
                 if (!$chk->fetchColumn()) {
-                    $ins = $db->prepare("INSERT INTO classes (class_name, section, academic_year, capacity, is_active) VALUES (?, 'A', ?, 30, 1)");
-                    $ins->execute([$clsName, $year]);
+                    $chkAny = $db->prepare("SELECT id FROM classes WHERE class_name = ? ORDER BY id ASC LIMIT 1");
+                    $chkAny->execute([$clsName]);
+                    $reactivateId = $chkAny->fetchColumn();
+                    if ($reactivateId) {
+                        $db->prepare("UPDATE classes SET is_active = 1 WHERE id = ?")->execute([$reactivateId]);
+                    } else {
+                        $ins = $db->prepare("INSERT INTO classes (class_name, section, academic_year, capacity, is_active) VALUES (?, 'A', ?, 30, 1)");
+                        $ins->execute([$clsName, $year]);
+                    }
                 }
+            }
+
+            // Safely deduplicate active classes sharing the same (class_name, section)
+            // Re-points all student/academic/fee references to the canonical class ID before deactivating duplicates.
+            $activeRows = $db->query(
+                "SELECT c.id, LOWER(TRIM(c.class_name)) AS norm_name, UPPER(COALESCE(TRIM(c.section), '')) AS norm_sec,
+                        (SELECT COUNT(*) FROM students s WHERE s.class_id = c.id) AS student_cnt
+                 FROM classes c
+                 WHERE c.is_active = 1
+                 ORDER BY student_cnt DESC, c.id ASC"
+            )->fetchAll(PDO::FETCH_ASSOC);
+
+            $canonicalByKey = [];
+            $refTables = ['students', 'subjects', 'attendance', 'results', 'fee_structure', 'homework', 'timetable', 'exams'];
+            foreach ($activeRows as $row) {
+                $key = $row['norm_name'] . '|' . $row['norm_sec'];
+                $cid = (int)$row['id'];
+                if (!isset($canonicalByKey[$key])) {
+                    $canonicalByKey[$key] = $cid;
+                    continue;
+                }
+                $keepId = $canonicalByKey[$key];
+                foreach ($refTables as $tbl) {
+                    try {
+                        $db->prepare("UPDATE `{$tbl}` SET class_id = ? WHERE class_id = ?")->execute([$keepId, $cid]);
+                    } catch (Throwable $eRef) {
+                        // Ignore if table doesn't exist or unique key prevents duplicate move
+                    }
+                }
+                $db->prepare("UPDATE classes SET is_active = 0 WHERE id = ?")->execute([$cid]);
             }
 
             // Safely deactivate legacy placeholder classes (Reception, Year 1, Year 2) only if no students are enrolled in them

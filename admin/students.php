@@ -328,8 +328,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $messageType === 'success') {
     flash_redirect($message, 'success', BASE_URL . '/admin/students');
 }
 
-// Get data based on action
-$classes = $db->getRows("SELECT * FROM classes WHERE is_active = 1 ORDER BY class_name");
+// Ensure deduplicated official classes & fetch in school progression order
+require_once __DIR__ . '/../includes/SystemSchema.php';
+SystemSchema::ensureAll();
+$classes = $db->getRows(
+    "SELECT * FROM classes WHERE is_active = 1
+     ORDER BY FIELD(class_name, 'Day Care', 'Pre-Nursery', 'Nursery 1', 'Nursery 2', 'Primary 1', 'Primary 2', 'Primary 3', 'Primary 4', 'Primary 5', 'Primary 6'), class_name, section"
+);
 
 // Get parents for dropdown
 $parents = $db->getRows(
