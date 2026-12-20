@@ -187,7 +187,13 @@ elseif ($reportType == 'class_list') {
 
     <main class="dashboard-main">
         <div class="dashboard-header">
-            <h1>Reports</h1>
+            <div class="page-title-stack">
+                <nav class="erp-breadcrumb" aria-label="Breadcrumb"><a href="<?php echo e(Security::dashboardUrl()); ?>"><?php echo e(Security::roleTitle()); ?> Portal</a> <span aria-hidden="true">/</span> <span aria-current="page">Reports</span></nav>
+                <h1>Reports</h1>
+            </div>
+            <div class="header-right-cluster">
+                <?php echo render_user_dropdown(); ?>
+            </div>
         </div>
 
         <!-- Filter Form -->
@@ -308,9 +314,14 @@ elseif ($reportType == 'class_list') {
             <div class="card-header">
                 <h3><?php echo htmlspecialchars($reportTitle ?: 'Select filters to generate report'); ?></h3>
                 <?php if (!empty($reportRows)): ?>
-                <button class="btn btn-sm btn-success" onclick="exportToExcel()">
-                    <i class="fas fa-file-excel"></i> Export to Excel
-                </button>
+                <div class="card-tools" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-success" id="btnExportReportExcel" onclick="exportReportExcel()">
+                        <i class="fas fa-file-excel"></i> Export to Excel
+                    </button>
+                    <button type="button" class="btn btn-sm btn-burgundy" id="btnExportReportPdf" onclick="exportReportPdf()">
+                        <i class="fas fa-file-pdf"></i> Export to PDF
+                    </button>
+                </div>
                 <?php endif; ?>
             </div>
             <div class="card-body">
@@ -389,16 +400,105 @@ elseif ($reportType == 'class_list') {
     </main>
 </div>
 
-<!-- Simple Excel Export -->
+<!-- Excel & PDF Report Export (exports ALL rows, never overwritten by main.js) -->
 <script src="<?php echo BASE_URL; ?>/assets/vendor/sheetjs/xlsx.full.min.js"></script>
 <script nonce="<?php echo CSP_NONCE; ?>">
-function exportToExcel() {
+function getAllReportTableData() {
     const table = document.getElementById('reportTable');
-    if (!table) return;
-
-    const wb = XLSX.utils.table_to_book(table, { sheet: "Report" });
-    XLSX.writeFile(wb, 'report_<?php echo date('Ymd_His'); ?>.xlsx');
+    if (!table) return { headers: [], rows: [] };
+    const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.innerText.trim());
+    let rows = [];
+    if (window.jQuery && window.jQuery.fn && window.jQuery.fn.DataTable && window.jQuery.fn.DataTable.isDataTable(table)) {
+        const dt = window.jQuery(table).DataTable();
+        dt.rows({ search: 'applied' }).nodes().each(function (tr) {
+            rows.push(Array.from(tr.querySelectorAll('td')).map(td => td.innerText.replace(/\s+/g, ' ').trim()));
+        });
+    } else {
+        table.querySelectorAll('tbody tr').forEach(function (tr) {
+            rows.push(Array.from(tr.querySelectorAll('td')).map(td => td.innerText.replace(/\s+/g, ' ').trim()));
+        });
+    }
+    return { headers, rows };
 }
+
+function exportReportExcel() {
+    const { headers, rows } = getAllReportTableData();
+    if (!headers.length) return;
+    const filename = 'st_benedicts_<?php echo e($reportType); ?>_report_<?php echo date('Ymd_His'); ?>';
+    if (typeof XLSX !== 'undefined') {
+        const aoa = [headers, ...rows];
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Report');
+        XLSX.writeFile(wb, filename + '.xlsx');
+        return;
+    }
+    // Fallback to CSV if SheetJS is unavailable
+    const csvLines = [headers, ...rows].map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(','));
+    const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+}
+
+function exportReportPdf() {
+    const { headers, rows } = getAllReportTableData();
+    if (!headers.length) return;
+    const reportTitle = <?php echo json_encode($reportTitle ?: 'School Report', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+    const schoolName = <?php echo json_encode(SCHOOL_NAME, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+    const generatedAt = new Date().toLocaleString();
+    const esc = (s) => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+
+    const summaryHtml = <?php
+        $sumParts = [];
+        if ($reportType === 'financial' && isset($summaryData['total'])) {
+            $sumParts[] = 'Total Collected: ₦' . number_format((float)$summaryData['total'], 2);
+        } elseif ($reportType === 'attendance' && !empty($summaryData)) {
+            $sumParts[] = 'Present: ' . (int)($summaryData['present'] ?? 0) . ' | Absent: ' . (int)($summaryData['absent'] ?? 0) . ' | Late: ' . (int)($summaryData['late'] ?? 0) . ' | Total: ' . (int)($summaryData['total'] ?? 0);
+        } elseif ($reportType === 'class_list' && !empty($summaryData)) {
+            $sumParts[] = 'Male: ' . (int)($summaryData['male'] ?? 0) . ' | Female: ' . (int)($summaryData['female'] ?? 0);
+        }
+        echo json_encode(implode(' — ', $sumParts), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+    ?>;
+
+    const headCells = headers.map(h => '<th>' + esc(h) + '</th>').join('');
+    const bodyRows = rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('');
+
+    const w = window.open('', '_blank', 'width=1024,height=768');
+    if (!w) {
+        alert('Please allow pop-ups in your browser to export the PDF report.');
+        return;
+    }
+    w.document.write(
+        '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + esc(reportTitle) + '</title>' +
+        '<style>' +
+        'body{font-family:Inter,Arial,sans-serif;color:#0f172a;margin:24px;font-size:12px;}' +
+        '.hdr{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #001440;padding-bottom:10px;margin-bottom:14px;}' +
+        '.hdr h1{margin:0;font-size:17px;color:#001440;text-transform:uppercase;}' +
+        '.hdr h2{margin:4px 0 0;font-size:13px;color:#660033;font-weight:600;}' +
+        '.meta{text-align:right;font-size:11px;color:#475569;}' +
+        '.sum{background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:8px 12px;margin-bottom:12px;font-weight:700;color:#001440;}' +
+        'table{width:100%;border-collapse:collapse;margin-top:8px;}' +
+        'th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;}' +
+        'th{background:#001440;color:#fff;font-size:11px;text-transform:uppercase;}' +
+        'tr:nth-child(even) td{background:#f8fafc;}' +
+        '@media print{@page{size:A4 landscape;margin:12mm;}}' +
+        '</style></head><body>' +
+        '<div class="hdr"><div><h1>' + esc(schoolName) + '</h1><h2>' + esc(reportTitle) + '</h2></div>' +
+        '<div class="meta">Generated: ' + esc(generatedAt) + '<br>Total Records: ' + rows.length + '</div></div>' +
+        (summaryHtml ? '<div class="sum">' + esc(summaryHtml) + '</div>' : '') +
+        '<table><thead><tr>' + headCells + '</tr></thead><tbody>' + bodyRows + '</tbody></table>' +
+        '<script>window.onload=function(){window.print();};<\/script></body></html>'
+    );
+    w.document.close();
+}
+window.exportReportExcel = exportReportExcel;
+window.exportReportPdf = exportReportPdf;
 </script>
 
 
