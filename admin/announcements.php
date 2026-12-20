@@ -8,7 +8,7 @@ if (!defined('UPLOAD_PATH')) {
     define('UPLOAD_PATH', __DIR__ . '/../uploads/');
 }
 
-Security::requireRole('admin');
+Security::requireRole(['super_admin', 'admin', 'head_teacher', 'supervisor']);
 
 $pageTitle = 'Manage Announcements';
 $extraCSS = ['admin.css', 'dashboard.css'];

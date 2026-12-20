@@ -2,7 +2,7 @@
 // admin/print-attendance.php - printable monthly attendance summary (use the browser's Save as PDF)
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/security.php';
-Security::requireRole('admin');
+Security::requireRole(['super_admin', 'admin', 'head_teacher', 'supervisor']);
 
 $db = db();
 $month = preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $_GET['month'] ?? '') ? $_GET['month'] : date('Y-m');

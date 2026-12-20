@@ -228,7 +228,11 @@ if (!function_exists('unread_message_count')) {
 if (!function_exists('render_sidebar')) {
     /** Outputs the modern global-standard role sidebar (with mobile toggle + overlay). */
     function render_sidebar($role = null) {
-        $role = $role ?: ($_SESSION['user_role'] ?? 'student');
+        $sessionRole = $_SESSION['user_role'] ?? '';
+        if (($role === null || $role === '' || $role === 'admin') && in_array($sessionRole, ['super_admin', 'admin', 'head_teacher', 'supervisor'], true)) {
+            $role = $sessionRole;
+        }
+        $role = $role ?: ($sessionRole ?: 'student');
         $current = basename($_SERVER['SCRIPT_NAME'], '.php');
         $baseRoleDir = in_array($role, ['super_admin', 'admin', 'head_teacher', 'supervisor'], true) ? 'admin' : $role;
 

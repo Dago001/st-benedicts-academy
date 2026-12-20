@@ -3,7 +3,7 @@
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/security.php';
 require_once __DIR__ . '/../includes/timetable.php';
-Security::requireRole('admin');
+Security::requireRole(['super_admin', 'admin', 'head_teacher', 'supervisor']);
 
 $db = db();
 $classId = (int)($_GET['class_id'] ?? $_POST['class_id'] ?? 0);

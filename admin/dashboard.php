@@ -3,7 +3,7 @@
 require_once dirname(__DIR__) . '/config/config.php';
 require_once dirname(__DIR__) . '/config/security.php';
 
-Security::requireRole('admin');
+Security::requireRole(['super_admin', 'admin', 'head_teacher', 'supervisor']);
 
 $pageTitle = 'Admin Dashboard';
 $extraCSS = ['dashboard.css'];

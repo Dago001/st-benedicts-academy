@@ -2,7 +2,7 @@
 // admin/view-student.php - full student profile
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/security.php';
-Security::requireRole('admin');
+Security::requireRole(['super_admin', 'admin', 'head_teacher', 'supervisor']);
 
 $db = db();
 $id = (int)($_GET['id'] ?? 0);

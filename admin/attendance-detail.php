@@ -2,7 +2,7 @@
 // admin/attendance-detail.php - attendance sheet for one class and date
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/security.php';
-Security::requireRole('admin');
+Security::requireRole(['super_admin', 'admin', 'head_teacher', 'supervisor']);
 
 $db = db();
 $classId = (int)($_GET['class_id'] ?? 0);

@@ -2,7 +2,7 @@
 // admin/assign-subjects.php - choose which subjects a teacher teaches
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/security.php';
-Security::requireRole('admin');
+Security::requireRole(['super_admin', 'admin', 'head_teacher', 'supervisor']);
 
 $db = db();
 $teacherId = (int)($_GET['teacher_id'] ?? $_POST['teacher_id'] ?? 0);

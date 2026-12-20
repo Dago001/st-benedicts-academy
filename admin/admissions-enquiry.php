@@ -5,7 +5,7 @@ require_once __DIR__ . '/../config/security.php';
 require_once __DIR__ . '/../includes/SystemSchema.php';
 require_once __DIR__ . '/../includes/ApplicationHelper.php';
 
-Security::requireRole(['super_admin', 'admin', 'head_teacher']);
+Security::requireRole(['super_admin', 'admin', 'head_teacher', 'supervisor']);
 SystemSchema::ensureAll();
 ApplicationHelper::ensureSchema();
 ApplicationHelper::syncAdmissionsTables();

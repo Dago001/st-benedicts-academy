@@ -708,6 +708,43 @@ test('includes/header.php loads portal-theme.css exclusively for $inPortal after
     strpos($headerCheck, 'assets/css/polish.css') < strpos($headerCheck, 'assets/css/portal-theme.css')
 );
 
+// Exhaustive 7-Role Sidebar-to-Page Permission Alignment Check
+$allRolesToVerify = ['super_admin', 'admin', 'head_teacher', 'supervisor', 'teacher', 'parent', 'student'];
+$roleBlockedLinks = [];
+foreach ($allRolesToVerify as $rName) {
+    $_SESSION['user_id'] = 1;
+    $_SESSION['user_role'] = $rName;
+    $dir = in_array($rName, ['super_admin', 'admin', 'head_teacher', 'supervisor'], true) ? 'admin' : $rName;
+    foreach (nav_items($rName) as $navItem) {
+        $slug = explode('?', $navItem[0])[0];
+        if (strpos($slug, '/') !== false) continue;
+        $targetFile = __DIR__ . '/../' . $dir . '/' . $slug . '.php';
+        if (!is_file($targetFile)) {
+            $roleBlockedLinks[] = "$rName -> missing $dir/$slug.php";
+            continue;
+        }
+        $src = file_get_contents($targetFile);
+        if (preg_match('/Security::requireRole\(\s*(\[[^\]]+\]|[\'"][^\'"]+[\'"])\s*\)/', $src, $rm)) {
+            $argStr = $rm[1];
+            if ($argStr[0] === '[') {
+                preg_match_all('/[\'"]([a-z_]+)[\'"]/', $argStr, $am);
+                $allowedRoles = $am[1];
+            } else {
+                $allowedRoles = [trim($argStr, "'\"")];
+            }
+            if (!Security::hasRole($allowedRoles)) {
+                $roleBlockedLinks[] = "$rName blocked on $dir/$slug.php (requires " . implode(',', $allowedRoles) . ")";
+            }
+        }
+    }
+}
+test('ALL 7 roles (super_admin, admin, head_teacher, supervisor, teacher, parent, student) can access 100% of their sidebar pages without Access Denied',
+    empty($roleBlockedLinks)
+);
+if (!empty($roleBlockedLinks)) {
+    echo "  Blocked links:\n    - " . implode("\n    - ", $roleBlockedLinks) . "\n";
+}
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);
