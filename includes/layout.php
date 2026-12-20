@@ -262,13 +262,17 @@ if (!function_exists('render_sidebar')) {
         <!-- Brand & System Header -->
         <div class="sidebar-brand-card">
             <a href="<?php echo BASE_URL . '/' . $baseRoleDir . '/dashboard'; ?>" class="sidebar-brand-inner">
-                <img src="<?php echo BASE_URL; ?>/assets/images/logo.png?v=39" alt="Logo" class="sidebar-school-crest">
+                <img src="<?php echo BASE_URL; ?>/assets/images/logo.png?v=50" alt="Logo" class="sidebar-school-crest">
                 <div class="sidebar-brand-text-block">
                     <span class="brand-school-title">ST. BENEDICT'S ACADEMY</span>
                     <span class="brand-system-sub">Early Years British Academy</span>
                 </div>
             </a>
             <button type="button" class="sidebar-close-btn" id="sidebarClose" aria-label="Close menu"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="sidebar-portal-chip" aria-label="Active portal role">
+            <i class="fas fa-shield-alt" aria-hidden="true"></i>
+            <span><?php echo e(Security::roleTitle($role)); ?> Portal</span>
         </div>
 
         <!-- Categorized Nav Menu (with interactive collapsible dropdowns) -->
@@ -429,12 +433,23 @@ if (!function_exists('render_user_dropdown')) {
 }
 
 if (!function_exists('dashboard_open')) {
-    /** Start a dashboard page: container + sidebar + main + header row. */
+    /** Start a dashboard page: container + sidebar + main + Tabler-style header row with breadcrumb. */
     function dashboard_open($role, $title, $actionsHtml = '') {
+        $effectiveRole = $_SESSION['user_role'] ?? $role;
+        $dashHref = Security::dashboardUrl($effectiveRole);
+        $portalLabel = Security::roleTitle($effectiveRole) . ' Portal';
+        $isHome = (stripos((string)$title, 'Dashboard') !== false);
         echo '<div class="dashboard-container">';
         render_sidebar($role);
-        echo '<main class="dashboard-main"><div class="dashboard-header' . ($title === 'Dashboard' ? ' is-home' : '') . '">';
+        echo '<main class="dashboard-main" id="main-content"><div class="dashboard-header' . ($isHome ? ' is-home' : '') . '">';
+        echo '<div class="page-title-stack">';
+        echo '<nav class="erp-breadcrumb" aria-label="Breadcrumb"><a href="' . e($dashHref) . '">' . e($portalLabel) . '</a>';
+        if (!$isHome) {
+            echo ' <span aria-hidden="true">/</span> <span aria-current="page">' . e($title) . '</span>';
+        }
+        echo '</nav>';
         echo '<h1>' . e($title) . '</h1>';
+        echo '</div>';
         echo '<div class="header-right-cluster">';
         if ($actionsHtml !== '') echo '<div class="header-actions">' . $actionsHtml . '</div>';
         echo render_user_dropdown();

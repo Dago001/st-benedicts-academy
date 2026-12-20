@@ -82,14 +82,14 @@
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #0052cc 0%, #0066ff 100%);
+    background: linear-gradient(135deg, #001440 0%, #660033 100%);
     color: #ffffff;
     font-weight: 800;
     font-size: 1.15rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 10px rgba(0, 102, 255, 0.35);
+    box-shadow: 0 2px 8px rgba(0, 20, 64, 0.25);
     flex-shrink: 0;
 }
 .user-meta-info {
@@ -261,17 +261,18 @@
     color: #ffffff;
 }
 
-/* Active Item - Rounded Solid Pill (No Left Border!) */
+/* Active Item - Refined Academic Pill (No Bright Blue, No Left Border!) */
 .nav-section-item.active .nav-link-btn,
 .nav-link-btn.is-active {
-    background: #0066ff !important;
+    background: rgba(255, 255, 255, 0.12) !important;
     color: #ffffff !important;
-    font-weight: 700;
-    box-shadow: 0 4px 14px rgba(0, 102, 255, 0.4);
+    font-weight: 600;
+    border: 1px solid rgba(212, 160, 23, 0.42);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
 .nav-section-item.active .nav-link-btn .nav-item-icon,
 .nav-link-btn.is-active .nav-item-icon {
-    color: #ffffff !important;
+    color: #d4a017 !important;
 }
 
 /* Accent Colors */
