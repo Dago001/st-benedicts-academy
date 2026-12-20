@@ -367,6 +367,10 @@ if (empty($allClassFeeRows)) {
 }
 $feesByClass = [];
 foreach ($allClassFeeRows as $fr) {
+    // Skip any legacy demo fee rows that couldn't be deleted due to historical payment links
+    if (in_array($fr['fee_type'], ['Sports Fee', 'Development Levy'], true) && in_array((float)$fr['amount'], [25000.0, 50000.0], true)) {
+        continue;
+    }
     $cidKey = $fr['class_id'] !== null ? (string)(int)$fr['class_id'] : 'all';
     $feesByClass[$cidKey][] = [
         'id'           => (int)$fr['id'],

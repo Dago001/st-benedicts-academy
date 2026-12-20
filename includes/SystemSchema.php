@@ -325,13 +325,19 @@ class SystemSchema
     private static function ensureOfficialFeeStructures(PDO $db): void
     {
         try {
-            // 1. Safely remove old 2024-2025 demo rows (150k Tuition, 50k Dev Levy, 25k Sports) only if no payments link to them
+            // 1. Update any legacy ₦150,000 Tuition Fee rows to the official ₦45,000 across all years
+            $db->exec(
+                "UPDATE fee_structure
+                 SET amount = 45000.00, description = 'Termly tuition fee'
+                 WHERE fee_type = 'Tuition Fee' AND amount = 150000.00"
+            );
+
+            // Remove old demo Development Levy (₦50k) and Sports Fee (₦25k) rows across all years when unreferenced
             $db->exec(
                 "DELETE fs FROM fee_structure fs
                  LEFT JOIN payments p ON p.fee_structure_id = fs.id
-                 WHERE fs.academic_year = '2024-2025'
-                   AND fs.fee_type IN ('Tuition Fee', 'Development Levy', 'Sports Fee')
-                   AND fs.amount IN (150000.00, 50000.00, 25000.00)
+                 WHERE fs.fee_type IN ('Development Levy', 'Sports Fee')
+                   AND fs.amount IN (50000.00, 25000.00)
                    AND p.id IS NULL"
             );
 
