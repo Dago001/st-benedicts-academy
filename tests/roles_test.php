@@ -384,7 +384,10 @@ $hdrContent = file_get_contents(__DIR__ . '/../includes/header.php');
 test('includes/header.php has bumped assetVersion to 35 for cache busting', (bool)preg_match('/\$assetVersion\s*=\s*[\'"](?:3[5-9]|[4-9]\d)[\'"];/', $hdrContent));
 
 $teacherDashContent = file_get_contents(__DIR__ . '/../teacher/dashboard.php');
-test('teacher/dashboard.php renders desktop user dropdown inside header-right-cluster', strpos($teacherDashContent, 'header-right-cluster') !== false && strpos($teacherDashContent, 'render_user_dropdown()') !== false);
+test('teacher/dashboard.php renders desktop user dropdown via dashboard_open or header-right-cluster',
+    strpos($teacherDashContent, "dashboard_open('teacher'") !== false ||
+    (strpos($teacherDashContent, 'header-right-cluster') !== false && strpos($teacherDashContent, 'render_user_dropdown()') !== false)
+);
 test('teacher/dashboard.php removed redundant Quick Actions section', strpos($teacherDashContent, 'class="quick-actions"') === false && strpos($teacherDashContent, '<h3>Quick Actions</h3>') === false);
 
 echo "\n=== 14. CLASS DISTRIBUTION REDESIGN & MOBILE RESPONSIVE POLISH ===\n";
@@ -675,7 +678,7 @@ $apiBaseCheck = file_get_contents(__DIR__ . '/../includes/api.php');
 test('parent/dashboard.php enforces FeeBalanceHelper for fee totals & results lock and renders user dropdown',
     strpos($parentDashCheck, 'FeeBalanceHelper::getStudentFeeStatus') !== false &&
     strpos($parentDashCheck, '$canViewChildResults') !== false &&
-    strpos($parentDashCheck, 'render_user_dropdown()') !== false
+    (strpos($parentDashCheck, "dashboard_open('parent'") !== false || strpos($parentDashCheck, 'render_user_dropdown()') !== false)
 );
 test('teacher/dashboard.php does NOT leak admin-only announcements and has no conflicting 260px sidebar override',
     strpos($teacherDashCheck, "audience = 'admins'") === false &&
@@ -862,6 +865,52 @@ test('Security::dashboardUrl maps all 7 roles to valid dashboard endpoints',
     Security::dashboardUrl('teacher') === BASE_URL . '/teacher/dashboard' &&
     Security::dashboardUrl('parent') === BASE_URL . '/parent/dashboard' &&
     Security::dashboardUrl('student') === BASE_URL . '/student/dashboard'
+);
+
+// Seven-Role Enterprise Portal UI/UX Redesign Verification
+$portalCssCheck = file_get_contents(__DIR__ . '/../assets/css/portal-theme.css');
+$sidebarCssCheck = file_get_contents(__DIR__ . '/../assets/css/sidebar-modern.css');
+$layoutCheck = file_get_contents(__DIR__ . '/../includes/layout.php');
+$adminDashRedesign = file_get_contents(__DIR__ . '/../admin/dashboard.php');
+$teacherDashRedesign = file_get_contents(__DIR__ . '/../teacher/dashboard.php');
+$parentDashRedesign = file_get_contents(__DIR__ . '/../parent/dashboard.php');
+$studentDashRedesign = file_get_contents(__DIR__ . '/../student/dashboard.php');
+
+test('portal-theme.css defines St. Benedict brand design tokens, WCAG focus-visible, and reduced-motion',
+    strpos($portalCssCheck, '--brand-navy: #001440;') !== false &&
+    strpos($portalCssCheck, '--brand-burgundy: #660033;') !== false &&
+    strpos($portalCssCheck, '--brand-gold: #D4A017;') !== false &&
+    strpos($portalCssCheck, ':focus-visible') !== false &&
+    strpos($portalCssCheck, 'prefers-reduced-motion: reduce') !== false
+);
+test('sidebar navigation removes bright blue #0066ff / #0b57d0 active indicator',
+    strpos($portalCssCheck, '#0b57d0') === false &&
+    strpos($sidebarCssCheck, '#0066ff') === false
+);
+test('includes/layout.php renders portal role chip and breadcrumb navigation in shared shell',
+    strpos($layoutCheck, 'sidebar-portal-chip') !== false &&
+    strpos($layoutCheck, 'erp-breadcrumb') !== false
+);
+test('admin/dashboard.php renders distinct role-specific dashboards and isolates finance/audit to super_admin & admin',
+    strpos($adminDashRedesign, 'Executive Dashboard') !== false &&
+    strpos($adminDashRedesign, 'Head Teacher Dashboard') !== false &&
+    strpos($adminDashRedesign, 'Academic Supervision Dashboard') !== false &&
+    strpos($adminDashRedesign, 'if ($isAdminRole)') !== false
+);
+test('teacher/dashboard.php renders classroom dashboard with Today Timetable and Attendance Queue',
+    strpos($teacherDashRedesign, "Today's Timetable") !== false &&
+    strpos($teacherDashRedesign, "Today's Attendance Queue") !== false &&
+    strpos($teacherDashRedesign, "dashboard_open('teacher'") !== false
+);
+test('parent/dashboard.php renders multi-child pill switcher, payment history, and Report Sheet fee gate',
+    strpos($parentDashRedesign, 'erp-child-switcher') !== false &&
+    strpos($parentDashRedesign, 'Recent Payment History') !== false &&
+    strpos($parentDashRedesign, 'End-of-Term Report Sheet is Ready!') !== false
+);
+test('student/dashboard.php enforces FeeBalanceHelper clearance gate and renders Today Timetable',
+    strpos($studentDashRedesign, 'FeeBalanceHelper::getStudentFeeStatus') !== false &&
+    strpos($studentDashRedesign, "Today's Timetable") !== false &&
+    strpos($studentDashRedesign, "dashboard_open('student'") !== false
 );
 
 echo "\n==========================================\n";

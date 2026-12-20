@@ -550,8 +550,8 @@ render_alert($message, $messageType);
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    background: #eff6ff;
-    color: #0066ff;
+    background: rgba(0, 20, 64, 0.08);
+    color: #001440;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -613,9 +613,9 @@ render_alert($message, $messageType);
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 .adm-form-group .form-control:focus {
-    border-color: #0066ff;
+    border-color: #001440;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.15);
+    box-shadow: 0 0 0 3px rgba(0, 20, 64, 0.12);
 }
 .adm-form-group .form-control[readonly] {
     background: #f8fafc;
@@ -647,23 +647,22 @@ render_alert($message, $messageType);
     margin-bottom: 40px;
 }
 .btn-save-admission {
-    background: #0066ff;
+    background: #001440;
     color: #ffffff;
     border: none;
-    padding: 14px 28px;
-    font-size: 0.98rem;
+    padding: 13px 26px;
+    font-size: 0.94rem;
     font-weight: 700;
-    border-radius: 10px;
+    border-radius: 8px;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0, 102, 255, 0.35);
+    box-shadow: 0 2px 8px rgba(0, 20, 64, 0.22);
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    transition: background 0.2s, transform 0.1s;
+    transition: background 0.18s;
 }
 .btn-save-admission:hover {
-    background: #0052cc;
-    transform: translateY(-1px);
+    background: #0f275c;
 }
 
 @media (max-width: 991px) {

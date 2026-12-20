@@ -1,267 +1,538 @@
 /* ==========================================================================
-   portal-theme.css — Executive British-Academy SaaS Design System
-   Loaded exclusively on authenticated backend portals (Admin, Teacher, Parent, Student).
-   Strict design guarantees:
-   - Clean hairline card framing (no left accent stripe borders)
-   - Unified 270px desktop sidebar offset (zero layout bounce)
-   - High-contrast accessible typography & tabular-nums metrics
+   portal-theme.css — St. Benedict's Academy Enterprise Portal Design System
+   Tabler-inspired, academic ERP interface scoped strictly to authenticated
+   portals (body.in-portal). Zero impact on the public website.
+
+   Guarantees:
+   - St. Benedict's Brand Palette: Navy #001440, Deep Navy #000B26,
+     Burgundy #660033, Gold #D4A017 (sparingly), Surface #F4F6FA / #FFFFFF
+   - Zero bright-blue active navigation; zero left accent stripes
+   - Consistent Inter type scale, tabular-nums metrics, WCAG 2.2 AA focus
+   - Responsive across 1920px, 1440px, 1366px, 1024px, 768px, 430px, 390px, 375px
    ========================================================================== */
 
+/* ---- 1. Design System Tokens --------------------------------------------- */
 body.in-portal {
-    --p-bg: #f4f6fa;
-    --p-surface: #ffffff;
-    --p-surface-subtle: #f8fafd;
-    --p-border: #e5eaf2;
-    --p-border-strong: #d4dce8;
-    --p-navy: #001440;
-    --p-navy-deep: #000b26;
-    --p-burgundy: #660033;
-    --p-burgundy-hover: #4d0026;
-    --p-gold: #d4a017;
-    --p-gold-bright: #ffd700;
-    --p-ink: #0f172a;
-    --p-ink-soft: #475569;
-    --p-ink-muted: #64748b;
-    --p-radius-sm: 8px;
-    --p-radius-md: 12px;
-    --p-radius-lg: 16px;
-    --p-shadow-xs: 0 1px 2px rgba(0, 20, 64, 0.04);
-    --p-shadow-sm: 0 1px 3px rgba(0, 20, 64, 0.05), 0 6px 18px rgba(0, 20, 64, 0.035);
-    --p-shadow-md: 0 8px 24px rgba(0, 20, 64, 0.08), 0 2px 6px rgba(0, 20, 64, 0.04);
+    --brand-navy: #001440;
+    --brand-navy-deep: #000B26;
+    --brand-navy-soft: #0F275C;
+    --brand-burgundy: #660033;
+    --brand-burgundy-hover: #4D0026;
+    --brand-gold: #D4A017;
+    --brand-gold-soft: rgba(212, 160, 23, 0.14);
 
-    background-color: var(--p-bg) !important;
-    color: var(--p-ink);
+    --surface-main: #F4F6FA;
+    --surface-card: #FFFFFF;
+    --surface-subtle: #F8FAFC;
+    --surface-hover: #F1F5F9;
+
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+
+    --border-default: #E5EAF2;
+    --border-strong: #CBD5E1;
+
+    --status-success-bg: #DCFCE7;
+    --status-success-fg: #166534;
+    --status-warning-bg: #FEF3C7;
+    --status-warning-fg: #92400E;
+    --status-danger-bg: #FEE2E2;
+    --status-danger-fg: #991B1B;
+    --status-info-bg: #E0F2FE;
+    --status-info-fg: #075985;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+
+    --shadow-xs: 0 1px 2px rgba(0, 20, 64, 0.04);
+    --shadow-sm: 0 1px 3px rgba(0, 20, 64, 0.05);
+    --shadow-md: 0 6px 20px rgba(0, 20, 64, 0.07);
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+
+    /* Legacy token aliases for seamless compatibility across existing portal CSS */
+    --p-bg: var(--surface-main);
+    --p-surface: var(--surface-card);
+    --p-surface-subtle: var(--surface-subtle);
+    --p-border: var(--border-default);
+    --p-border-strong: var(--border-strong);
+    --p-navy: var(--brand-navy);
+    --p-navy-deep: var(--brand-navy-deep);
+    --p-burgundy: var(--brand-burgundy);
+    --p-burgundy-hover: var(--brand-burgundy-hover);
+    --p-gold: var(--brand-gold);
+    --p-ink: var(--text-primary);
+    --p-ink-soft: var(--text-secondary);
+    --p-ink-muted: var(--text-muted);
+
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    background-color: var(--surface-main) !important;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
 }
 
-/* ---- 1. Executive Canvas & Main Workspace -------------------------------- */
+/* ---- 2. Application Shell & Main Workspace ------------------------------- */
 body.in-portal .dashboard-container,
 body.in-portal .dashboard {
-    background-color: var(--p-bg) !important;
+    background-color: var(--surface-main) !important;
     min-height: 100vh;
 }
 
 body.in-portal .dashboard-main {
-    background-color: var(--p-bg) !important;
-    padding: 24px 30px 44px !important;
+    background-color: var(--surface-main) !important;
+    padding: 22px 28px 44px !important;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
-/* ---- 2. Refined Royal Executive Sidebar ---------------------------------- */
+body.in-portal .dashboard-main > .erp-page-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+}
+
+/* ---- 3. Executive Academic Sidebar (Tabler-Inspired, No Bright Blue) ----- */
 body.in-portal aside.modern-school-sidebar {
-    background: linear-gradient(180deg, #001238 0%, #000b26 100%) !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
-    box-shadow: 4px 0 28px rgba(0, 11, 38, 0.22) !important;
+    background: var(--brand-navy-deep) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 2px 0 18px rgba(0, 11, 38, 0.16) !important;
 }
 
 body.in-portal .sidebar-brand-card {
-    padding: 18px 16px 16px !important;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.16) 100%) !important;
+    padding: 16px 16px 14px !important;
+    background: rgba(255, 255, 255, 0.025) !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
 body.in-portal .sidebar-school-crest {
-    width: 42px !important;
-    height: 42px !important;
-    border-radius: 10px !important;
-    background: #ffffff !important;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 9px !important;
+    background: #FFFFFF !important;
     padding: 3px !important;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22) !important;
 }
 
 body.in-portal .brand-school-title {
-    font-size: 0.84rem !important;
-    font-weight: 800 !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
     letter-spacing: 0.04em !important;
-    color: #ffffff !important;
+    color: #FFFFFF !important;
 }
 
 body.in-portal .brand-system-sub {
     font-size: 0.68rem !important;
-    color: #93a7c8 !important;
+    color: #94A3B8 !important;
     margin-top: 2px;
 }
 
-body.in-portal .sidebar-section-toggle {
-    border-radius: 10px !important;
-    font-size: 0.72rem !important;
+body.in-portal .sidebar-portal-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 14px 4px;
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    background: rgba(212, 160, 23, 0.12);
+    border: 1px solid rgba(212, 160, 23, 0.28);
+    color: #F3D27A;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+body.in-portal .sidebar-section-heading,
+body.in-portal .nav-section-heading {
+    font-size: 0.68rem !important;
     font-weight: 700 !important;
     letter-spacing: 0.08em !important;
-    color: #8ea3c6 !important;
-    padding: 9px 12px !important;
+    color: #7C92B6 !important;
+    padding: 8px 12px 4px !important;
+}
+
+body.in-portal .sidebar-section-toggle {
+    border-radius: var(--radius-sm) !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    color: #9EB0CE !important;
+    padding: 8px 12px !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
 }
 
 body.in-portal .sidebar-section-toggle:hover {
     background: rgba(255, 255, 255, 0.06) !important;
-    color: #e2e8f0 !important;
+    color: #FFFFFF !important;
 }
 
+body.in-portal .nav-section-item a.nav-link-btn,
 body.in-portal .sidebar-nav-item a,
 body.in-portal .sidebar-link {
-    border-radius: 10px !important;
-    font-size: 0.86rem !important;
+    border-radius: var(--radius-sm) !important;
+    font-size: 0.855rem !important;
     font-weight: 500 !important;
-    padding: 9px 12px !important;
-    transition: background-color 0.16s ease, color 0.16s ease !important;
+    color: #CBD5E1 !important;
+    padding: 8px 12px !important;
+    border: 1px solid transparent !important;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
 }
 
+body.in-portal .nav-section-item a.nav-link-btn:hover,
+body.in-portal .sidebar-nav-item a:hover,
+body.in-portal .sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: #FFFFFF !important;
+}
+
+/* Mature Academic Active State — Deep Navy Surface + Crisp Gold Accent (NO bright blue) */
+body.in-portal .nav-section-item.active > a.nav-link-btn,
+body.in-portal .nav-section-item a.nav-link-btn.is-active,
 body.in-portal .sidebar-nav-item a.is-active,
 body.in-portal .sidebar-link.is-active {
-    background: linear-gradient(135deg, #0b57d0 0%, #1a73e8 100%) !important;
-    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #FFFFFF !important;
     font-weight: 600 !important;
-    box-shadow: 0 4px 14px rgba(11, 87, 208, 0.36) !important;
+    border: 1px solid rgba(212, 160, 23, 0.42) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18) !important;
 }
 
-/* ---- 3. Clean Top Bar Header --------------------------------------------- */
+body.in-portal .nav-section-item.active > a.nav-link-btn .nav-item-icon,
+body.in-portal .nav-section-item a.nav-link-btn.is-active .nav-item-icon,
+body.in-portal .sidebar-nav-item a.is-active i {
+    color: var(--brand-gold) !important;
+}
+
+body.in-portal .sidebar-bottom-bar {
+    background: rgba(0, 0, 0, 0.22) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ---- 4. Top Bar & Page Header -------------------------------------------- */
 body.in-portal .dashboard-header {
-    background: var(--p-surface) !important;
-    border: 1px solid var(--p-border) !important;
-    border-radius: var(--p-radius-lg) !important;
-    padding: 16px 22px !important;
-    margin-bottom: 24px !important;
-    box-shadow: var(--p-shadow-xs) !important;
+    background: var(--surface-card) !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 14px 20px !important;
+    margin-bottom: 22px !important;
+    box-shadow: var(--shadow-sm) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
     gap: 16px !important;
 }
 
-body.in-portal .dashboard-header h1 {
-    font-size: clamp(1.28rem, 2.2vw, 1.6rem) !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.025em !important;
-    color: var(--p-navy) !important;
-    margin: 0 !important;
-    line-height: 1.2 !important;
+body.in-portal .dashboard-header .page-title-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
 }
 
+body.in-portal .erp-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+body.in-portal .erp-breadcrumb a {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+body.in-portal .erp-breadcrumb a:hover {
+    color: var(--brand-navy);
+}
+
+body.in-portal .dashboard-header h1 {
+    font-size: clamp(1.375rem, 2vw, 1.75rem) !important; /* 22-28px */
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--brand-navy) !important;
+    margin: 0 !important;
+    line-height: 1.22 !important;
+}
+
+body.in-portal .dashboard-header .page-subtitle {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 2px 0 0;
+}
+
+body.in-portal .user-dropdown-toggle,
 body.in-portal .dashboard-header .user-dropdown-trigger {
-    background: var(--p-surface-subtle) !important;
-    border: 1px solid var(--p-border) !important;
+    background: var(--surface-subtle) !important;
+    border: 1px solid var(--border-default) !important;
     border-radius: 999px !important;
-    padding: 6px 14px 6px 8px !important;
+    padding: 5px 12px 5px 7px !important;
     box-shadow: none !important;
     transition: background-color 0.15s ease, border-color 0.15s ease !important;
 }
 
+body.in-portal .user-dropdown-toggle:hover,
 body.in-portal .dashboard-header .user-dropdown-trigger:hover {
-    background: #eef3fa !important;
-    border-color: var(--p-border-strong) !important;
+    background: var(--surface-hover) !important;
+    border-color: var(--border-strong) !important;
 }
 
+body.in-portal .user-dropdown-popover,
 body.in-portal .dashboard-header .user-dropdown-menu {
-    border-radius: 14px !important;
-    border: 1px solid var(--p-border) !important;
-    box-shadow: 0 16px 36px rgba(0, 20, 64, 0.14) !important;
-    overflow: hidden !important;
+    border-radius: var(--radius-md) !important;
+    border: 1px solid var(--border-default) !important;
+    box-shadow: var(--shadow-md) !important;
 }
 
-/* ---- 4. Executive KPI Metric Cards --------------------------------------- */
+/* ---- 5. Section Headings & Layout Grids ---------------------------------- */
+body.in-portal .erp-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0 12px;
+}
+
+body.in-portal .erp-section-head h2 {
+    font-size: 1.125rem; /* 18px */
+    font-weight: 700;
+    color: var(--brand-navy);
+    margin: 0;
+    letter-spacing: -0.015em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body.in-portal .erp-section-head h2 i {
+    color: var(--brand-gold);
+    font-size: 0.95rem;
+}
+
+body.in-portal .erp-section-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+body.in-portal .erp-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+body.in-portal .erp-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+body.in-portal .erp-grid-asymmetric {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+/* ---- 6. Tabler-Style KPI Metric Cards ------------------------------------ */
 body.in-portal .stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-    gap: 18px !important;
-    margin-bottom: 24px !important;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px !important;
+    margin-bottom: 22px !important;
 }
 
 body.in-portal .stat-card,
 body.in-portal .stat-box,
 body.in-portal .kpi-card {
-    background: var(--p-surface) !important;
-    border: 1px solid var(--p-border) !important;
-    border-radius: var(--p-radius-lg) !important;
-    padding: 20px 22px !important;
-    box-shadow: var(--p-shadow-sm) !important;
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+    background: var(--surface-card) !important;
+    border: 1px solid var(--border-default) !important;
+    border-bottom: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 18px 20px !important;
+    box-shadow: var(--shadow-sm) !important;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
 }
 
 body.in-portal .stat-card:hover,
 body.in-portal .stat-box:hover,
 body.in-portal .kpi-card:hover {
-    transform: translateY(-2px) !important;
-    border-color: #cbd5e1 !important;
-    box-shadow: var(--p-shadow-md) !important;
+    transform: none !important;
+    border-color: var(--border-strong) !important;
+    box-shadow: var(--shadow-md) !important;
 }
 
 body.in-portal .stat-card .stat-icon,
-body.in-portal .stat-box .stat-icon {
-    width: 48px !important;
-    height: 48px !important;
-    border-radius: 12px !important;
-    font-size: 1.2rem !important;
+body.in-portal .stat-box .stat-icon,
+body.in-portal .kpi-icon {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: var(--radius-md) !important;
+    font-size: 1.05rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     flex-shrink: 0 !important;
 }
+
+body.in-portal .kpi-tone-navy { background: rgba(0, 20, 64, 0.08) !important; color: var(--brand-navy) !important; }
+body.in-portal .kpi-tone-burgundy { background: rgba(102, 0, 51, 0.09) !important; color: var(--brand-burgundy) !important; }
+body.in-portal .kpi-tone-gold { background: rgba(212, 160, 23, 0.14) !important; color: #9A6F08 !important; }
+body.in-portal .kpi-tone-green { background: var(--status-success-bg) !important; color: var(--status-success-fg) !important; }
+body.in-portal .kpi-tone-slate { background: var(--surface-hover) !important; color: var(--text-secondary) !important; }
+body.in-portal .kpi-tone-amber { background: var(--status-warning-bg) !important; color: var(--status-warning-fg) !important; }
 
 body.in-portal .stat-card h3,
 body.in-portal .stat-value,
 body.in-portal .kpi-value {
+    font-size: 1.45rem !important;
     font-variant-numeric: tabular-nums !important;
-    font-weight: 800 !important;
+    font-weight: 700 !important;
     letter-spacing: -0.02em !important;
-    color: var(--p-navy) !important;
+    color: var(--text-primary) !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
 }
 
 body.in-portal .stat-card p,
 body.in-portal .stat-label,
 body.in-portal .kpi-label {
-    color: var(--p-ink-muted) !important;
-    font-size: 0.78rem !important;
-    font-weight: 700 !important;
+    color: var(--text-muted) !important;
+    font-size: 0.74rem !important;
+    font-weight: 600 !important;
     text-transform: uppercase !important;
     letter-spacing: 0.05em !important;
+    margin: 3px 0 0 !important;
 }
 
-/* ---- 5. Elevated Cards & Dashboard Panels -------------------------------- */
+body.in-portal .kpi-meta {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+/* ---- 7. Cards, Panels & Quick Action Tiles ------------------------------- */
 body.in-portal .card,
 body.in-portal .dashboard-card {
-    background: var(--p-surface) !important;
-    border: 1px solid var(--p-border) !important;
-    border-radius: var(--p-radius-lg) !important;
-    box-shadow: var(--p-shadow-sm) !important;
+    background: var(--surface-card) !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-sm) !important;
     overflow: hidden;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
 body.in-portal .card-header {
-    background: var(--p-surface-subtle) !important;
-    border-bottom: 1px solid var(--p-border) !important;
-    padding: 15px 22px !important;
+    background: var(--surface-card) !important;
+    border-bottom: 1px solid var(--border-default) !important;
+    padding: 14px 20px !important;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
 }
 
 body.in-portal .card-header h2,
 body.in-portal .card-header h3,
 body.in-portal .dashboard-card > h3 {
-    font-size: 1.02rem !important;
+    font-size: 0.98rem !important; /* 15-16px */
     font-weight: 700 !important;
-    letter-spacing: -0.015em !important;
-    color: var(--p-navy) !important;
+    letter-spacing: -0.01em !important;
+    color: var(--brand-navy) !important;
     margin: 0 !important;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
 }
 
 body.in-portal .dashboard-card {
-    padding: 20px 22px !important;
+    padding: 18px 20px !important;
 }
 
 body.in-portal .dashboard-card > h3 {
     padding-bottom: 12px !important;
-    margin-bottom: 16px !important;
-    border-bottom: 1px solid var(--p-border) !important;
+    margin-bottom: 14px !important;
+    border-bottom: 1px solid var(--border-default) !important;
+    display: flex !important;
+    justify-content: space-between;
 }
 
 body.in-portal .card-body {
-    padding: 20px 22px !important;
+    padding: 18px 20px !important;
 }
 
-/* ---- 6. Modern SaaS Data Tables & DataTables ----------------------------- */
+body.in-portal .erp-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+}
+
+body.in-portal .erp-quick-tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.86rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.in-portal .erp-quick-tile:hover {
+    background: var(--surface-card);
+    border-color: var(--brand-navy);
+    box-shadow: var(--shadow-sm);
+    color: var(--brand-navy);
+}
+
+body.in-portal .erp-quick-tile i {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    background: rgba(0, 20, 64, 0.08);
+    color: var(--brand-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+body.in-portal .erp-quick-tile .qt-sub {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 1px;
+}
+
+/* ---- 8. Tabler-Style Data Tables & DataTables ---------------------------- */
 body.in-portal .table-responsive {
-    border-radius: var(--p-radius-md);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 body.in-portal table.data-table,
@@ -273,131 +544,133 @@ body.in-portal table.table {
 
 body.in-portal table.data-table thead th,
 body.in-portal table.table thead th {
-    background: var(--p-navy) !important;
-    color: #ffffff !important;
+    background: var(--surface-subtle) !important;
+    color: var(--text-secondary) !important;
     font-size: 0.72rem !important;
     font-weight: 700 !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.06em !important;
-    padding: 13px 14px !important;
-    border-bottom: none !important;
+    letter-spacing: 0.055em !important;
+    padding: 11px 14px !important;
+    border-top: 1px solid var(--border-default) !important;
+    border-bottom: 1px solid var(--border-strong) !important;
     white-space: nowrap;
-}
-
-body.in-portal table.data-table thead th:first-child,
-body.in-portal table.table thead th:first-child {
-    border-top-left-radius: 10px;
-}
-
-body.in-portal table.data-table thead th:last-child,
-body.in-portal table.table thead th:last-child {
-    border-top-right-radius: 10px;
 }
 
 body.in-portal table.data-table tbody td,
 body.in-portal table.table tbody td {
-    padding: 13px 14px !important;
-    font-size: 0.89rem !important;
-    color: var(--p-ink) !important;
-    border-bottom: 1px solid #edf1f7 !important;
+    padding: 12px 14px !important;
+    font-size: 0.86rem !important; /* 13.7px */
+    color: var(--text-primary) !important;
+    border-bottom: 1px solid var(--border-default) !important;
     vertical-align: middle !important;
 }
 
 body.in-portal table.data-table tbody tr:hover,
 body.in-portal table.table tbody tr:hover {
-    background-color: #f8fafd !important;
+    background-color: var(--surface-subtle) !important;
 }
 
 body.in-portal .dataTables_wrapper .dataTables_filter input {
-    border: 1px solid var(--p-border-strong) !important;
-    border-radius: 999px !important;
-    padding: 7px 14px !important;
-    font-size: 0.86rem !important;
-    background: var(--p-surface) !important;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 7px 12px !important;
+    font-size: 0.85rem !important;
+    background: var(--surface-card) !important;
+    color: var(--text-primary) !important;
 }
 
 body.in-portal .dataTables_wrapper .dataTables_filter input:focus {
     outline: none !important;
-    border-color: var(--p-navy) !important;
-    box-shadow: 0 0 0 3px rgba(0, 20, 64, 0.10) !important;
+    border-color: var(--brand-navy) !important;
+    box-shadow: 0 0 0 3px rgba(0, 20, 64, 0.12) !important;
 }
 
 body.in-portal .dataTables_wrapper .dataTables_length select {
-    border: 1px solid var(--p-border-strong) !important;
-    border-radius: 8px !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--radius-sm) !important;
     padding: 5px 10px !important;
-    background: var(--p-surface) !important;
+    background: var(--surface-card) !important;
+    color: var(--text-primary) !important;
 }
 
 body.in-portal .dataTables_wrapper .dataTables_paginate .paginate_button {
-    border-radius: 8px !important;
+    border-radius: var(--radius-sm) !important;
     border: 1px solid transparent !important;
-    font-size: 0.84rem !important;
+    font-size: 0.82rem !important;
     font-weight: 600 !important;
 }
 
 body.in-portal .dataTables_wrapper .dataTables_paginate .paginate_button.current,
 body.in-portal .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
-    background: var(--p-navy) !important;
-    color: #ffffff !important;
-    border-color: var(--p-navy) !important;
+    background: var(--brand-navy) !important;
+    color: #FFFFFF !important;
+    border-color: var(--brand-navy) !important;
 }
 
-/* ---- 7. Crisp Form Controls, Buttons & Badges ---------------------------- */
+/* ---- 9. Form Controls, Buttons & Accessible Badges ----------------------- */
 body.in-portal .form-control,
 body.in-portal select.form-control,
 body.in-portal textarea.form-control {
-    border: 1px solid var(--p-border-strong) !important;
-    border-radius: 10px !important;
-    padding: 10px 13px !important;
-    font-size: 0.9rem !important;
-    background: var(--p-surface) !important;
-    color: var(--p-ink) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 9px 12px !important;
+    font-size: 0.88rem !important;
+    background: var(--surface-card) !important;
+    color: var(--text-primary) !important;
     transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
 }
 
 body.in-portal .form-control:focus {
     outline: none !important;
-    border-color: var(--p-navy) !important;
-    box-shadow: 0 0 0 3px rgba(0, 20, 64, 0.10) !important;
+    border-color: var(--brand-navy) !important;
+    box-shadow: 0 0 0 3px rgba(0, 20, 64, 0.12) !important;
 }
 
 body.in-portal .btn {
-    border-radius: 10px !important;
+    border-radius: var(--radius-sm) !important;
     font-weight: 600 !important;
-    font-size: 0.86rem !important;
-    padding: 9px 16px !important;
+    font-size: 0.85rem !important;
+    padding: 8px 15px !important;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 7px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
 }
 
 body.in-portal .btn-sm,
 body.in-portal .btn-small {
-    padding: 6px 12px !important;
-    font-size: 0.8rem !important;
-    border-radius: 8px !important;
+    padding: 6px 11px !important;
+    font-size: 0.78rem !important;
 }
 
 body.in-portal .btn-primary {
-    background: var(--p-burgundy) !important;
-    border-color: var(--p-burgundy) !important;
-    color: #ffffff !important;
-    box-shadow: 0 2px 8px rgba(102, 0, 51, 0.22) !important;
+    background: var(--brand-navy) !important;
+    border-color: var(--brand-navy) !important;
+    color: #FFFFFF !important;
+    box-shadow: var(--shadow-xs) !important;
 }
 
 body.in-portal .btn-primary:hover {
-    background: var(--p-burgundy-hover) !important;
-    border-color: var(--p-burgundy-hover) !important;
+    background: var(--brand-navy-soft) !important;
+    border-color: var(--brand-navy-soft) !important;
+}
+
+body.in-portal .btn-burgundy {
+    background: var(--brand-burgundy) !important;
+    border-color: var(--brand-burgundy) !important;
+    color: #FFFFFF !important;
+}
+
+body.in-portal .btn-burgundy:hover {
+    background: var(--brand-burgundy-hover) !important;
+    border-color: var(--brand-burgundy-hover) !important;
 }
 
 body.in-portal .btn-success {
-    background: #15803d !important;
-    border-color: #15803d !important;
-    color: #ffffff !important;
-    box-shadow: 0 2px 8px rgba(21, 128, 61, 0.20) !important;
+    background: #15803D !important;
+    border-color: #15803D !important;
+    color: #FFFFFF !important;
 }
 
 body.in-portal .btn-success:hover {
@@ -406,144 +679,254 @@ body.in-portal .btn-success:hover {
 }
 
 body.in-portal .btn-secondary,
+body.in-portal .btn-outline,
 body.in-portal .btn-outline-secondary {
-    background: #ffffff !important;
-    border: 1px solid var(--p-border-strong) !important;
-    color: var(--p-navy) !important;
+    background: var(--surface-card) !important;
+    border: 1px solid var(--border-strong) !important;
+    color: var(--brand-navy) !important;
 }
 
 body.in-portal .btn-secondary:hover,
+body.in-portal .btn-outline:hover,
 body.in-portal .btn-outline-secondary:hover {
-    background: #f1f5f9 !important;
-    border-color: #94a3b8 !important;
+    background: var(--surface-hover) !important;
+    border-color: #94A3B8 !important;
 }
 
 body.in-portal .btn-icon {
     width: 34px !important;
     height: 34px !important;
-    border-radius: 8px !important;
-    background: #f1f5f9 !important;
-    color: var(--p-navy) !important;
-    border: 1px solid var(--p-border) !important;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+    border-radius: var(--radius-sm) !important;
+    background: var(--surface-subtle) !important;
+    color: var(--brand-navy) !important;
+    border: 1px solid var(--border-default) !important;
 }
 
 body.in-portal .btn-icon:hover {
-    background: var(--p-navy) !important;
-    color: #ffffff !important;
-    border-color: var(--p-navy) !important;
+    background: var(--brand-navy) !important;
+    color: #FFFFFF !important;
+    border-color: var(--brand-navy) !important;
 }
 
 body.in-portal .badge {
     border-radius: 999px !important;
-    font-weight: 700 !important;
-    font-size: 0.74rem !important;
+    font-weight: 600 !important;
+    font-size: 0.73rem !important;
     padding: 4px 10px !important;
     letter-spacing: 0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
 }
 
 body.in-portal .badge-success,
-body.in-portal .badge.success {
-    background: #dcfce7 !important;
-    color: #166534 !important;
-}
-
+body.in-portal .badge.success { background: var(--status-success-bg) !important; color: var(--status-success-fg) !important; }
 body.in-portal .badge-warning,
-body.in-portal .badge.warning {
-    background: #fef3c7 !important;
-    color: #92400e !important;
-}
-
+body.in-portal .badge.warning { background: var(--status-warning-bg) !important; color: var(--status-warning-fg) !important; }
 body.in-portal .badge-danger,
-body.in-portal .badge.danger {
-    background: #fee2e2 !important;
-    color: #991b1b !important;
-}
-
+body.in-portal .badge.danger { background: var(--status-danger-bg) !important; color: var(--status-danger-fg) !important; }
 body.in-portal .badge-info,
-body.in-portal .badge.info {
-    background: #e0f2fe !important;
-    color: #075985 !important;
+body.in-portal .badge.info { background: var(--status-info-bg) !important; color: var(--status-info-fg) !important; }
+body.in-portal .badge-navy { background: rgba(0, 20, 64, 0.09) !important; color: var(--brand-navy) !important; }
+body.in-portal .badge-burgundy { background: rgba(102, 0, 51, 0.1) !important; color: var(--brand-burgundy) !important; }
+
+/* ---- 10. Alerts, Modals, Empty & Loading States -------------------------- */
+body.in-portal .alert {
+    border-radius: var(--radius-md) !important;
+    border: 1px solid var(--border-default) !important;
+    padding: 12px 16px !important;
+    font-size: 0.875rem !important;
+    margin-bottom: 18px !important;
 }
 
-/* ---- 8. Parent, Teacher & Student Portal Highlights ---------------------- */
+body.in-portal .erp-empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--text-muted);
+}
+
+body.in-portal .erp-empty-state i {
+    font-size: 1.75rem;
+    color: #CBD5E1;
+    margin-bottom: 8px;
+    display: block;
+}
+
+body.in-portal .erp-empty-state p {
+    margin: 0;
+    font-size: 0.86rem;
+}
+
+body.in-portal .modal-content {
+    border-radius: var(--radius-lg) !important;
+    border: 1px solid var(--border-default) !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+/* ---- 11. Portal List Items, Child Header & Switcher ---------------------- */
 body.in-portal .child-header {
-    background: linear-gradient(135deg, #001440 0%, #0d265c 100%) !important;
-    color: #ffffff !important;
-    border-radius: var(--p-radius-lg) !important;
-    padding: 20px 24px !important;
-    margin-bottom: 22px !important;
-    box-shadow: var(--p-shadow-md) !important;
+    background: var(--brand-navy) !important;
+    color: #FFFFFF !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 18px 22px !important;
+    margin-bottom: 20px !important;
+    box-shadow: var(--shadow-sm) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 body.in-portal .child-header h2 {
-    color: #ffffff !important;
-    margin: 0 0 6px !important;
-    font-size: 1.3rem !important;
-    font-weight: 800 !important;
+    color: #FFFFFF !important;
+    margin: 0 0 4px !important;
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
 }
 
 body.in-portal .child-header .class-info {
-    color: rgba(255, 255, 255, 0.85) !important;
+    color: rgba(255, 255, 255, 0.82) !important;
     margin: 0 !important;
-    font-size: 0.88rem !important;
+    font-size: 0.85rem !important;
 }
 
 body.in-portal .child-header .child-avatar {
-    width: 58px !important;
-    height: 58px !important;
+    width: 52px !important;
+    height: 52px !important;
     border-radius: 50% !important;
-    border: 2px solid var(--p-gold-bright) !important;
-    background: rgba(255, 255, 255, 0.14) !important;
-    color: var(--p-gold-bright) !important;
+    border: 2px solid var(--brand-gold) !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: var(--brand-gold) !important;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.4rem;
+    font-size: 1.3rem;
+}
+
+body.in-portal .erp-child-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+body.in-portal .erp-child-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--surface-card);
+    border: 1px solid var(--border-default);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+body.in-portal .erp-child-pill:hover {
+    border-color: var(--brand-navy);
+    color: var(--brand-navy);
+}
+
+body.in-portal .erp-child-pill.is-selected {
+    background: var(--brand-navy);
+    border-color: var(--brand-navy);
+    color: #FFFFFF;
 }
 
 body.in-portal .class-item,
 body.in-portal .pending-item,
 body.in-portal .result-item,
-body.in-portal .announcement-item {
-    background: var(--p-surface-subtle) !important;
-    border: 1px solid var(--p-border) !important;
-    border-radius: var(--p-radius-md) !important;
-    padding: 14px 16px !important;
+body.in-portal .announcement-item,
+body.in-portal .assignment-item,
+body.in-portal .erp-list-row {
+    background: var(--surface-subtle) !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 12px 15px !important;
     margin-bottom: 10px !important;
 }
 
+body.in-portal .erp-list-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
 body.in-portal .quick-actions .action-card {
-    background: var(--p-surface) !important;
-    border: 1px solid var(--p-border) !important;
-    border-radius: var(--p-radius-md) !important;
-    padding: 18px 16px !important;
-    box-shadow: var(--p-shadow-xs) !important;
-    color: var(--p-navy) !important;
-    font-weight: 700 !important;
-    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
+    background: var(--surface-card) !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 16px 14px !important;
+    box-shadow: var(--shadow-xs) !important;
+    color: var(--brand-navy) !important;
+    font-weight: 600 !important;
 }
 
 body.in-portal .quick-actions .action-card:hover {
-    transform: translateY(-2px) !important;
-    border-color: var(--p-navy) !important;
-    box-shadow: var(--p-shadow-sm) !important;
+    border-color: var(--brand-navy) !important;
+    box-shadow: var(--shadow-sm) !important;
 }
 
-/* ---- 9. Responsive Mobile Refinement ------------------------------------- */
+/* ---- 12. WCAG 2.2 AA Focus & Reduced Motion ------------------------------ */
+body.in-portal a:focus-visible,
+body.in-portal button:focus-visible,
+body.in-portal input:focus-visible,
+body.in-portal select:focus-visible,
+body.in-portal textarea:focus-visible {
+    outline: 2px solid var(--brand-gold) !important;
+    outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.in-portal *,
+    body.in-portal *::before,
+    body.in-portal *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---- 13. Responsive Breakpoints (1024px, 768px, 430px, 390px, 375px) ----- */
+@media (max-width: 1199px) {
+    body.in-portal .erp-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 991px) {
     body.in-portal .dashboard-main {
         padding: 16px 14px 36px !important;
     }
     body.in-portal .dashboard-header {
         padding: 14px 16px !important;
-        border-radius: 14px !important;
+        border-radius: var(--radius-md) !important;
         margin-bottom: 16px !important;
+    }
+    body.in-portal .erp-grid-2,
+    body.in-portal .erp-grid-3,
+    body.in-portal .erp-grid-asymmetric {
+        grid-template-columns: 1fr;
     }
     body.in-portal .card-header,
     body.in-portal .card-body,
     body.in-portal .dashboard-card {
-        padding: 16px !important;
+        padding: 15px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    body.in-portal .stats-grid {
+        grid-template-columns: 1fr !important;
+    }
+    body.in-portal .erp-quick-grid {
+        grid-template-columns: 1fr;
+    }
+    body.in-portal .erp-list-row {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }

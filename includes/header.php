@@ -3,7 +3,7 @@
 // Expects config/config.php + config/security.php to be loaded by the page.
 require_once __DIR__ . '/layout.php';
 $currentPage = basename($_SERVER['PHP_SELF'], '.php');
-$assetVersion = '49';
+$assetVersion = '50';
 
 /** <link>/<script nonce="<?php echo CSP_NONCE; ?>"> only for assets that actually exist, so a missing file never causes a 404. */
 if (!function_exists('asset_exists')) {
@@ -18,7 +18,8 @@ $inPortal = $isLoggedIn && !empty($portalRole) && (
     strpos($_SERVER['SCRIPT_NAME'] ?? '', '/' . $portalRole . '/') !== false ||
     strpos($_SERVER['PHP_SELF'] ?? '', '/' . $portalRole . '/') !== false ||
     preg_match('#/(admin|teacher|parent|student)/#i', $_SERVER['SCRIPT_NAME'] ?? '') ||
-    preg_match('#/(admin|teacher|parent|student)/#i', $_SERVER['PHP_SELF'] ?? '')
+    preg_match('#/(admin|teacher|parent|student)/#i', $_SERVER['PHP_SELF'] ?? '') ||
+    in_array(strtolower(basename($_SERVER['SCRIPT_NAME'] ?? '')), ['profile.php', 'change-password.php'], true)
 );
 $dashboardUrl = $isLoggedIn ? Security::dashboardUrl() : BASE_URL . '/login';
 
