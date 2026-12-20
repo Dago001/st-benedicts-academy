@@ -141,11 +141,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!Security::validateEmail($formData['parent_email'])) $errors[] = 'A valid primary parent/guardian email is required';
         $loc = location_resolve($_POST);
         if (!$loc['ok']) $errors[] = $loc['error'];
-        $abroad = ($_POST['state'] ?? '') === LOC_OTHER;
-        if ($abroad ? !valid_phone_intl($formData['parent_phone']) : !Security::validatePhone($formData['parent_phone'])) {
-            $errors[] = $abroad ? 'A valid parent phone number with country code is required (e.g. +447911123456)' : 'A valid Nigerian parent phone number is required (e.g. 08012345678)';
+        if (!preg_match('/^\d{11}$/', preg_replace('/\D+/', '', $formData['parent_phone']))) {
+            $errors[] = 'Primary phone number is required and must be exactly 11 digits (e.g. 08012345678)';
         }
-        if ($formData['emergency_phone'] !== '' && !Security::validatePhone($formData['emergency_phone']) && !valid_phone_intl($formData['emergency_phone'])) $errors[] = 'The emergency contact phone number is not valid';
+        foreach ([
+            "Father's phone number"   => $formData['father_phone'],
+            "Mother's phone number"   => $formData['mother_phone'],
+            "Guardian's phone number" => $formData['guardian_phone'],
+            'Emergency contact phone' => $formData['emergency_phone'],
+        ] as $pLbl => $pNum) {
+            if ($pNum !== '' && !preg_match('/^\d{11}$/', preg_replace('/\D+/', '', $pNum))) {
+                $errors[] = "{$pLbl} must be exactly 11 digits";
+            }
+        }
         if ($formData['address'] === '') $errors[] = 'Home address is required';
 
         $dob = valid_date($formData['child_dob']);
@@ -700,11 +708,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                    class="form-control" placeholder="parent@example.com" required>
                         </div>
                         <div class="form-group">
-                            <label for="parent_phone">Primary Phone Number *</label>
+                            <label for="parent_phone">Primary Phone Number (11 Digits) *</label>
                             <input type="tel" id="parent_phone" name="parent_phone"
                                    value="<?php echo htmlspecialchars($_POST['parent_phone'] ?? ''); ?>"
-                                   class="form-control" placeholder="08012345678" required>
-                            <small class="form-text text-muted">Nigerian mobile or international (+country code)</small>
+                                   class="form-control" pattern="[0-9]{11}" maxlength="11" inputmode="numeric" title="Phone number must be exactly 11 digits"
+                                   placeholder="08012345678" required>
+                            <small class="form-text text-muted">Must be exactly 11 digits (e.g. 08012345678)</small>
                         </div>
                     </div>
 
@@ -730,8 +739,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="father_phone">Phone Number</label>
-                            <input type="tel" id="father_phone" name="father_phone" value="<?php echo htmlspecialchars($_POST['father_phone'] ?? ''); ?>" class="form-control" placeholder="080...">
+                            <label for="father_phone">Phone Number (11 Digits)</label>
+                            <input type="tel" id="father_phone" name="father_phone" value="<?php echo htmlspecialchars($_POST['father_phone'] ?? ''); ?>" class="form-control" pattern="[0-9]{11}" maxlength="11" inputmode="numeric" title="Phone number must be exactly 11 digits" placeholder="08012345678">
                         </div>
                         <div class="form-group">
                             <label for="father_email">Email Address</label>
@@ -756,8 +765,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="mother_phone">Phone Number</label>
-                            <input type="tel" id="mother_phone" name="mother_phone" value="<?php echo htmlspecialchars($_POST['mother_phone'] ?? ''); ?>" class="form-control" placeholder="080...">
+                            <label for="mother_phone">Phone Number (11 Digits)</label>
+                            <input type="tel" id="mother_phone" name="mother_phone" value="<?php echo htmlspecialchars($_POST['mother_phone'] ?? ''); ?>" class="form-control" pattern="[0-9]{11}" maxlength="11" inputmode="numeric" title="Phone number must be exactly 11 digits" placeholder="08012345678">
                         </div>
                         <div class="form-group">
                             <label for="mother_email">Email Address</label>
@@ -776,8 +785,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <input type="text" id="guardian_relationship" name="guardian_relationship" value="<?php echo htmlspecialchars($_POST['guardian_relationship'] ?? ''); ?>" class="form-control" placeholder="e.g. Aunt, Uncle, Grandparent">
                         </div>
                         <div class="form-group">
-                            <label for="guardian_phone">Phone Number</label>
-                            <input type="tel" id="guardian_phone" name="guardian_phone" value="<?php echo htmlspecialchars($_POST['guardian_phone'] ?? ''); ?>" class="form-control" placeholder="080...">
+                            <label for="guardian_phone">Phone Number (11 Digits)</label>
+                            <input type="tel" id="guardian_phone" name="guardian_phone" value="<?php echo htmlspecialchars($_POST['guardian_phone'] ?? ''); ?>" class="form-control" pattern="[0-9]{11}" maxlength="11" inputmode="numeric" title="Phone number must be exactly 11 digits" placeholder="08012345678">
                         </div>
                     </div>
 
@@ -858,10 +867,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                    class="form-control" placeholder="e.g. Grandparent, Aunt, Uncle" required>
                         </div>
                         <div class="form-group">
-                            <label for="emergency_phone">Phone Number *</label>
+                            <label for="emergency_phone">Phone Number (11 Digits) *</label>
                             <input type="tel" id="emergency_phone" name="emergency_phone"
                                    value="<?php echo htmlspecialchars($_POST['emergency_phone'] ?? ''); ?>"
-                                   class="form-control" placeholder="08012345678" required>
+                                   class="form-control" pattern="[0-9]{11}" maxlength="11" inputmode="numeric" title="Phone number must be exactly 11 digits"
+                                   placeholder="08012345678" required>
                         </div>
                     </div>
 
@@ -1395,6 +1405,14 @@ document.addEventListener('DOMContentLoaded', function() {
         dobInput.addEventListener('change', updateChildAge);
         updateChildAge();
     }
+    ['parent_nin', 'parent_phone', 'father_phone', 'mother_phone', 'guardian_phone', 'emergency_phone'].forEach(function(fid) {
+        const el = document.getElementById(fid);
+        if (el) {
+            el.addEventListener('input', function() {
+                this.value = this.value.replace(/\D+/g, '').slice(0, 11);
+            });
+        }
+    });
 
     // Guard on Form Submission: Validate declaration, steps, payment, and submit cleanly
     const appForm = document.getElementById('applicationForm');
@@ -1567,9 +1585,22 @@ function validateStep(step) {
                 alert('Please enter a valid primary email address.');
                 return false;
             }
-            if (!parentPhone || (abroad ? !/^\+?[0-9][0-9\s\-().]{5,22}$/.test(parentPhone) : !isValidPhone(parentPhone))) {
-                alert(abroad ? 'Please enter a valid phone number with country code (e.g., +447911123456)' : 'Please enter a valid Nigerian phone number (e.g., 08012345678)');
+            if (!parentPhone || !/^\d{11}$/.test(parentPhone.replace(/\D+/g, ''))) {
+                alert('Primary phone number must be exactly 11 digits (e.g., 08012345678)');
                 return false;
+            }
+            const optPhones = [
+                { id: 'father_phone', label: "Father's phone number" },
+                { id: 'mother_phone', label: "Mother's phone number" },
+                { id: 'guardian_phone', label: "Guardian's phone number" }
+            ];
+            for (const op of optPhones) {
+                const v = (document.getElementById(op.id)?.value || '').trim();
+                if (v && !/^\d{11}$/.test(v.replace(/\D+/g, ''))) {
+                    alert(op.label + ' must be exactly 11 digits.');
+                    document.getElementById(op.id)?.focus();
+                    return false;
+                }
             }
             break;
         }
@@ -1583,8 +1614,8 @@ function validateStep(step) {
                 alert('Please fill in all emergency contact fields (Name, Relationship, Phone Number).');
                 return false;
             }
-            if (!isValidPhone(emergPhone) && !/^\+?[0-9][0-9\s\-().]{5,22}$/.test(emergPhone)) {
-                alert('Please enter a valid phone number for emergency contact.');
+            if (!/^\d{11}$/.test(emergPhone.replace(/\D+/g, ''))) {
+                alert('Emergency contact phone number must be exactly 11 digits.');
                 return false;
             }
             break;

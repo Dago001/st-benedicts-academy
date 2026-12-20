@@ -124,9 +124,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!Security::validateEmail($parentEmail)) $errors[] = 'A valid parent email is required';
         $loc = location_resolve($_POST);
         if (!$loc['ok']) $errors[] = $loc['error'];
-        $abroad = ($_POST['state'] ?? '') === LOC_OTHER;
-        if ($abroad ? !valid_phone_intl($parentPhone) : !Security::validatePhone($parentPhone)) {
-            $errors[] = $abroad ? 'A valid phone number with country code is required (e.g., +447911123456)' : 'A valid Nigerian phone number is required (e.g., 08012345678)';
+        if (!preg_match('/^\d{11}$/', preg_replace('/\D+/', '', $parentPhone))) {
+            $errors[] = 'Primary phone number is required and must be exactly 11 digits (e.g., 08012345678)';
+        }
+        foreach ([
+            "Father's phone number"   => $fatherPhone,
+            "Mother's phone number"   => $motherPhone,
+            "Guardian's phone number" => $guardianPhone,
+            'Emergency contact phone' => $emergencyPhone,
+        ] as $pLbl => $pNum) {
+            if ($pNum !== '' && !preg_match('/^\d{11}$/', preg_replace('/\D+/', '', $pNum))) {
+                $errors[] = "{$pLbl} must be exactly 11 digits";
+            }
         }
         if ($address === '') $errors[] = 'Home address is required';
 
@@ -1048,11 +1057,12 @@ if (empty($classes)) {
                     </div>
 
                     <div class="form-group">
-                        <label for="parent_phone">Primary Phone Number *</label>
+                        <label for="parent_phone">Primary Phone Number (11 Digits) *</label>
                         <input type="tel" id="parent_phone" name="parent_phone"
                                value="<?php echo htmlspecialchars($_POST['parent_phone'] ?? ''); ?>"
+                               pattern="[0-9]{11}" maxlength="11" inputmode="numeric" title="Phone number must be exactly 11 digits"
                                placeholder="08012345678" required>
-                        <small>Nigerian mobile number (e.g., 08012345678) or international with +country code</small>
+                        <small>Must be exactly 11 digits (e.g., 08012345678)</small>
                     </div>
 
                     <div class="form-group">
@@ -1079,8 +1089,8 @@ if (empty($classes)) {
                         <input type="text" id="father_workplace" name="father_workplace" value="<?php echo htmlspecialchars($_POST['father_workplace'] ?? ''); ?>" placeholder="Company / Organization">
                     </div>
                     <div class="form-group">
-                        <label for="father_phone">Father's Phone Number</label>
-                        <input type="tel" id="father_phone" name="father_phone" value="<?php echo htmlspecialchars($_POST['father_phone'] ?? ''); ?>" placeholder="080...">
+                        <label for="father_phone">Father's Phone Number (11 Digits)</label>
+                        <input type="tel" id="father_phone" name="father_phone" value="<?php echo htmlspecialchars($_POST['father_phone'] ?? ''); ?>" pattern="[0-9]{11}" maxlength="11" inputmode="numeric" title="Phone number must be exactly 11 digits" placeholder="08012345678">
                     </div>
                     <div class="form-group">
                         <label for="father_email">Father's Email Address</label>
@@ -1104,8 +1114,8 @@ if (empty($classes)) {
                         <input type="text" id="mother_workplace" name="mother_workplace" value="<?php echo htmlspecialchars($_POST['mother_workplace'] ?? ''); ?>" placeholder="Company / Organization">
                     </div>
                     <div class="form-group">
-                        <label for="mother_phone">Mother's Phone Number</label>
-                        <input type="tel" id="mother_phone" name="mother_phone" value="<?php echo htmlspecialchars($_POST['mother_phone'] ?? ''); ?>" placeholder="080...">
+                        <label for="mother_phone">Mother's Phone Number (11 Digits)</label>
+                        <input type="tel" id="mother_phone" name="mother_phone" value="<?php echo htmlspecialchars($_POST['mother_phone'] ?? ''); ?>" pattern="[0-9]{11}" maxlength="11" inputmode="numeric" title="Phone number must be exactly 11 digits" placeholder="08012345678">
                     </div>
                     <div class="form-group">
                         <label for="mother_email">Mother's Email Address</label>
@@ -1125,8 +1135,8 @@ if (empty($classes)) {
                         <input type="text" id="guardian_relationship" name="guardian_relationship" value="<?php echo htmlspecialchars($_POST['guardian_relationship'] ?? ''); ?>" placeholder="e.g. Aunt, Uncle, Grandparent">
                     </div>
                     <div class="form-group">
-                        <label for="guardian_phone">Guardian's Phone Number</label>
-                        <input type="tel" id="guardian_phone" name="guardian_phone" value="<?php echo htmlspecialchars($_POST['guardian_phone'] ?? ''); ?>" placeholder="080...">
+                        <label for="guardian_phone">Guardian's Phone Number (11 Digits)</label>
+                        <input type="tel" id="guardian_phone" name="guardian_phone" value="<?php echo htmlspecialchars($_POST['guardian_phone'] ?? ''); ?>" pattern="[0-9]{11}" maxlength="11" inputmode="numeric" title="Phone number must be exactly 11 digits" placeholder="08012345678">
                     </div>
                 </div>
             </div>
@@ -1195,9 +1205,10 @@ if (empty($classes)) {
                     </div>
 
                     <div class="form-group">
-                        <label for="emergency_phone">Emergency Contact Phone Number</label>
+                        <label for="emergency_phone">Emergency Contact Phone Number (11 Digits)</label>
                         <input type="tel" id="emergency_phone" name="emergency_phone"
                                value="<?php echo htmlspecialchars($_POST['emergency_phone'] ?? ''); ?>"
+                               pattern="[0-9]{11}" maxlength="11" inputmode="numeric" title="Phone number must be exactly 11 digits"
                                placeholder="e.g. 08031234567">
                     </div>
                 </div>
@@ -1271,6 +1282,14 @@ document.addEventListener('DOMContentLoaded', function() {
         ageInput.value = y > 0 ? y + (y === 1 ? ' yr' : ' yrs') + (m > 0 ? ', ' + m + ' mo' : '') : m + (m === 1 ? ' month' : ' months');
     }
     if (dobInput) { dobInput.addEventListener('change', updateAge); updateAge(); }
+    ['parent_nin', 'parent_phone', 'father_phone', 'mother_phone', 'guardian_phone', 'emergency_phone'].forEach(function(fid) {
+        const el = document.getElementById(fid);
+        if (el) {
+            el.addEventListener('input', function() {
+                this.value = this.value.replace(/\D+/g, '').slice(0, 11);
+            });
+        }
+    });
 
     if (form) {
         form.addEventListener('submit', function(e) {

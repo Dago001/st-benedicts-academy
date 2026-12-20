@@ -167,6 +167,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $ninNumber = $cleanNin;
     }
+    // Enforce 11-digit phone number validation on primary & any entered secondary phone fields
+    $cleanPhone = preg_replace('/\D+/', '', $phone);
+    if (!preg_match('/^\d{11}$/', $cleanPhone)) {
+        $errors[] = 'Primary Phone Number is required and must be exactly 11 digits.';
+    } else {
+        $phone = $cleanPhone;
+    }
+    $optionalPhones = [
+        'Alt Mobile No'           => $altPhone,
+        "Father's Phone Number"   => trim((string)($_POST['father_phone'] ?? '')),
+        "Mother's Phone Number"   => trim((string)($_POST['mother_phone'] ?? '')),
+        "Guardian's Phone Number" => trim((string)($_POST['guardian_phone'] ?? '')),
+        'Emergency Contact Phone' => trim((string)($_POST['emergency_phone'] ?? '')),
+    ];
+    foreach ($optionalPhones as $pLabel => $pVal) {
+        if ($pVal !== '' && !preg_match('/^\d{11}$/', preg_replace('/\D+/', '', $pVal))) {
+            $errors[] = "{$pLabel} must be exactly 11 digits.";
+        }
+    }
+    if ($altPhone !== '') {
+        $altPhone = preg_replace('/\D+/', '', $altPhone);
+    }
     if (!$classId) {
         $errors[] = 'Please select a Class for this student.';
     }
@@ -847,8 +869,9 @@ render_alert($message, $messageType);
                            placeholder="11-digit National ID Number" pattern="[0-9]{11}" maxlength="11" inputmode="numeric" required>
                 </div>
                 <div class="adm-form-group">
-                    <label for="phone">Primary Phone Number *</label>
-                    <input type="text" id="phone" name="phone" class="form-control" required
+                    <label for="phone">Primary Phone Number (11 Digits) *</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" required
+                           pattern="[0-9]{11}" maxlength="11" inputmode="numeric" title="Phone number must be exactly 11 digits"
                            placeholder="e.g. 08012345678" value="<?php echo e($prefill['parent_phone'] ?? ''); ?>">
                 </div>
                 <div class="adm-form-group">
@@ -878,16 +901,20 @@ render_alert($message, $messageType);
             </div>
             <div class="adm-grid-3">
                 <div class="adm-form-group">
-                    <label for="father_phone">Father's Phone Number</label>
-                    <input type="tel" id="father_phone" name="father_phone" class="form-control" placeholder="080...">
+                    <label for="father_phone">Father's Phone Number (11 Digits)</label>
+                    <input type="tel" id="father_phone" name="father_phone" class="form-control"
+                           pattern="[0-9]{11}" maxlength="11" inputmode="numeric" title="Phone number must be exactly 11 digits"
+                           placeholder="e.g. 08012345678">
                 </div>
                 <div class="adm-form-group">
                     <label for="father_email">Father's Email Address</label>
                     <input type="email" id="father_email" name="father_email" class="form-control" placeholder="father@example.com">
                 </div>
                 <div class="adm-form-group">
-                    <label for="alt_phone">Alt Mobile No (For ID Card)</label>
-                    <input type="text" id="alt_phone" name="alt_phone" class="form-control" placeholder="e.g. 08087654321">
+                    <label for="alt_phone">Alt Mobile No (11 Digits)</label>
+                    <input type="tel" id="alt_phone" name="alt_phone" class="form-control"
+                           pattern="[0-9]{11}" maxlength="11" inputmode="numeric" title="Phone number must be exactly 11 digits"
+                           placeholder="e.g. 08087654321">
                 </div>
             </div>
 
@@ -908,8 +935,10 @@ render_alert($message, $messageType);
             </div>
             <div class="adm-grid-3">
                 <div class="adm-form-group">
-                    <label for="mother_phone">Mother's Phone Number</label>
-                    <input type="tel" id="mother_phone" name="mother_phone" class="form-control" placeholder="080...">
+                    <label for="mother_phone">Mother's Phone Number (11 Digits)</label>
+                    <input type="tel" id="mother_phone" name="mother_phone" class="form-control"
+                           pattern="[0-9]{11}" maxlength="11" inputmode="numeric" title="Phone number must be exactly 11 digits"
+                           placeholder="e.g. 08012345678">
                 </div>
                 <div class="adm-form-group">
                     <label for="mother_email">Mother's Email Address</label>
@@ -932,8 +961,10 @@ render_alert($message, $messageType);
                     <input type="text" id="guardian_relationship" name="guardian_relationship" class="form-control" placeholder="e.g. Aunt, Uncle, Grandparent">
                 </div>
                 <div class="adm-form-group">
-                    <label for="guardian_phone">Guardian's Phone Number</label>
-                    <input type="tel" id="guardian_phone" name="guardian_phone" class="form-control" placeholder="080...">
+                    <label for="guardian_phone">Guardian's Phone Number (11 Digits)</label>
+                    <input type="tel" id="guardian_phone" name="guardian_phone" class="form-control"
+                           pattern="[0-9]{11}" maxlength="11" inputmode="numeric" title="Phone number must be exactly 11 digits"
+                           placeholder="e.g. 08012345678">
                 </div>
             </div>
         </div>
@@ -1003,8 +1034,10 @@ render_alert($message, $messageType);
                     <input type="text" id="emergency_relationship" name="emergency_relationship" class="form-control" placeholder="e.g. Uncle, Aunt, Neighbour">
                 </div>
                 <div class="adm-form-group">
-                    <label for="emergency_phone">Emergency Contact Phone</label>
-                    <input type="tel" id="emergency_phone" name="emergency_phone" class="form-control" placeholder="080...">
+                    <label for="emergency_phone">Emergency Contact Phone (11 Digits)</label>
+                    <input type="tel" id="emergency_phone" name="emergency_phone" class="form-control"
+                           pattern="[0-9]{11}" maxlength="11" inputmode="numeric" title="Phone number must be exactly 11 digits"
+                           placeholder="e.g. 08012345678">
                 </div>
             </div>
 
@@ -1257,6 +1290,15 @@ render_alert($message, $messageType);
                 ageEl.value = y > 0 ? y + (y === 1 ? ' yr' : ' yrs') + (m > 0 ? ', ' + m + ' mo' : '') : m + (m === 1 ? ' month' : ' months');
             }
             if (dobEl) { dobEl.addEventListener('change', calcAdminAge); calcAdminAge(); }
+            // Restrict all 11-digit phone & NIN fields to numeric digits only (max 11)
+            ['phone', 'father_phone', 'alt_phone', 'mother_phone', 'guardian_phone', 'emergency_phone', 'national_id_number'].forEach(function (fid) {
+                var el = document.getElementById(fid);
+                if (el) {
+                    el.addEventListener('input', function () {
+                        this.value = this.value.replace(/\D+/g, '').slice(0, 11);
+                    });
+                }
+            });
             var btnAll = document.getElementById('btnSelectAllFees');
             var btnClear = document.getElementById('btnClearAllFees');
             if (btnAll) {
