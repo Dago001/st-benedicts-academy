@@ -180,15 +180,21 @@ $categories = $db->getRows("SELECT DISTINCT category FROM gallery ORDER BY categ
 
     <main class="dashboard-main">
         <div class="dashboard-header">
-            <h1>Gallery Management</h1>
-            <div class="header-actions">
-                <button class="btn btn-primary" onclick="showUploadModal()">
-                    <i class="fas fa-upload"></i> Upload Images
-                </button>
-                <button class="btn btn-outline" onclick="toggleBulkDelete()">
-                    <i class="fas fa-trash"></i> Bulk Delete
-                </button>
+            <div class="page-title-stack">
+                <nav class="erp-breadcrumb" aria-label="Breadcrumb"><a href="<?php echo e(Security::dashboardUrl()); ?>"><?php echo e(Security::roleTitle()); ?> Portal</a> <span aria-hidden="true">/</span> <span aria-current="page">Gallery Management</span></nav>
+                <h1>Gallery Management</h1>
             </div>
+            <div class="header-right-cluster">
+                <?php echo render_user_dropdown(); ?>
+            </div>
+        </div>
+        <div class="erp-page-toolbar">
+            <button class="btn btn-sm btn-primary" onclick="showUploadModal()">
+                <i class="fas fa-upload"></i> Upload Images
+            </button>
+            <button class="btn btn-sm btn-outline" onclick="toggleBulkDelete()">
+                <i class="fas fa-trash"></i> Bulk Delete
+            </button>
         </div>
 
         <?php if ($message): ?>

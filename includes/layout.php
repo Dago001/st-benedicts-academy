@@ -447,10 +447,12 @@ if (!function_exists('dashboard_open')) {
         echo '<h1>' . e($title) . '</h1>';
         echo '</div>';
         echo '<div class="header-right-cluster">';
-        if ($actionsHtml !== '') echo '<div class="header-actions">' . $actionsHtml . '</div>';
         echo render_user_dropdown();
         echo '</div>';
         echo '</div>';
+        if ($actionsHtml !== '') {
+            echo '<div class="erp-page-toolbar">' . $actionsHtml . '</div>';
+        }
         if (!empty($_SESSION['must_change_password'])) {
             $changePassUrl = BASE_URL . '/change-password';
             echo '<div class="alert alert-warning" style="margin: 14px 0 20px 0; border: 1px solid #f59e0b; border-radius: 8px; padding: 12px 18px; background: #fffbeb; color: #92400e; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">

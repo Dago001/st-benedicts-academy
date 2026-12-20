@@ -734,17 +734,12 @@ if (!function_exists('generateSubjectCode')) {
 
     <main class="dashboard-main">
         <div class="dashboard-header">
-            <h1>Subject Management</h1>
-            <div class="header-actions">
-                <a href="?action=add" class="btn btn-primary">
-                    <i class="fas fa-plus"></i> Add New Subject
-                </a>
-                <button type="button" class="btn btn-accent" onclick="showBulkAssignModal()">
-                    <i class="fas fa-tasks"></i> Bulk Assign
-                </button>
-                <a href="export?type=subjects" class="btn btn-outline">
-                    <i class="fas fa-download"></i> Export
-                </a>
+            <div class="page-title-stack">
+                <nav class="erp-breadcrumb" aria-label="Breadcrumb"><a href="<?php echo e(Security::dashboardUrl()); ?>"><?php echo e(Security::roleTitle()); ?> Portal</a> <span aria-hidden="true">/</span> <span aria-current="page">Subject Management</span></nav>
+                <h1>Subject Management</h1>
+            </div>
+            <div class="header-right-cluster">
+                <?php echo render_user_dropdown(); ?>
             </div>
         </div>
 
@@ -888,8 +883,16 @@ if (!function_exists('generateSubjectCode')) {
                         All Subjects
                     <?php endif; ?>
                 </h3>
-                <div class="card-tools">
-                    <input type="text" id="searchInput" class="form-control" placeholder="Search subjects..." style="width: 250px;">
+                <div class="card-tools" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <a href="?action=add" class="btn btn-sm btn-primary">
+                        <i class="fas fa-plus"></i> Add New Subject
+                    </a>
+                    <button type="button" class="btn btn-sm btn-secondary" onclick="showBulkAssignModal()">
+                        <i class="fas fa-tasks"></i> Bulk Assign
+                    </button>
+                    <a href="export?type=subjects" class="btn btn-sm btn-outline">
+                        <i class="fas fa-download"></i> Export
+                    </a>
                 </div>
             </div>
             <div class="card-body">

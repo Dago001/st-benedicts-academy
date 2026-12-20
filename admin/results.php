@@ -663,21 +663,27 @@ function getGradeClass($grade) {
 
     <main class="dashboard-main">
         <div class="dashboard-header">
-            <h1>Results Management</h1>
-            <div class="header-actions">
-                <?php if ($action === 'add'): ?>
-                <a href="results" class="btn btn-outline">
-                    <i class="fas fa-arrow-left"></i> Back to List
-                </a>
-                <?php else: ?>
-                <a href="?action=add" class="btn btn-primary">
-                    <i class="fas fa-plus"></i> Add Result
-                </a>
-                <?php endif; ?>
-                <a href="export?type=results" class="btn btn-outline">
-                    <i class="fas fa-download"></i> Export
-                </a>
+            <div class="page-title-stack">
+                <nav class="erp-breadcrumb" aria-label="Breadcrumb"><a href="<?php echo e(Security::dashboardUrl()); ?>"><?php echo e(Security::roleTitle()); ?> Portal</a> <span aria-hidden="true">/</span> <span aria-current="page">Results Management</span></nav>
+                <h1>Results Management</h1>
             </div>
+            <div class="header-right-cluster">
+                <?php echo render_user_dropdown(); ?>
+            </div>
+        </div>
+        <div class="erp-page-toolbar">
+            <?php if ($action === 'add'): ?>
+            <a href="results" class="btn btn-sm btn-outline">
+                <i class="fas fa-arrow-left"></i> Back to List
+            </a>
+            <?php else: ?>
+            <a href="?action=add" class="btn btn-sm btn-primary">
+                <i class="fas fa-plus"></i> Add Result
+            </a>
+            <?php endif; ?>
+            <a href="export?type=results" class="btn btn-sm btn-outline">
+                <i class="fas fa-download"></i> Export
+            </a>
         </div>
 
         <?php if ($message): ?>

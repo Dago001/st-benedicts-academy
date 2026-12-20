@@ -148,12 +148,18 @@ $todayStats = $db->getRow(
 
     <main class="dashboard-main">
         <div class="dashboard-header">
-            <h1>Mark Attendance</h1>
-            <div class="header-actions">
-                <a href="attendance" class="btn btn-outline">
-                    <i class="fas fa-arrow-left"></i> Back to Attendance
-                </a>
+            <div class="page-title-stack">
+                <nav class="erp-breadcrumb" aria-label="Breadcrumb"><a href="<?php echo e(Security::dashboardUrl()); ?>"><?php echo e(Security::roleTitle()); ?> Portal</a> <span aria-hidden="true">/</span> <span aria-current="page">Mark Attendance</span></nav>
+                <h1>Mark Attendance</h1>
             </div>
+            <div class="header-right-cluster">
+                <?php echo render_user_dropdown(); ?>
+            </div>
+        </div>
+        <div class="erp-page-toolbar">
+            <a href="attendance" class="btn btn-sm btn-outline">
+                <i class="fas fa-arrow-left"></i> Back to Attendance
+            </a>
         </div>
 
         <?php if ($message): ?>

@@ -113,9 +113,8 @@ if ($selectedClass) {
                     <i class="fas fa-users"></i>
                     Student List - <?php echo $classInfo ? htmlspecialchars($classInfo['class_name'] . ' ' . $classInfo['section']) : ''; ?>
                 </h3>
-                <div class="card-tools">
-                    <input type="text" id="searchStudent" class="form-control" placeholder="Search students..." style="width: 250px;">
-                    <button class="btn btn-outline" onclick="exportStudentList()">
+                <div class="card-tools" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <button class="btn btn-sm btn-outline" onclick="exportStudentList()">
                         <i class="fas fa-download"></i> Export
                     </button>
                 </div>

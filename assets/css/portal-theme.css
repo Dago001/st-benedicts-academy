@@ -273,6 +273,15 @@ body.in-portal .dashboard-header .page-subtitle {
     margin: 2px 0 0;
 }
 
+body.in-portal .erp-page-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: -10px 0 18px;
+}
+
 body.in-portal .user-dropdown-toggle,
 body.in-portal .dashboard-header .user-dropdown-trigger {
     background: var(--surface-subtle) !important;

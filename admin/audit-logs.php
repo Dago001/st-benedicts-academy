@@ -101,15 +101,21 @@ $users = $db->getRows(
 
     <main class="dashboard-main">
         <div class="dashboard-header">
-            <h1>Audit Logs</h1>
-            <div class="header-actions">
-                <button class="btn btn-outline" onclick="exportLogs()">
-                    <i class="fas fa-download"></i> Export
-                </button>
-                <button class="btn btn-danger" onclick="clearLogs()" title="Clear old logs">
-                    <i class="fas fa-trash"></i> Clear Old
-                </button>
+            <div class="page-title-stack">
+                <nav class="erp-breadcrumb" aria-label="Breadcrumb"><a href="<?php echo e(Security::dashboardUrl()); ?>"><?php echo e(Security::roleTitle()); ?> Portal</a> <span aria-hidden="true">/</span> <span aria-current="page">Audit Logs</span></nav>
+                <h1>Audit Logs</h1>
             </div>
+            <div class="header-right-cluster">
+                <?php echo render_user_dropdown(); ?>
+            </div>
+        </div>
+        <div class="erp-page-toolbar">
+            <button class="btn btn-sm btn-outline" onclick="exportLogs()">
+                <i class="fas fa-download"></i> Export
+            </button>
+            <button class="btn btn-sm btn-danger" onclick="clearLogs()" title="Clear old logs">
+                <i class="fas fa-trash"></i> Clear Old
+            </button>
         </div>
 
         <!-- Filter Form -->

@@ -645,22 +645,19 @@ $announcements = $db->getRows(
 
     <main class="dashboard-main">
         <div class="dashboard-header">
-            <h1>Manage Announcements</h1>
-            <div class="header-actions">
-                <?php if ($action === 'add' || $action === 'edit'): ?>
-                <a href="announcements" class="btn btn-outline">
-                    <i class="fas fa-arrow-left"></i> Back to List
-                </a>
-                <?php else: ?>
-                <a href="?action=add" class="btn btn-primary">
-                    <i class="fas fa-plus"></i> New Announcement
-                </a>
-                <button class="btn btn-outline" onclick="exportAnnouncements()">
-                    <i class="fas fa-download"></i> Export
-                </button>
-                <?php endif; ?>
+            <div class="page-title-stack">
+                <nav class="erp-breadcrumb" aria-label="Breadcrumb"><a href="<?php echo e(Security::dashboardUrl()); ?>"><?php echo e(Security::roleTitle()); ?> Portal</a> <span aria-hidden="true">/</span> <span aria-current="page">Manage Announcements</span></nav>
+                <h1>Manage Announcements</h1>
+            </div>
+            <div class="header-right-cluster">
+                <?php echo render_user_dropdown(); ?>
             </div>
         </div>
+        <?php if ($action === 'add' || $action === 'edit'): ?>
+        <div class="erp-page-toolbar">
+            <a href="announcements" class="btn btn-sm btn-outline"><i class="fas fa-arrow-left"></i> Back to List</a>
+        </div>
+        <?php endif; ?>
 
         <?php if ($message): ?>
         <div class="alert alert-<?php echo e($messageType); ?> alert-dismissible">
@@ -809,8 +806,13 @@ $announcements = $db->getRows(
         <div class="card">
             <div class="card-header">
                 <h3>All Announcements</h3>
-                <div class="card-tools">
-                    <input type="text" id="searchInput" class="form-control" placeholder="Search announcements..." style="width: 250px;">
+                <div class="card-tools" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <a href="?action=add" class="btn btn-sm btn-primary">
+                        <i class="fas fa-plus"></i> New Announcement
+                    </a>
+                    <button class="btn btn-sm btn-outline" onclick="exportAnnouncements()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
                 </div>
             </div>
             <div class="card-body">

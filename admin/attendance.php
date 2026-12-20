@@ -120,12 +120,18 @@ if ($monthlySummary && $monthlySummary['school_days'] > 0) {
 
     <main class="dashboard-main">
         <div class="dashboard-header">
-            <h1>Attendance Management</h1>
-            <div class="header-actions">
-                <a href="mark-attendance" class="btn btn-primary">
-                    <i class="fas fa-plus"></i> Mark Attendance
-                </a>
+            <div class="page-title-stack">
+                <nav class="erp-breadcrumb" aria-label="Breadcrumb"><a href="<?php echo e(Security::dashboardUrl()); ?>"><?php echo e(Security::roleTitle()); ?> Portal</a> <span aria-hidden="true">/</span> <span aria-current="page">Attendance Management</span></nav>
+                <h1>Attendance Management</h1>
             </div>
+            <div class="header-right-cluster">
+                <?php echo render_user_dropdown(); ?>
+            </div>
+        </div>
+        <div class="erp-page-toolbar">
+            <a href="mark-attendance" class="btn btn-sm btn-primary">
+                <i class="fas fa-plus"></i> Mark Attendance
+            </a>
         </div>
 
         <?php if ($message): ?>

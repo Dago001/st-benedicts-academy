@@ -353,14 +353,12 @@ if (!function_exists('generateEmployeeId')) {
 
     <main class="dashboard-main">
         <div class="dashboard-header">
-            <h1>Teacher Management</h1>
-            <div class="header-actions">
-                <a href="?action=add" class="btn btn-primary">
-                    <i class="fas fa-plus"></i> Add New Teacher
-                </a>
-                <a href="export?type=teachers" class="btn btn-outline">
-                    <i class="fas fa-download"></i> Export
-                </a>
+            <div class="page-title-stack">
+                <nav class="erp-breadcrumb" aria-label="Breadcrumb"><a href="<?php echo e(Security::dashboardUrl()); ?>"><?php echo e(Security::roleTitle()); ?> Portal</a> <span aria-hidden="true">/</span> <span aria-current="page">Teacher Management</span></nav>
+                <h1>Teacher Management</h1>
+            </div>
+            <div class="header-right-cluster">
+                <?php echo render_user_dropdown(); ?>
             </div>
         </div>
 
@@ -527,8 +525,13 @@ if (!function_exists('generateEmployeeId')) {
         <div class="card">
             <div class="card-header">
                 <h3>Active Teachers</h3>
-                <div class="card-tools">
-                    <input type="text" id="searchInput" class="form-control" placeholder="Search teachers..." style="width: 250px;">
+                <div class="card-tools" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <a href="?action=add" class="btn btn-sm btn-primary">
+                        <i class="fas fa-plus"></i> Add New Teacher
+                    </a>
+                    <a href="export?type=teachers" class="btn btn-sm btn-outline">
+                        <i class="fas fa-download"></i> Export
+                    </a>
                 </div>
             </div>
             <div class="card-body">
