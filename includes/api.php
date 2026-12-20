@@ -25,7 +25,7 @@ function api_init(array $methods = ['GET', 'POST'], $roles = null) {
         }
     }
 
-    if (function_exists('is_maintenance_mode') && is_maintenance_mode() && (!isset($_SESSION['user_role']) || $_SESSION['user_role'] !== 'admin')) {
+    if (function_exists('is_maintenance_mode') && is_maintenance_mode() && !Security::isAdmin()) {
         json_response(['success' => false, 'message' => 'System is currently undergoing scheduled maintenance. Please try again later.'], 503);
     }
 

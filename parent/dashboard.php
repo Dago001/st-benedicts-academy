@@ -2,6 +2,7 @@
 // parent/dashboard.php
 require_once '../config/config.php';
 require_once '../config/security.php';
+require_once '../includes/FeeBalanceHelper.php';
 
 Security::requireRole('parent');
 
@@ -35,7 +36,7 @@ $children = $db->getRows(
      FROM students s
      JOIN users u ON s.user_id = u.id
      LEFT JOIN classes c ON s.class_id = c.id
-     WHERE s.parent_id = ? AND u.is_active = 1",
+     WHERE s.parent_id = ? AND u.is_active = 1 AND u.deleted_at IS NULL",
     [$parent['id']]
 );
 
@@ -51,17 +52,30 @@ $childPerformance = [];
 $recentResults = [];
 $attendanceSummary = [];
 $feeStatus = [];
+$childFeeDetails = null;
+$canViewChildResults = true;
 
 if ($selectedChildId) {
-    // Get recent results
-    $recentResults = $db->getRows(
-        "SELECT r.*, s.subject_name, r.score, r.max_score, r.grade, r.term, r.academic_year
-         FROM results r
-         JOIN subjects s ON r.subject_id = s.id
-         WHERE r.student_id = ? AND r.is_approved = 1
-         ORDER BY r.created_at DESC LIMIT 5",
-        [$selectedChildId]
-    );
+    // Fee status using canonical FeeBalanceHelper (consistent with parent/fees.php & results clearance gate)
+    $childFeeDetails = FeeBalanceHelper::getStudentFeeStatus($db, $selectedChildId, currentAcademicYear());
+    $canViewChildResults = !empty($childFeeDetails['can_view_results']);
+    $feeStatus = [
+        'paid' => (float)($childFeeDetails['total_paid'] ?? 0),
+        'outstanding' => (float)($childFeeDetails['outstanding_debt'] ?? 0),
+        'total' => (float)($childFeeDetails['total_fees'] ?? 0),
+    ];
+
+    // Only load child's results when fee clearance is satisfied
+    if ($canViewChildResults) {
+        $recentResults = $db->getRows(
+            "SELECT r.*, s.subject_name, r.score, r.max_score, r.grade, r.term, r.academic_year
+             FROM results r
+             JOIN subjects s ON r.subject_id = s.id
+             WHERE r.student_id = ? AND r.is_approved = 1
+             ORDER BY r.created_at DESC LIMIT 5",
+            [$selectedChildId]
+        );
+    }
 
     // Get attendance summary
     $attendanceSummary = $db->getRow(
@@ -75,22 +89,20 @@ if ($selectedChildId) {
         [$selectedChildId]
     );
 
-    // Fee status: charged to the class this year vs. completed payments
-    $feeStatus = $db->getRow(
-        "SELECT
-            COALESCE((SELECT SUM(amount) FROM payments WHERE student_id = ? AND academic_year = ? AND status = 'completed'), 0) AS paid,
-            GREATEST(COALESCE((SELECT SUM(f.amount) FROM fee_structure f JOIN students st ON st.class_id = f.class_id WHERE st.id = ? AND f.academic_year = ?), 0)
-                   - COALESCE((SELECT SUM(amount) FROM payments WHERE student_id = ? AND academic_year = ? AND status = 'completed'), 0), 0) AS outstanding",
-        [$selectedChildId, currentAcademicYear(), $selectedChildId, currentAcademicYear(), $selectedChildId, currentAcademicYear()]
-    );
-
-    // Calculate performance metrics
+    // Calculate performance metrics (zero-division safe)
     if (!empty($recentResults)) {
         $totalPercentage = 0;
+        $countedResults = 0;
         foreach ($recentResults as $result) {
-            $totalPercentage += ($result['score'] / $result['max_score']) * 100;
+            $maxScore = (float)($result['max_score'] ?? 0);
+            if ($maxScore > 0) {
+                $totalPercentage += ((float)$result['score'] / $maxScore) * 100;
+                $countedResults++;
+            }
         }
-        $childPerformance['average'] = $totalPercentage / count($recentResults);
+        if ($countedResults > 0) {
+            $childPerformance['average'] = $totalPercentage / $countedResults;
+        }
     }
 }
 
@@ -111,9 +123,11 @@ $announcements = $db->getRows(
     <main class="dashboard-main">
         <div class="dashboard-header">
             <h1>Welcome, <?php echo htmlspecialchars($parent['first_name'] . ' ' . $parent['last_name']); ?></h1>
-            <div class="user-info">
-                <i class="fas fa-users"></i>
-                <span><?php echo count($children); ?> Child(ren) Enrolled</span>
+            <div class="header-right-cluster" style="display:flex;align-items:center;gap:12px;">
+                <span class="badge" style="background:rgba(0,20,64,0.08);color:#001440;padding:6px 12px;border-radius:999px;font-weight:600;font-size:0.82rem;">
+                    <i class="fas fa-users"></i> <?php echo count($children); ?> Child(ren) Enrolled
+                </span>
+                <?php echo render_user_dropdown(); ?>
             </div>
         </div>
 
@@ -190,7 +204,7 @@ $announcements = $db->getRows(
                     <i class="fas fa-star" style="color: #660033;"></i>
                 </div>
                 <div class="stat-content">
-                    <h3><?php echo count($recentResults); ?></h3>
+                    <h3><?php echo $canViewChildResults ? count($recentResults) : 'Locked'; ?></h3>
                     <p>Results Available</p>
                 </div>
             </div>
@@ -200,7 +214,7 @@ $announcements = $db->getRows(
                     <i class="fas fa-trophy" style="color: #ffd700;"></i>
                 </div>
                 <div class="stat-content">
-                    <h3><?php echo isset($childPerformance['average']) ? number_format($childPerformance['average'], 1) . '%' : 'N/A'; ?></h3>
+                    <h3><?php echo !$canViewChildResults ? 'Locked' : (isset($childPerformance['average']) ? number_format($childPerformance['average'], 1) . '%' : 'N/A'); ?></h3>
                     <p>Average Performance</p>
                 </div>
             </div>
@@ -220,7 +234,18 @@ $announcements = $db->getRows(
             <!-- Recent Results -->
             <div class="dashboard-card">
                 <h3><i class="fas fa-chart-line"></i> Recent Results</h3>
-                <?php if (!empty($recentResults)): ?>
+                <?php if (!$canViewChildResults): ?>
+                <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:16px;text-align:center;">
+                    <i class="fas fa-lock" style="font-size:1.6rem;color:#660033;margin-bottom:8px;"></i>
+                    <p style="margin:0 0 8px;font-weight:700;color:#001440;">Results Locked — Outstanding Balance</p>
+                    <p style="margin:0 0 12px;font-size:0.88rem;color:#4a5568;">
+                        Outstanding fee debt: <strong><?php echo formatCurrency($feeStatus['outstanding'] ?? 0); ?></strong>. Clear pending fees to unlock results.
+                    </p>
+                    <a href="fees?child=<?php echo e($selectedChildId); ?>" class="btn btn-primary btn-sm">
+                        <i class="fas fa-credit-card"></i> Clear Outstanding Fees
+                    </a>
+                </div>
+                <?php elseif (!empty($recentResults)): ?>
                 <div class="results-list">
                     <?php foreach ($recentResults as $result): ?>
                     <div class="result-item">

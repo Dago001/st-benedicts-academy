@@ -31,7 +31,8 @@ $teacher = $db->getRow(
 );
 
 if (!$teacher) {
-    echo '<div class="alert alert-danger">Teacher record not found. Please contact administrator.</div>';
+    echo '<div class="container" style="padding:24px"><div class="alert alert-danger">Teacher record not found. Please contact administrator.</div></div>';
+    include __DIR__ . '/../includes/footer.php';
     exit;
 }
 
@@ -114,7 +115,7 @@ $upcomingAssignments = $db->getRows(
     "SELECT a.*,
             sub.subject_name,
             c.class_name, c.section,
-            (SELECT COUNT(*) FROM students WHERE class_id = a.class_id) as total_students,
+            (SELECT COUNT(*) FROM students st JOIN users su ON st.user_id = su.id WHERE st.class_id = a.class_id AND su.is_active = 1 AND su.deleted_at IS NULL) as total_students,
             (SELECT COUNT(*) FROM homework_submissions WHERE homework_id = a.id) as submitted_count
      FROM homework a
      JOIN subjects sub ON a.subject_id = sub.id
@@ -135,12 +136,12 @@ foreach ($classes as $class) {
     $totalStudents += $class['student_count'];
 }
 
-// Get recent announcements for teachers
+// Get recent announcements for teachers (never expose admin-only announcements)
 $announcements = $db->getRows(
     "SELECT a.*, u.first_name, u.last_name
      FROM announcements a
      JOIN users u ON a.created_by = u.id
-     WHERE (a.audience = 'all' OR a.audience = 'teachers' OR a.audience = 'admins')
+     WHERE (a.audience = 'all' OR a.audience = 'teachers')
        AND a.is_published = 1
        AND (a.expires_at IS NULL OR a.expires_at >= CURDATE())
      ORDER BY a.created_at DESC
@@ -172,74 +173,10 @@ $announcements = $db->getRows(
     background: #f4f6f9;
 }
 
-/* Sidebar Styles */
-.sidebar {
-    width: 260px;
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-    color: white;
-    position: fixed;
-    height: 100vh;
-    overflow-y: auto;
-    transition: all 0.3s ease;
-    z-index: 1000;
-    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
-}
-
-.sidebar-header {
-    padding: 20px;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-    text-align: center;
-}
-
-.sidebar-header h3 {
-    margin: 0;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--gold);
-}
-
-.sidebar-nav ul {
-    list-style: none;
-    padding: 20px 0;
-    margin: 0;
-}
-
-.sidebar-nav li {
-    margin-bottom: 5px;
-}
-
-.sidebar-nav li a {
-    display: flex;
-    align-items: center;
-    padding: 12px 20px;
-    color: rgba(255,255,255,0.8);
-    text-decoration: none;
-    transition: all 0.3s ease;
-    border: 1px solid #e2e8f0;
-}
-
-.sidebar-nav li a i {
-    width: 24px;
-    font-size: 1.1rem;
-    margin-right: 10px;
-}
-
-.sidebar-nav li:hover a {
-    background: rgba(255,255,255,0.1);
-    color: white;
-    border-color: #e2e8f0;
-}
-
-.sidebar-nav li.active a {
-    background: rgba(255,215,0,0.15);
-    color: var(--gold);
-    border-color: #e2e8f0;
-}
-
-/* Main Content */
+/* Main Content (uses unified 270px sidebar offset from mobile.css / polish.css) */
 .dashboard-main {
     flex: 1;
-    margin-left: 260px;
+    margin-left: 270px;
     padding: 30px;
 }
 
@@ -935,7 +872,7 @@ $announcements = $db->getRows(
                                 <td><?php echo htmlspecialchars($result['class_name'] . ' ' . $result['section']); ?></td>
                                 <td>
                                     <strong><?php echo e($result['score']); ?></strong>/<?php echo e($result['max_score']); ?>
-                                    (<?php echo round(($result['score'] / $result['max_score']) * 100, 1); ?>%)
+                                    (<?php echo (float)($result['max_score'] ?? 0) > 0 ? round(((float)$result['score'] / (float)$result['max_score']) * 100, 1) : 0; ?>%)
                                 </td>
                                 <td>
                                     <?php if ($result['is_approved']): ?>

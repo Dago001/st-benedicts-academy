@@ -394,7 +394,7 @@ $performanceData = $resultsLocked ? [] : $db->getRows(
                         </thead>
                         <tbody>
                             <?php foreach ($results as $result):
-                                $percentage = ($result['score'] / $result['max_score']) * 100;
+                                $percentage = (float)($result['max_score'] ?? 0) > 0 ? ((float)$result['score'] / (float)$result['max_score']) * 100 : 0;
                                 $gradeClass = $percentage >= 70 ? 'high' : ($percentage >= 50 ? 'medium' : 'low');
                             ?>
                             <tr>
@@ -543,7 +543,7 @@ $performanceData = $resultsLocked ? [] : $db->getRows(
                     datasets: [{
                         label: 'Score',
                         data: <?php echo json_encode(array_map(function($r) {
-                            return round(($r['score'] / $r['max_score']) * 100, 1);
+                            return (float)($r['max_score'] ?? 0) > 0 ? round(((float)$r['score'] / (float)$r['max_score']) * 100, 1) : 0;
                         }, $results)); ?>,
                         backgroundColor: '#ffd700',
                         borderColor: '#001440',

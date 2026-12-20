@@ -665,6 +665,34 @@ $chatbotCssCheck = file_get_contents(__DIR__ . '/../assets/css/chatbot.css');
 test('polish.css excludes .chatbot-input from mobile 100% submit button stretch', strpos($polishCheck, 'body form:not(.chatbot-input) button[type="submit"]') !== false);
 test('chatbot.css locks send button to 44x44 circle and uses 100dvh on mobile', strpos($chatbotCssCheck, 'flex: 0 0 44px !important') !== false && strpos($chatbotCssCheck, 'height: 100dvh;') !== false);
 
+// Parent & Teacher Dashboards + 360 Security Hardening
+$parentDashCheck = file_get_contents(__DIR__ . '/../parent/dashboard.php');
+$teacherDashCheck = file_get_contents(__DIR__ . '/../teacher/dashboard.php');
+$apiResultsCheck = file_get_contents(__DIR__ . '/../api/results.php');
+$apiAuthCheck = file_get_contents(__DIR__ . '/../api/auth.php');
+$apiBaseCheck = file_get_contents(__DIR__ . '/../includes/api.php');
+
+test('parent/dashboard.php enforces FeeBalanceHelper for fee totals & results lock and renders user dropdown',
+    strpos($parentDashCheck, 'FeeBalanceHelper::getStudentFeeStatus') !== false &&
+    strpos($parentDashCheck, '$canViewChildResults') !== false &&
+    strpos($parentDashCheck, 'render_user_dropdown()') !== false
+);
+test('teacher/dashboard.php does NOT leak admin-only announcements and has no conflicting 260px sidebar override',
+    strpos($teacherDashCheck, "audience = 'admins'") === false &&
+    strpos($teacherDashCheck, 'width: 260px;') === false
+);
+test('api/results.php enforces FeeBalanceHelper::canViewResults for students/parents and supports super_admin',
+    strpos($apiResultsCheck, 'FeeBalanceHelper::canViewResults') !== false &&
+    strpos($apiResultsCheck, 'Security::isAdmin()') !== false
+);
+test('api/auth.php enforces IP rate limiting on login and 2FA endpoints',
+    strpos($apiAuthCheck, "checkRateLimit('api_auth_login'") !== false &&
+    strpos($apiAuthCheck, "checkRateLimit('api_auth_2fa'") !== false
+);
+test('includes/api.php uses Security::isAdmin() for maintenance mode bypass',
+    strpos($apiBaseCheck, '!Security::isAdmin()') !== false
+);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

@@ -373,7 +373,7 @@ if ($selectedClass && $selectedSubject && $ownsSubject($selectedSubject, $select
                             $totalPercentage = 0;
                             $count = 0;
                             foreach ($existingResults as $result):
-                                $percentage = ($result['score'] / $result['max_score']) * 100;
+                                $percentage = (float)($result['max_score'] ?? 0) > 0 ? ((float)$result['score'] / (float)$result['max_score']) * 100 : 0;
                                 $totalPercentage += $percentage;
                                 $count++;
                             ?>

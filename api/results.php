@@ -1,11 +1,13 @@
 <?php
 // api/results.php - Results API
 require_once __DIR__ . '/../includes/api.php';
+require_once __DIR__ . '/../includes/FeeBalanceHelper.php';
 
 $input = api_init(['GET', 'POST']);
 $db = db();
 $role = $_SESSION['user_role'];
-$staff = in_array($role, ['admin', 'teacher'], true);
+$isAdmin = Security::isAdmin();
+$staff = $isAdmin || $role === 'teacher';
 
 $termOk = function ($v) { return is_string($v) && $v !== '' && strlen($v) <= 20; };
 $yearOk = function ($v) { return is_string($v) && preg_match('/^\d{4}(-\d{4})?$/', $v); };
@@ -18,6 +20,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             $year = Security::sanitize($_GET['academic_year'] ?? '');
             if (!$studentId || !$termOk($term) || !$yearOk($year)) api_error('Missing or invalid parameters');
             if (!Security::canAccessStudent($studentId)) api_error('Permission denied', 403);
+            // Enforce fee-clearance gate for students and parents (cannot bypass UI lock via API)
+            if (!$staff && !FeeBalanceHelper::canViewResults($db, $studentId, $year)) {
+                $feeInfo = FeeBalanceHelper::getStudentFeeStatus($db, $studentId, $year);
+                api_error('Results are locked due to an outstanding fee balance of ₦' . number_format((float)($feeInfo['outstanding_debt'] ?? 0), 2) . '. Please clear pending fees to view results.', 403);
+            }
             // Only approved results are visible to students and parents
             $sql = "SELECT r.*, s.subject_name FROM results r JOIN subjects s ON r.subject_id = s.id
                     WHERE r.student_id = ? AND r.term = ? AND r.academic_year = ?";
@@ -91,7 +98,7 @@ switch ($input['action'] ?? '') {
         }
 
     case 'approve_results':
-        if ($role !== 'admin') api_error('Permission denied', 403);
+        if (!$isAdmin) api_error('Permission denied', 403);
         $ids = $input['result_ids'] ?? [];
         if (!is_array($ids)) $ids = [$ids];
         $ids = array_values(array_filter(array_map('api_int', $ids)));
