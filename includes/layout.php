@@ -363,9 +363,9 @@ if (!function_exists('render_sidebar')) {
         <div class="sidebar-bottom-bar">
             <div class="sbb-phone"><i class="fas fa-phone-alt"></i> <span>09044472688</span></div>
             <div class="sbb-links">
-                <a href="<?php echo BASE_URL; ?>" target="_blank" title="Website"><i class="fas fa-globe"></i> Website</a>
+                <a href="<?php echo BASE_URL; ?>/profile" title="My Profile"><i class="fas fa-user-cog"></i> Profile</a>
                 <span class="sbb-dot">&bull;</span>
-                <a href="<?php echo BASE_URL; ?>/public/contact" target="_blank" title="Contact"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="<?php echo BASE_URL; ?>/logout" title="Logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
             </div>
         </div>
     </aside>

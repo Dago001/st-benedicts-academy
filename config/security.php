@@ -115,6 +115,17 @@ class Security {
         return self::isLoggedIn() ? $_SESSION['user_role'] : null;
     }
 
+    public static function dashboardUrl(?string $role = null): string {
+        $r = $role ?? self::currentRole() ?? '';
+        if (in_array($r, [self::ROLE_SUPER_ADMIN, self::ROLE_ADMIN, self::ROLE_HEAD_TEACHER, self::ROLE_SUPERVISOR], true)) {
+            return BASE_URL . '/admin/dashboard';
+        }
+        if (in_array($r, [self::ROLE_TEACHER, self::ROLE_PARENT, self::ROLE_STUDENT], true)) {
+            return BASE_URL . '/' . $r . '/dashboard';
+        }
+        return BASE_URL . '/login';
+    }
+
     public static function roleTitle(?string $role = null): string {
         $role = $role ?? self::currentRole() ?? '';
         return self::ROLES[$role] ?? ucwords(str_replace('_', ' ', (string)$role));

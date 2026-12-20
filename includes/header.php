@@ -20,7 +20,31 @@ $inPortal = $isLoggedIn && !empty($portalRole) && (
     preg_match('#/(admin|teacher|parent|student)/#i', $_SERVER['SCRIPT_NAME'] ?? '') ||
     preg_match('#/(admin|teacher|parent|student)/#i', $_SERVER['PHP_SELF'] ?? '')
 );
-$dashboardUrl = $isLoggedIn ? BASE_URL . '/' . $portalRole . '/dashboard' : BASE_URL . '/login';
+$dashboardUrl = $isLoggedIn ? Security::dashboardUrl() : BASE_URL . '/login';
+
+// Prevent logged-in portal users from navigating to public landing/marketing pages by editing the URL
+if ($isLoggedIn && !$inPortal) {
+    $scriptBase = strtolower(basename($_SERVER['SCRIPT_NAME'] ?? ''));
+    $allowedOutsidePortal = [
+        'profile.php',
+        'change-password.php',
+        'logout.php',
+        'application-receipt.php',
+        'prospectus.php',
+        'fee-structure.php',
+        'student-id.php',
+        'print-receipt.php',
+    ];
+    if (!in_array($scriptBase, $allowedOutsidePortal, true)) {
+        header('Cache-Control: no-store, no-cache, must-revalidate');
+        if (!empty($_SESSION['must_change_password'])) {
+            header('Location: ' . BASE_URL . '/change-password');
+            exit;
+        }
+        header('Location: ' . $dashboardUrl);
+        exit;
+    }
+}
 
 if (function_exists('enforce_maintenance_mode')) {
     enforce_maintenance_mode();
@@ -174,7 +198,7 @@ if (function_exists('enforce_maintenance_mode')) {
         <nav class="main-nav" aria-label="Main navigation">
             <div class="nav-container">
                 <div class="logo">
-                    <a href="<?php echo BASE_URL; ?>/">
+                    <a href="<?php echo $isLoggedIn ? e($dashboardUrl) : (BASE_URL . '/'); ?>">
                         <img src="<?php echo BASE_URL; ?>/assets/images/logo.png?v=<?php echo $assetVersion; ?>" alt="<?php echo e(SITE_NAME); ?>">
                         <span class="school-name">ST. BENEDICT'S<br><small>Early Years British Academy</small></span>
                     </a>

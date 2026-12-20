@@ -5,6 +5,17 @@ require_once 'config/database.php';
 require_once 'includes/helpers.php'; // Add this
 require_once 'config/security.php';
 
+// Logged-in portal users must stay inside their portal dashboard until they log out
+if (Security::isLoggedIn()) {
+    header('Cache-Control: no-store, no-cache, must-revalidate');
+    if (!empty($_SESSION['must_change_password'])) {
+        header('Location: ' . BASE_URL . '/change-password');
+        exit;
+    }
+    header('Location: ' . Security::dashboardUrl());
+    exit;
+}
+
 $pageTitle = 'ST. BENEDICT\'S EARLY YEARS BRITISH ACADEMY - Excellence in Early Years Education';
 $pageDescription = 'ST. BENEDICT\'S EARLY YEARS BRITISH ACADEMY provides quality British Early Years education in Enugu, Nigeria. Join us for a faith-filled learning experience.';
 

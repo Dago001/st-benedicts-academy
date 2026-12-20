@@ -843,6 +843,27 @@ test('admin/new-admission.php matches all official PDF Admission Form fields in 
     strpos($newAdmCheck, 'name="declaration_name"') !== false
 );
 
+// Portal Isolation: Logged-in users redirected away from public landing/marketing pages to their dashboard
+$idxGuardCheck = file_get_contents(__DIR__ . '/../index.php');
+$hdrGuardCheck = file_get_contents(__DIR__ . '/../includes/header.php');
+test('index.php redirects logged-in portal users back to their dashboard',
+    strpos($idxGuardCheck, 'Security::isLoggedIn()') !== false &&
+    strpos($idxGuardCheck, 'Security::dashboardUrl()') !== false
+);
+test('includes/header.php prevents logged-in users from navigating to public marketing pages by editing the URL',
+    strpos($hdrGuardCheck, '$allowedOutsidePortal') !== false &&
+    strpos($hdrGuardCheck, 'Security::dashboardUrl()') !== false
+);
+test('Security::dashboardUrl maps all 7 roles to valid dashboard endpoints',
+    Security::dashboardUrl('super_admin') === BASE_URL . '/admin/dashboard' &&
+    Security::dashboardUrl('admin') === BASE_URL . '/admin/dashboard' &&
+    Security::dashboardUrl('head_teacher') === BASE_URL . '/admin/dashboard' &&
+    Security::dashboardUrl('supervisor') === BASE_URL . '/admin/dashboard' &&
+    Security::dashboardUrl('teacher') === BASE_URL . '/teacher/dashboard' &&
+    Security::dashboardUrl('parent') === BASE_URL . '/parent/dashboard' &&
+    Security::dashboardUrl('student') === BASE_URL . '/student/dashboard'
+);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);
