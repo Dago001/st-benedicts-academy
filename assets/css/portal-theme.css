@@ -645,7 +645,8 @@ body.in-portal .erp-action-menu {
     box-shadow: 0 10px 28px rgba(0, 20, 64, 0.16);
 }
 
-body.in-portal .erp-action-dropdown.open .erp-action-menu {
+body.in-portal .erp-action-dropdown.open .erp-action-menu,
+body.in-portal .erp-action-menu.is-floating-open {
     display: flex;
     flex-direction: column;
     gap: 2px;

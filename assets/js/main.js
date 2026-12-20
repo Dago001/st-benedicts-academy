@@ -587,9 +587,30 @@ function exportToExcel(tableId, filename) {
             || low.includes('delete') || low.includes('deactivate') || low.includes('remove') || low.includes('reject');
     }
 
-    function closeAllActionMenus(except) {
+    let activePortalMenu = null;
+    let activePortalOrigin = null;
+    let activePortalWrap = null;
+
+    function closeAllActionMenus(exceptWrap) {
+        if (activePortalMenu && activePortalWrap !== exceptWrap) {
+            activePortalMenu.style.display = '';
+            activePortalMenu.style.left = '';
+            activePortalMenu.style.top = '';
+            activePortalMenu.classList.remove('is-floating-open');
+            if (activePortalOrigin && activePortalMenu.parentNode !== activePortalOrigin) {
+                activePortalOrigin.appendChild(activePortalMenu);
+            }
+            if (activePortalWrap) {
+                activePortalWrap.classList.remove('open');
+                const b = activePortalWrap.querySelector('.erp-action-trigger');
+                if (b) b.setAttribute('aria-expanded', 'false');
+            }
+            activePortalMenu = null;
+            activePortalOrigin = null;
+            activePortalWrap = null;
+        }
         document.querySelectorAll('.erp-action-dropdown.open').forEach(function (dd) {
-            if (dd !== except) {
+            if (dd !== exceptWrap) {
                 dd.classList.remove('open');
                 const btn = dd.querySelector('.erp-action-trigger');
                 if (btn) btn.setAttribute('aria-expanded', 'false');
@@ -642,32 +663,6 @@ function exportToExcel(tableId, filename) {
             menu.appendChild(ch);
         });
 
-        trigger.addEventListener('click', function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            const opening = !wrap.classList.contains('open');
-            closeAllActionMenus(wrap);
-            if (!opening) {
-                wrap.classList.remove('open');
-                trigger.setAttribute('aria-expanded', 'false');
-                return;
-            }
-            wrap.classList.add('open');
-            trigger.setAttribute('aria-expanded', 'true');
-
-            const rect = trigger.getBoundingClientRect();
-            const menuWidth = Math.max(menu.offsetWidth || 180, 180);
-            const menuHeight = menu.offsetHeight || 160;
-            let left = rect.right - menuWidth;
-            if (left < 10) left = 10;
-            let top = rect.bottom + 6;
-            if (top + menuHeight > window.innerHeight - 10) {
-                top = Math.max(10, rect.top - menuHeight - 6);
-            }
-            menu.style.left = left + 'px';
-            menu.style.top = top + 'px';
-        });
-
         wrap.appendChild(trigger);
         wrap.appendChild(menu);
         td.innerHTML = '';
@@ -695,9 +690,64 @@ function exportToExcel(tableId, filename) {
         });
     }
 
-    document.addEventListener('click', function () { closeAllActionMenus(null); });
+    // Bulletproof delegated click handler (survives DataTables redraws & never clips inside overflow containers)
+    document.addEventListener('click', function (e) {
+        const trigger = e.target.closest('.erp-action-trigger');
+        if (trigger) {
+            e.preventDefault();
+            e.stopPropagation();
+            const wrap = trigger.closest('.erp-action-dropdown');
+            if (!wrap) return;
+
+            const isAlreadyOpen = (activePortalWrap === wrap);
+            closeAllActionMenus(null);
+            if (isAlreadyOpen) return;
+
+            const menu = wrap.querySelector('.erp-action-menu');
+            if (!menu) return;
+
+            wrap.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+
+            // Mount menu directly to document.body while open so parent overflow:hidden never clips it
+            document.body.appendChild(menu);
+            menu.classList.add('is-floating-open');
+            menu.style.display = 'flex';
+            menu.style.visibility = 'hidden';
+
+            const rect = trigger.getBoundingClientRect();
+            const menuWidth = Math.max(menu.offsetWidth || 185, 185);
+            const menuHeight = menu.offsetHeight || 160;
+            let left = rect.right - menuWidth;
+            if (left < 10) left = 10;
+            let top = rect.bottom + 6;
+            if (top + menuHeight > window.innerHeight - 10) {
+                top = Math.max(10, rect.top - menuHeight - 6);
+            }
+            menu.style.left = left + 'px';
+            menu.style.top = top + 'px';
+            menu.style.visibility = 'visible';
+
+            activePortalMenu = menu;
+            activePortalOrigin = wrap;
+            activePortalWrap = wrap;
+            return;
+        }
+
+        if (activePortalMenu && activePortalMenu.contains(e.target)) {
+            // Allow clicks on menu links/buttons to execute, then close menu
+            if (e.target.closest('a, button')) {
+                setTimeout(function () { closeAllActionMenus(null); }, 0);
+            }
+            return;
+        }
+
+        closeAllActionMenus(null);
+    });
+
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAllActionMenus(null); });
     window.addEventListener('scroll', function () { closeAllActionMenus(null); }, true);
+    window.addEventListener('resize', function () { closeAllActionMenus(null); });
 
     document.addEventListener('DOMContentLoaded', function () {
         initPortalActionDropdowns(document);
