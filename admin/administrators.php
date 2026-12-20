@@ -607,13 +607,6 @@ window.openEditModal = openEditModal;
 window.closeAdminModal = closeAdminModal;
 
 document.addEventListener('DOMContentLoaded', function() {
-    var b1 = document.getElementById('btnCreateAdminHeader');
-    if (b1) {
-        b1.addEventListener('click', function(e) {
-            e.preventDefault();
-            openAddModal();
-        });
-    }
     var b2 = document.getElementById('btnCreateAdminTable');
     if (b2) {
         b2.addEventListener('click', function(e) {
