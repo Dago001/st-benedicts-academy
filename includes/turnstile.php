@@ -129,7 +129,7 @@ function turnstile_verify($token = null, $remoteIp = null) {
     if (empty($token) || !is_string($token)) {
         return [
             'success' => false,
-            'error'   => 'Please complete the security verification challenge (Turnstile).'
+            'error'   => 'Please complete the security verification'
         ];
     }
 

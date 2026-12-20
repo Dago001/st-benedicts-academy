@@ -27,7 +27,7 @@ class Auth {
             return ['success' => false, 'message' => 'Too many failed sign-in attempts from your network. Please try again in 15 minutes.'];
         }
         if (!Security::checkLoginAttempts($email)) {
-            return ['success' => false, 'message' => 'Account temporarily locked. Please try again after 15 minutes.'];
+            return ['success' => false, 'message' => 'Account temporarily locked after 5 failed login attempts. Please try again after 20 minutes.'];
         }
 
         $user = null;
@@ -80,6 +80,9 @@ class Auth {
 
         if (!$ok) {
             Security::logFailedAttempt($email);
+            if ($user && !Security::checkLoginAttempts($email)) {
+                return ['success' => false, 'message' => 'Account temporarily locked after 5 failed login attempts. Please try again after 20 minutes.'];
+            }
             return ['success' => false, 'message' => 'Invalid email or password'];
         }
         if (!$user['is_active']) {

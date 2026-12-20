@@ -144,7 +144,7 @@ define('ITEMS_PER_PAGE', 20);
 define('BCRYPT_COST', 12);
 define('CSRF_TOKEN_NAME', 'csrf_token');
 define('MAX_LOGIN_ATTEMPTS', 5);
-define('LOCKOUT_TIME', 900); // 15 minutes
+define('LOCKOUT_TIME', 1200); // 20 minutes
 
 // School info
 define('SCHOOL_NAME', "ST. BENEDICT'S EARLY YEARS BRITISH ACADEMY");

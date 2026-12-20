@@ -6,7 +6,7 @@ require_once __DIR__ . '/database.php';
 
 if (!defined('CSRF_TOKEN_NAME')) define('CSRF_TOKEN_NAME', 'csrf_token');
 if (!defined('MAX_LOGIN_ATTEMPTS')) define('MAX_LOGIN_ATTEMPTS', 5);
-if (!defined('LOCKOUT_TIME')) define('LOCKOUT_TIME', 900);
+if (!defined('LOCKOUT_TIME')) define('LOCKOUT_TIME', 1200); // 20 minutes
 if (!defined('MAX_FILE_SIZE')) define('MAX_FILE_SIZE', 5242880);
 if (!defined('ALLOWED_EXTENSIONS')) define('ALLOWED_EXTENSIONS', ['jpg', 'jpeg', 'png', 'gif', 'pdf', 'doc', 'docx']);
 if (!defined('BCRYPT_COST')) define('BCRYPT_COST', 12);
@@ -261,9 +261,12 @@ class Security {
 
     // ---- Login throttling -------------------------------------------------
 
-    public static function checkLoginAttempts($email) {
+    public static function checkLoginAttempts($identifier) {
         $db = self::getDB();
-        $user = $db->getRow('SELECT id, login_attempts, locked_until FROM users WHERE email = ?', [$email]);
+        $user = $db->getRow(
+            'SELECT id, login_attempts, locked_until FROM users WHERE (email = ? OR username = ?) AND deleted_at IS NULL LIMIT 1',
+            [$identifier, $identifier]
+        );
 
         if ($user) {
             if ($user['locked_until'] && strtotime($user['locked_until']) > time()) {
@@ -274,7 +277,7 @@ class Security {
                 self::resetLoginAttempts($user['id']);
                 return true;
             }
-            if ($user['login_attempts'] >= MAX_LOGIN_ATTEMPTS) {
+            if ((int)$user['login_attempts'] >= MAX_LOGIN_ATTEMPTS) {
                 $db->query(
                     'UPDATE users SET locked_until = DATE_ADD(NOW(), INTERVAL ? SECOND) WHERE id = ?',
                     [LOCKOUT_TIME, $user['id']]
@@ -312,9 +315,19 @@ class Security {
         } catch (Throwable $e) { /* see ipThrottled() */ }
     }
 
-    public static function logFailedAttempt($email) {
+    public static function logFailedAttempt($identifier) {
         self::logIpFailure();
-        self::getDB()->query('UPDATE users SET login_attempts = login_attempts + 1 WHERE email = ?', [$email]);
+        $db = self::getDB();
+        $db->query(
+            'UPDATE users
+             SET login_attempts = login_attempts + 1,
+                 locked_until = CASE
+                     WHEN login_attempts + 1 >= ? THEN DATE_ADD(NOW(), INTERVAL ? SECOND)
+                     ELSE locked_until
+                 END
+             WHERE (email = ? OR username = ?) AND deleted_at IS NULL',
+            [MAX_LOGIN_ATTEMPTS, LOCKOUT_TIME, $identifier, $identifier]
+        );
     }
 
     public static function resetLoginAttempts($userId) {
