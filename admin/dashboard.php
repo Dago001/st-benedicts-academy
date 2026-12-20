@@ -14,8 +14,8 @@ $isHeadTeacher = ($dashRole === Security::ROLE_HEAD_TEACHER);
 $isSupervisor  = ($dashRole === Security::ROLE_SUPERVISOR);
 
 $roleTitles = [
-    Security::ROLE_SUPER_ADMIN  => 'Executive Dashboard',
-    Security::ROLE_ADMIN        => 'Administration Dashboard',
+    Security::ROLE_SUPER_ADMIN  => 'Dashboard',
+    Security::ROLE_ADMIN        => 'Dashboard',
     Security::ROLE_HEAD_TEACHER => 'Head Teacher Dashboard',
     Security::ROLE_SUPERVISOR   => 'Academic Supervision Dashboard',
 ];
@@ -210,19 +210,7 @@ if (!function_exists('formatCurrency')) {
     }
 }
 
-$headerActions = '';
-if ($isAdminRole) {
-    $headerActions = '<a href="new-admission" class="btn btn-sm btn-primary"><i class="fas fa-user-plus"></i> New Admission</a>'
-        . '<a href="quick-fee-collect" class="btn btn-sm btn-secondary"><i class="fas fa-money-bill-wave"></i> Collect Fees</a>';
-} elseif ($isHeadTeacher) {
-    $headerActions = '<a href="results" class="btn btn-sm btn-primary"><i class="fas fa-poll"></i> Review Results</a>'
-        . '<a href="attendance" class="btn btn-sm btn-secondary"><i class="fas fa-calendar-check"></i> Attendance</a>';
-} else {
-    $headerActions = '<a href="attendance" class="btn btn-sm btn-primary"><i class="fas fa-calendar-check"></i> Monitor Attendance</a>'
-        . '<a href="timetable" class="btn btn-sm btn-secondary"><i class="fas fa-clock"></i> Timetables</a>';
-}
-
-dashboard_open('admin', $pageTitle, $headerActions);
+dashboard_open('admin', $pageTitle);
 ?>
 
 <div class="erp-page-inner">
@@ -410,7 +398,7 @@ dashboard_open('admin', $pageTitle, $headerActions);
         <div class="card-header">
             <h3><i class="fas fa-bolt" style="color:var(--brand-gold);"></i>
                 <?php
-                if ($isSuperAdmin) echo 'Executive &amp; System Shortcuts';
+                if ($isSuperAdmin) echo 'System Shortcuts';
                 elseif ($isAdminRole) echo 'Daily Administrative Actions';
                 elseif ($isHeadTeacher) echo 'Academic Leadership Shortcuts';
                 else echo 'Supervision Shortcuts';

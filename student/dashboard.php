@@ -108,10 +108,7 @@ $attendanceRate = ((int)($attendanceSummary['total_days'] ?? 0) > 0)
     ? round(((int)$attendanceSummary['present'] / (int)$attendanceSummary['total_days']) * 100, 1)
     : 0;
 
-$headerActions = '<span class="badge badge-navy"><i class="fas fa-id-card"></i> ' . e($student['admission_number']) . '</span>'
-    . '<a href="assignments" class="btn btn-sm btn-primary"><i class="fas fa-tasks"></i> Assignments</a>';
-
-dashboard_open('student', 'Student Dashboard', $headerActions);
+dashboard_open('student', 'Student Dashboard');
 ?>
 
 <div class="erp-page-inner">

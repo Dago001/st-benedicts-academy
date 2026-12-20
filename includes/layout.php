@@ -270,10 +270,6 @@ if (!function_exists('render_sidebar')) {
             </a>
             <button type="button" class="sidebar-close-btn" id="sidebarClose" aria-label="Close menu"><i class="fas fa-times"></i></button>
         </div>
-        <div class="sidebar-portal-chip" aria-label="Active portal role">
-            <i class="fas fa-shield-alt" aria-hidden="true"></i>
-            <span><?php echo e(Security::roleTitle($role)); ?> Portal</span>
-        </div>
 
         <!-- Categorized Nav Menu (with interactive collapsible dropdowns) -->
         <nav class="sidebar-nav-scroll" aria-label="Main Navigation">

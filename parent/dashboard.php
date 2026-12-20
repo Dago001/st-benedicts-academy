@@ -153,10 +153,7 @@ $announcements = $db->getRows(
      ORDER BY created_at DESC LIMIT 4"
 ) ?: [];
 
-$headerActions = '<span class="badge badge-navy"><i class="fas fa-users"></i> ' . count($children) . ' Child(ren) Enrolled</span>'
-    . '<a href="fees' . ($selectedChildId ? '?child=' . (int)$selectedChildId : '') . '" class="btn btn-sm btn-primary"><i class="fas fa-credit-card"></i> Fees &amp; Payments</a>';
-
-dashboard_open('parent', 'Parent Dashboard', $headerActions);
+dashboard_open('parent', 'Parent Dashboard');
 ?>
 
 <div class="erp-page-inner">

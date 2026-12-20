@@ -156,10 +156,7 @@ foreach ($classes as $c) {
 }
 $pendingToGradeTotal = array_sum(array_column($pendingAssignments, 'pending_count'));
 
-$headerActions = '<a href="attendance" class="btn btn-sm btn-primary"><i class="fas fa-calendar-check"></i> Mark Attendance</a>'
-    . '<a href="results" class="btn btn-sm btn-secondary"><i class="fas fa-chart-line"></i> Enter Scores</a>';
-
-dashboard_open('teacher', 'Teacher Dashboard', $headerActions);
+dashboard_open('teacher', 'Teacher Dashboard');
 ?>
 
 <div class="erp-page-inner">

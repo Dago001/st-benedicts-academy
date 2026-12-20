@@ -887,12 +887,10 @@ test('sidebar navigation removes bright blue #0066ff / #0b57d0 active indicator'
     strpos($portalCssCheck, '#0b57d0') === false &&
     strpos($sidebarCssCheck, '#0066ff') === false
 );
-test('includes/layout.php renders portal role chip and breadcrumb navigation in shared shell',
-    strpos($layoutCheck, 'sidebar-portal-chip') !== false &&
+test('includes/layout.php renders breadcrumb navigation in shared shell',
     strpos($layoutCheck, 'erp-breadcrumb') !== false
 );
 test('admin/dashboard.php renders distinct role-specific dashboards and isolates finance/audit to super_admin & admin',
-    strpos($adminDashRedesign, 'Executive Dashboard') !== false &&
     strpos($adminDashRedesign, 'Head Teacher Dashboard') !== false &&
     strpos($adminDashRedesign, 'Academic Supervision Dashboard') !== false &&
     strpos($adminDashRedesign, 'if ($isAdminRole)') !== false
