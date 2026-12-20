@@ -161,6 +161,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($firstName === '' || $lastName === '') {
         $errors[] = 'Candidate First and Last Name are required.';
     }
+    $cleanNin = preg_replace('/\D+/', '', $ninNumber);
+    if (!preg_match('/^\d{11}$/', $cleanNin)) {
+        $errors[] = 'Parent / Guardian NIN is mandatory and must be exactly 11 digits.';
+    } else {
+        $ninNumber = $cleanNin;
+    }
     if (!$classId) {
         $errors[] = 'Please select a Class for this student.';
     }
@@ -229,6 +235,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
+            // Optional Student & Parent Photographs (validated uploads)
+            $studentPhotoFile = null;
+            if (isset($_FILES['student_photo']) && $_FILES['student_photo']['error'] !== UPLOAD_ERR_NO_FILE) {
+                $chkSp = Security::validateFileUpload($_FILES['student_photo'], ['jpg', 'jpeg', 'png']);
+                if ($chkSp['valid']) {
+                    $spDir = UPLOAD_PATH . 'students/';
+                    if (!is_dir($spDir)) { @mkdir($spDir, 0755, true); }
+                    $spName = 'stu_' . bin2hex(random_bytes(8)) . '.' . $chkSp['extension'];
+                    if (move_uploaded_file($_FILES['student_photo']['tmp_name'], $spDir . $spName)) {
+                        $studentPhotoFile = $spName;
+                        $db->query("UPDATE users SET profile_image = ? WHERE id = ?", [$spName, $userId]);
+                    }
+                }
+            }
+            if (!empty($pUserId) && isset($_FILES['parent_photo']) && $_FILES['parent_photo']['error'] !== UPLOAD_ERR_NO_FILE) {
+                $chkPp = Security::validateFileUpload($_FILES['parent_photo'], ['jpg', 'jpeg', 'png']);
+                if ($chkPp['valid']) {
+                    $ppDir = UPLOAD_PATH . 'parents/';
+                    if (!is_dir($ppDir)) { @mkdir($ppDir, 0755, true); }
+                    $ppName = 'par_' . bin2hex(random_bytes(8)) . '.' . $chkPp['extension'];
+                    if (move_uploaded_file($_FILES['parent_photo']['tmp_name'], $ppDir . $ppName)) {
+                        $db->query("UPDATE users SET profile_image = ? WHERE id = ?", [$ppName, $pUserId]);
+                    }
+                }
+            }
+
+            $motherTongue = trim((string)($_POST['mother_tongue'] ?? ''));
+            $medCondition = trim((string)($_POST['medical_conditions'] ?? ''));
+            $allergies    = trim((string)($_POST['allergies_details'] ?? ''));
+            $emergContact = trim((string)($_POST['emergency_contact'] ?? ''));
+            $medicalNotesCombined = implode(' | ', array_filter([
+                $motherTongue !== '' ? "Mother Tongue: {$motherTongue}" : '',
+                $medCondition !== '' ? "Medical: {$medCondition}" : '',
+                $allergies !== '' ? "Allergies: {$allergies}" : '',
+                $emergContact !== '' ? "Emergency: {$emergContact}" : '',
+            ]));
+
             // Insert Student Record with official_email
             $studentId = $db->insert(
                 "INSERT INTO students (
@@ -240,7 +283,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 [
                     $userId, $admNo, $officialEmail, $classId, $parentId, $dob, $gender,
-                    $admDate, $address, $bloodGroup, '',
+                    $admDate, $address, $bloodGroup, $medicalNotesCombined,
                     $status, $category, $religion, $nationality, $medium,
                     $ninNumber, $penNumber, $fatherName, $motherName, $fatherOcc,
                     $prevSchool, $lastClass, $tcNumber, $transportFee, $altPhone, $postalCode, $lga, $state
@@ -599,7 +642,7 @@ render_alert($message, $messageType);
         </div>
     </div>
 
-    <form method="POST" action="">
+    <form method="POST" action="" enctype="multipart/form-data">
         <?php echo csrf_field(); ?>
 
         <!-- SECTION 1: Basic Information -->
@@ -680,9 +723,39 @@ render_alert($message, $messageType);
                     </select>
                 </div>
                 <div class="adm-form-group">
-                    <label for="national_id_number">NIN / Birth Reg No</label>
+                    <label for="national_id_number">Parent / Guardian NIN (11 Digits) *</label>
                     <input type="text" id="national_id_number" name="national_id_number" class="form-control"
-                           placeholder="11-digit NIN or Reg No">
+                           placeholder="11-digit National ID Number" pattern="[0-9]{11}" maxlength="11" inputmode="numeric" required>
+                </div>
+            </div>
+
+            <div class="adm-grid-3">
+                <div class="adm-form-group">
+                    <label for="mother_tongue">Mother Tongue</label>
+                    <input type="text" id="mother_tongue" name="mother_tongue" class="form-control" placeholder="e.g. Igbo, Yoruba, Hausa, English">
+                </div>
+                <div class="adm-form-group">
+                    <label for="student_photo">Student Passport Photograph (Optional)</label>
+                    <input type="file" id="student_photo" name="student_photo" class="form-control" accept=".jpg,.jpeg,.png">
+                </div>
+                <div class="adm-form-group">
+                    <label for="parent_photo">Parent / Guardian Photograph (Optional)</label>
+                    <input type="file" id="parent_photo" name="parent_photo" class="form-control" accept=".jpg,.jpeg,.png">
+                </div>
+            </div>
+
+            <div class="adm-grid-3">
+                <div class="adm-form-group">
+                    <label for="medical_conditions">Medical Condition (if any)</label>
+                    <input type="text" id="medical_conditions" name="medical_conditions" class="form-control" placeholder="Specify medical condition or leave blank">
+                </div>
+                <div class="adm-form-group">
+                    <label for="allergies_details">Allergies (if any)</label>
+                    <input type="text" id="allergies_details" name="allergies_details" class="form-control" placeholder="Specify any allergies or leave blank">
+                </div>
+                <div class="adm-form-group">
+                    <label for="emergency_contact">Emergency Contact (Name, Relationship &amp; Phone)</label>
+                    <input type="text" id="emergency_contact" name="emergency_contact" class="form-control" placeholder="e.g. Mrs. Ada (Aunt) - 0803...">
                 </div>
             </div>
 

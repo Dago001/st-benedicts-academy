@@ -61,10 +61,28 @@ class ApplicationHelper
                 'accept'   => '.pdf,.jpg,.jpeg,.png',
                 'hint'     => 'Official Birth Certificate or NPC Attestation (PDF, JPG, PNG — Max 5MB)'
             ],
+            'student_passport' => [
+                'key'      => 'student_passport',
+                'label'    => 'Student Passport Photograph (Optional)',
+                'short'    => 'Student Passport Photograph',
+                'required' => false,
+                'allowed'  => ['jpg', 'jpeg', 'png'],
+                'accept'   => '.jpg,.jpeg,.png',
+                'hint'     => 'Recent passport photograph of the pupil (JPG, PNG — Optional, Max 5MB)'
+            ],
+            'parent_photo' => [
+                'key'      => 'parent_photo',
+                'label'    => 'Parent / Guardian Photograph (Optional)',
+                'short'    => 'Parent / Guardian Photograph',
+                'required' => false,
+                'allowed'  => ['jpg', 'jpeg', 'png'],
+                'accept'   => '.jpg,.jpeg,.png',
+                'hint'     => 'Recent passport photograph of parent or guardian (JPG, PNG — Optional, Max 5MB)'
+            ],
             'immunization_record' => [
                 'key'      => 'immunization_record',
-                'label'    => 'Immunization / Health Record (Recommended)',
-                'short'    => 'Immunization / Health Record',
+                'label'    => 'Immunization Card (for Day Care & Nursery pupils)',
+                'short'    => 'Immunization Card',
                 'required' => false,
                 'allowed'  => ['pdf', 'jpg', 'jpeg', 'png'],
                 'accept'   => '.pdf,.jpg,.jpeg,.png',
@@ -72,12 +90,21 @@ class ApplicationHelper
             ],
             'previous_report' => [
                 'key'      => 'previous_report',
-                'label'    => 'Previous School Report / Transcript (Optional)',
+                'label'    => 'Previous School Report (Optional)',
                 'short'    => 'Previous School Report',
                 'required' => false,
                 'allowed'  => ['pdf', 'jpg', 'jpeg', 'png'],
                 'accept'   => '.pdf,.jpg,.jpeg,.png',
                 'hint'     => 'Last terminal report sheet if transferring from another school (PDF, JPG, PNG — Max 5MB)'
+            ],
+            'transfer_letter' => [
+                'key'      => 'transfer_letter',
+                'label'    => 'Transfer Letter (where applicable)',
+                'short'    => 'Transfer Letter',
+                'required' => false,
+                'allowed'  => ['pdf', 'jpg', 'jpeg', 'png'],
+                'accept'   => '.pdf,.jpg,.jpeg,.png',
+                'hint'     => 'Official transfer letter from previous school where applicable (PDF, JPG, PNG — Max 5MB)'
             ],
             'parent_id' => [
                 'key'      => 'parent_id',
@@ -150,7 +177,30 @@ class ApplicationHelper
                 'school_payment_confirmed_by' => "INT DEFAULT NULL",
                 'school_payment_confirmed_at' => "DATETIME DEFAULT NULL",
                 'school_payment_receipt' => "VARCHAR(60) DEFAULT NULL",
-                'school_payment_channel' => "VARCHAR(50) DEFAULT NULL"
+                'school_payment_channel' => "VARCHAR(50) DEFAULT NULL",
+                'nationality'            => "VARCHAR(80) DEFAULT 'Nigerian'",
+                'religion'               => "VARCHAR(50) DEFAULT NULL",
+                'mother_tongue'          => "VARCHAR(80) DEFAULT NULL",
+                'last_class_attended'    => "VARCHAR(80) DEFAULT NULL",
+                'parent_nin'             => "VARCHAR(20) DEFAULT NULL",
+                'father_name'            => "VARCHAR(150) DEFAULT NULL",
+                'father_occupation'      => "VARCHAR(120) DEFAULT NULL",
+                'father_workplace'       => "VARCHAR(150) DEFAULT NULL",
+                'father_phone'           => "VARCHAR(30) DEFAULT NULL",
+                'father_email'           => "VARCHAR(120) DEFAULT NULL",
+                'mother_name'            => "VARCHAR(150) DEFAULT NULL",
+                'mother_occupation'      => "VARCHAR(120) DEFAULT NULL",
+                'mother_workplace'       => "VARCHAR(150) DEFAULT NULL",
+                'mother_phone'           => "VARCHAR(30) DEFAULT NULL",
+                'mother_email'           => "VARCHAR(120) DEFAULT NULL",
+                'guardian_name'          => "VARCHAR(150) DEFAULT NULL",
+                'guardian_relationship'  => "VARCHAR(60) DEFAULT NULL",
+                'guardian_phone'         => "VARCHAR(30) DEFAULT NULL",
+                'has_medical_condition'  => "VARCHAR(10) DEFAULT 'no'",
+                'has_allergies'          => "VARCHAR(10) DEFAULT 'no'",
+                'allergies_details'      => "TEXT DEFAULT NULL",
+                'declaration_name'       => "VARCHAR(150) DEFAULT NULL",
+                'declaration_date'       => "DATE DEFAULT NULL"
             ];
 
             self::addMissingColumns($db, 'admissions', $commonExtraColumns);

@@ -794,6 +794,29 @@ test('admin/new-admission.php dynamically renders class fees and records selecte
     strpos($newAdmCheck, 'Balance to Pay Later') !== false
 );
 
+// Official PDF Admission Form Fields, Mandatory Parent NIN & Optional Student/Parent Photos
+$pubAdmPdfCheck = file_get_contents(__DIR__ . '/../public/admissions.php');
+$appHelperDocCheck = file_get_contents(__DIR__ . '/../includes/ApplicationHelper.php');
+test('public/admissions.php includes official PDF fields (Mother Tongue, Father/Mother/Guardian details, Health/Allergies, Emergency Contact, Declaration) and mandatory 11-digit Parent NIN',
+    strpos($pubAdmPdfCheck, 'name="parent_nin"') !== false &&
+    strpos($pubAdmPdfCheck, 'name="mother_tongue"') !== false &&
+    strpos($pubAdmPdfCheck, 'name="father_workplace"') !== false &&
+    strpos($pubAdmPdfCheck, 'name="mother_workplace"') !== false &&
+    strpos($pubAdmPdfCheck, 'name="guardian_name"') !== false &&
+    strpos($pubAdmPdfCheck, 'name="has_allergies"') !== false &&
+    strpos($pubAdmPdfCheck, 'name="declaration_name"') !== false
+);
+test('ApplicationHelper makes Student Passport Photograph and Parent Photograph optional and includes Transfer Letter',
+    strpos($appHelperDocCheck, "'student_passport'") !== false &&
+    strpos($appHelperDocCheck, "'parent_photo'") !== false &&
+    strpos($appHelperDocCheck, "'transfer_letter'") !== false
+);
+test('admin/new-admission.php requires mandatory 11-digit Parent NIN and supports optional Student & Parent photos',
+    strpos($newAdmCheck, 'Parent / Guardian NIN (11 Digits) *') !== false &&
+    strpos($newAdmCheck, 'name="student_photo"') !== false &&
+    strpos($newAdmCheck, 'name="parent_photo"') !== false
+);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

@@ -66,21 +66,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $entryTerm          = $t('entry_term', 50) ?: 'First Term';
         $bloodGroup         = $t('blood_group', 10);
         $genotype           = $t('genotype', 10);
+        $nationality        = $t('nationality', 80) ?: 'Nigerian';
+        $religion           = $t('religion', 50);
+        $motherTongue       = $t('mother_tongue', 80);
+        $hasMedicalCond     = in_array($_POST['has_medical_condition'] ?? 'no', ['yes', 'no'], true) ? $_POST['has_medical_condition'] : 'no';
         $medicalConditions  = $t('medical_conditions', 500);
+        $hasAllergies       = in_array($_POST['has_allergies'] ?? 'no', ['yes', 'no'], true) ? $_POST['has_allergies'] : 'no';
+        $allergiesDetails   = $t('allergies_details', 500);
         $previousSchool     = $t('previous_school', 200);
+        $lastClassAttended  = $t('last_class_attended', 80);
 
         $parentTitle        = $t('parent_title', 20);
         $parentName         = $t('parent_name', 100);
         $parentRelationship = $t('parent_relationship', 50) ?: 'Parent';
         $parentOccupation   = $t('parent_occupation', 100);
+        $parentNin          = preg_replace('/\D+/', '', (string)($_POST['parent_nin'] ?? ''));
         $parentEmail        = $t('parent_email', 100);
         $parentPhone        = $t('parent_phone', 20);
         $address            = $t('address', 500);
         $city               = $t('city', 100);
 
+        $fatherName         = $t('father_name', 150);
+        $fatherOccupation   = $t('father_occupation', 120);
+        $fatherWorkplace    = $t('father_workplace', 150);
+        $fatherPhone        = $t('father_phone', 30);
+        $fatherEmail        = $t('father_email', 120);
+
+        $motherName         = $t('mother_name', 150);
+        $motherOccupation   = $t('mother_occupation', 120);
+        $motherWorkplace    = $t('mother_workplace', 150);
+        $motherPhone        = $t('mother_phone', 30);
+        $motherEmail        = $t('mother_email', 120);
+
+        $guardianName       = $t('guardian_name', 150);
+        $guardianRel        = $t('guardian_relationship', 60);
+        $guardianPhone      = $t('guardian_phone', 30);
+
         $emergencyName      = $t('emergency_name', 100);
         $emergencyPhone     = $t('emergency_phone', 25);
         $emergencyRel       = $t('emergency_relationship', 50);
+
+        $declarationName    = $t('declaration_name', 150) ?: $parentName;
+        $declarationDate    = valid_date($_POST['declaration_date'] ?? '') ?: date('Y-m-d');
 
         $paymentMethod      = $t('payment_method', 50) ?: 'online_card';
         $paymentReference   = $t('payment_reference', 80) ?: ApplicationHelper::generatePaymentReference();
@@ -88,11 +115,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $paymentStatus      = ($paymentMethod === 'bank_transfer') ? 'pending_verification' : 'paid';
 
         if ($firstName === '') $errors[] = 'First name is required';
-        if ($lastName === '') $errors[] = 'Last name is required';
+        if ($lastName === '') $errors[] = 'Surname / Last name is required';
         if (!$dob || $dob > date('Y-m-d')) $errors[] = 'A valid date of birth is required';
         if (!in_array($gender, ['male', 'female', 'other'], true)) $errors[] = 'Gender is required';
         if ($class === '') $errors[] = 'Class applying for is required';
         if ($parentName === '') $errors[] = 'Parent/Guardian name is required';
+        if (!preg_match('/^\d{11}$/', $parentNin)) $errors[] = 'Parent / Guardian NIN is mandatory and must be exactly 11 digits';
         if (!Security::validateEmail($parentEmail)) $errors[] = 'A valid parent email is required';
         $loc = location_resolve($_POST);
         if (!$loc['ok']) $errors[] = $loc['error'];
@@ -137,21 +165,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $db->insert(
                     "INSERT INTO admissions (
                         application_number, first_name, middle_name, last_name, date_of_birth, gender,
-                        class_applying_for, academic_session, entry_term, blood_group, genotype, medical_conditions,
-                        parent_title, parent_name, parent_relationship, parent_occupation, parent_email, parent_phone,
+                        class_applying_for, academic_session, entry_term, nationality, religion, mother_tongue,
+                        blood_group, genotype, has_medical_condition, medical_conditions, has_allergies, allergies_details,
+                        parent_title, parent_name, parent_relationship, parent_occupation, parent_nin, parent_email, parent_phone,
+                        father_name, father_occupation, father_workplace, father_phone, father_email,
+                        mother_name, mother_occupation, mother_workplace, mother_phone, mother_email,
+                        guardian_name, guardian_relationship, guardian_phone,
                         address, city, state, lga, country,
                         emergency_name, emergency_phone, emergency_relationship,
-                        previous_school, documents_path,
+                        previous_school, last_class_attended, declaration_name, declaration_date,
+                        documents_path,
                         payment_method, payment_reference, receipt_number, amount_paid, payment_status, receipt_token, paid_at,
                         status
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')",
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')",
                     [
                         $appNumber, $firstName, $middleName ?: null, $lastName, $dob, $gender,
-                        $class, $academicSession, $entryTerm, $bloodGroup ?: null, $genotype ?: null, $medicalConditions ?: null,
-                        $parentTitle ?: null, $parentName, $parentRelationship, $parentOccupation ?: null, $parentEmail, $parentPhone,
+                        $class, $academicSession, $entryTerm, $nationality, $religion ?: null, $motherTongue ?: null,
+                        $bloodGroup ?: null, $genotype ?: null, $hasMedicalCond, $medicalConditions ?: null, $hasAllergies, $allergiesDetails ?: null,
+                        $parentTitle ?: null, $parentName, $parentRelationship, $parentOccupation ?: null, $parentNin, $parentEmail, $parentPhone,
+                        $fatherName ?: null, $fatherOccupation ?: null, $fatherWorkplace ?: null, $fatherPhone ?: null, $fatherEmail ?: null,
+                        $motherName ?: null, $motherOccupation ?: null, $motherWorkplace ?: null, $motherPhone ?: null, $motherEmail ?: null,
+                        $guardianName ?: null, $guardianRel ?: null, $guardianPhone ?: null,
                         $address, $city ?: null, $loc['state'] ?? '', $loc['lga'] ?? '', $loc['country'] ?? 'Nigeria',
                         $emergencyName ?: null, $emergencyPhone ?: null, $emergencyRel ?: null,
-                        $previousSchool ?: null, json_encode($stored),
+                        $previousSchool ?: null, $lastClassAttended ?: null, $declarationName, $declarationDate,
+                        json_encode($stored),
                         $paymentMethod, $paymentReference, $receiptNumber, $amountPaid, $paymentStatus, $receiptToken, $paidAt
                     ]
                 );
@@ -161,19 +199,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $db->insert(
                         "INSERT INTO applications (
                             application_number, child_first_name, child_middle_name, child_last_name, child_dob, child_gender,
-                            class_applying, academic_session, entry_term, blood_group, genotype, medical_conditions,
-                            parent_title, parent_first_name, parent_last_name, parent_relationship,
-                            parent_email, parent_phone, parent_occupation, address, city, state, lga, country,
-                            previous_school, emergency_name, emergency_phone, emergency_relationship,
+                            class_applying, academic_session, entry_term, nationality, religion, mother_tongue,
+                            blood_group, genotype, has_medical_condition, medical_conditions, has_allergies, allergies_details,
+                            parent_title, parent_first_name, parent_last_name, parent_relationship, parent_nin,
+                            parent_email, parent_phone, parent_occupation,
+                            father_name, father_occupation, father_workplace, father_phone, father_email,
+                            mother_name, mother_occupation, mother_workplace, mother_phone, mother_email,
+                            guardian_name, guardian_relationship, guardian_phone,
+                            address, city, state, lga, country,
+                            previous_school, last_class_attended, emergency_name, emergency_phone, emergency_relationship,
+                            declaration_name, declaration_date,
                             documents_path, payment_method, payment_reference, receipt_number, amount_paid, payment_status, receipt_token, paid_at,
                             status
-                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')",
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')",
                         [
                             $appNumber, $firstName, $middleName ?: null, $lastName, $dob, $gender,
-                            $class, $academicSession, $entryTerm, $bloodGroup ?: null, $genotype ?: null, $medicalConditions ?: null,
-                            $parentTitle ?: null, $firstName, $lastName, $parentRelationship,
-                            $parentEmail, $parentPhone, $parentOccupation ?: null, $address, $city ?: null, $loc['state'] ?? '', $loc['lga'] ?? '', $loc['country'] ?? 'Nigeria',
-                            $previousSchool ?: null, $emergencyName ?: null, $emergencyPhone ?: null, $emergencyRel ?: null,
+                            $class, $academicSession, $entryTerm, $nationality, $religion ?: null, $motherTongue ?: null,
+                            $bloodGroup ?: null, $genotype ?: null, $hasMedicalCond, $medicalConditions ?: null, $hasAllergies, $allergiesDetails ?: null,
+                            $parentTitle ?: null, $firstName, $lastName, $parentRelationship, $parentNin,
+                            $parentEmail, $parentPhone, $parentOccupation ?: null,
+                            $fatherName ?: null, $fatherOccupation ?: null, $fatherWorkplace ?: null, $fatherPhone ?: null, $fatherEmail ?: null,
+                            $motherName ?: null, $motherOccupation ?: null, $motherWorkplace ?: null, $motherPhone ?: null, $motherEmail ?: null,
+                            $guardianName ?: null, $guardianRel ?: null, $guardianPhone ?: null,
+                            $address, $city ?: null, $loc['state'] ?? '', $loc['lga'] ?? '', $loc['country'] ?? 'Nigeria',
+                            $previousSchool ?: null, $lastClassAttended ?: null, $emergencyName ?: null, $emergencyPhone ?: null, $emergencyRel ?: null,
+                            $declarationName, $declarationDate,
                             json_encode($stored), $paymentMethod, $paymentReference, $receiptNumber, $amountPaid, $paymentStatus, $receiptToken, $paidAt
                         ]
                     );
@@ -885,6 +935,30 @@ if (empty($classes)) {
                     </div>
 
                     <div class="form-group">
+                        <label for="nationality">Nationality *</label>
+                        <input type="text" id="nationality" name="nationality"
+                               value="<?php echo htmlspecialchars($_POST['nationality'] ?? 'Nigerian'); ?>"
+                               placeholder="e.g. Nigerian" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="religion">Religion</label>
+                        <select id="religion" name="religion">
+                            <option value="">Select Religion</option>
+                            <?php foreach (['Christianity', 'Islam', 'Other'] as $rel): ?>
+                                <option value="<?php echo $rel; ?>" <?php echo (($_POST['religion'] ?? '') === $rel) ? 'selected' : ''; ?>><?php echo $rel; ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mother_tongue">Mother Tongue</label>
+                        <input type="text" id="mother_tongue" name="mother_tongue"
+                               value="<?php echo htmlspecialchars($_POST['mother_tongue'] ?? ''); ?>"
+                               placeholder="e.g. Igbo, Yoruba, Hausa, English">
+                    </div>
+
+                    <div class="form-group">
                         <label for="blood_group">Blood Group</label>
                         <select id="blood_group" name="blood_group">
                             <option value="">Select Blood Group (Optional)</option>
@@ -905,25 +979,31 @@ if (empty($classes)) {
                     </div>
 
                     <div class="form-group full-width">
-                        <label for="previous_school">Previous School / Nursery Attended (if any)</label>
-                        <input type="text" id="previous_school" name="previous_school"
-                               value="<?php echo htmlspecialchars($_POST['previous_school'] ?? ''); ?>"
-                               placeholder="Name and city of previous school (if applicable)">
+                        <?php location_fields($_POST, ''); ?>
                     </div>
 
                     <div class="form-group full-width">
-                        <label for="medical_conditions">Medical Conditions, Allergies, or Special Dietary Needs (if any)</label>
-                        <textarea id="medical_conditions" name="medical_conditions" rows="2"
-                                  placeholder="List any known allergies, asthma, or medical instructions our school nurse should know"><?php echo htmlspecialchars($_POST['medical_conditions'] ?? ''); ?></textarea>
+                        <label for="address">Home Address *</label>
+                        <textarea id="address" name="address" rows="2"
+                                  placeholder="Enter complete residential home address" required><?php echo htmlspecialchars($_POST['address'] ?? ''); ?></textarea>
                     </div>
                 </div>
             </div>
 
-            <!-- SECTION 2: PARENT / GUARDIAN & EMERGENCY CONTACT -->
+            <!-- SECTION 2: PARENTS' / GUARDIANS' INFORMATION -->
             <div class="form-section">
-                <h3><i class="fas fa-users"></i> 2. Parent / Guardian &amp; Emergency Contact</h3>
+                <h3><i class="fas fa-users"></i> 2. Parents' / Guardians' Information</h3>
 
                 <div class="form-grid">
+                    <div class="form-group">
+                        <label for="parent_nin">Parent / Guardian NIN (11 Digits) *</label>
+                        <input type="text" id="parent_nin" name="parent_nin"
+                               value="<?php echo htmlspecialchars($_POST['parent_nin'] ?? ''); ?>"
+                               placeholder="Enter 11-digit National Identification Number"
+                               pattern="[0-9]{11}" maxlength="11" inputmode="numeric" required>
+                        <small style="color:#660033; font-weight:600;">Mandatory — 11-digit National Identification Number (NIN).</small>
+                    </div>
+
                     <div class="form-group">
                         <label for="parent_title">Title</label>
                         <select id="parent_title" name="parent_title">
@@ -935,7 +1015,7 @@ if (empty($classes)) {
                     </div>
 
                     <div class="form-group">
-                        <label for="parent_name">Parent / Guardian Full Name *</label>
+                        <label for="parent_name">Primary Parent / Guardian Full Name *</label>
                         <input type="text" id="parent_name" name="parent_name"
                                value="<?php echo htmlspecialchars($_POST['parent_name'] ?? ''); ?>"
                                placeholder="Enter parent or guardian's full name" required>
@@ -951,14 +1031,7 @@ if (empty($classes)) {
                     </div>
 
                     <div class="form-group">
-                        <label for="parent_occupation">Occupation / Profession</label>
-                        <input type="text" id="parent_occupation" name="parent_occupation"
-                               value="<?php echo htmlspecialchars($_POST['parent_occupation'] ?? ''); ?>"
-                               placeholder="e.g. Medical Doctor, Civil Servant, Business">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="parent_email">Email Address *</label>
+                        <label for="parent_email">Primary Email Address *</label>
                         <input type="email" id="parent_email" name="parent_email"
                                value="<?php echo htmlspecialchars($_POST['parent_email'] ?? ''); ?>"
                                placeholder="parent@example.com" required>
@@ -972,25 +1045,147 @@ if (empty($classes)) {
                         <small>Nigerian mobile number (e.g., 08012345678) or international with +country code</small>
                     </div>
 
-                    <div class="form-group full-width">
-                        <label for="address">Residential Home Address *</label>
-                        <textarea id="address" name="address" rows="2"
-                                  placeholder="Enter complete street address" required><?php echo htmlspecialchars($_POST['address'] ?? ''); ?></textarea>
+                    <div class="form-group">
+                        <label for="parent_occupation">Occupation / Profession</label>
+                        <input type="text" id="parent_occupation" name="parent_occupation"
+                               value="<?php echo htmlspecialchars($_POST['parent_occupation'] ?? ''); ?>"
+                               placeholder="e.g. Medical Doctor, Civil Servant, Business">
+                    </div>
+                </div>
+
+                <!-- Father's Details -->
+                <h4 style="margin:18px 0 10px; color:#001440; font-size:0.95rem; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">Father's Details</h4>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="father_name">Father's Name</label>
+                        <input type="text" id="father_name" name="father_name" value="<?php echo htmlspecialchars($_POST['father_name'] ?? ''); ?>" placeholder="Father's full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="father_occupation">Father's Occupation</label>
+                        <input type="text" id="father_occupation" name="father_occupation" value="<?php echo htmlspecialchars($_POST['father_occupation'] ?? ''); ?>" placeholder="Occupation">
+                    </div>
+                    <div class="form-group">
+                        <label for="father_workplace">Father's Place of Work</label>
+                        <input type="text" id="father_workplace" name="father_workplace" value="<?php echo htmlspecialchars($_POST['father_workplace'] ?? ''); ?>" placeholder="Company / Organization">
+                    </div>
+                    <div class="form-group">
+                        <label for="father_phone">Father's Phone Number</label>
+                        <input type="tel" id="father_phone" name="father_phone" value="<?php echo htmlspecialchars($_POST['father_phone'] ?? ''); ?>" placeholder="080...">
+                    </div>
+                    <div class="form-group">
+                        <label for="father_email">Father's Email Address</label>
+                        <input type="email" id="father_email" name="father_email" value="<?php echo htmlspecialchars($_POST['father_email'] ?? ''); ?>" placeholder="father@example.com">
+                    </div>
+                </div>
+
+                <!-- Mother's Details -->
+                <h4 style="margin:18px 0 10px; color:#001440; font-size:0.95rem; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">Mother's Details</h4>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="mother_name">Mother's Name</label>
+                        <input type="text" id="mother_name" name="mother_name" value="<?php echo htmlspecialchars($_POST['mother_name'] ?? ''); ?>" placeholder="Mother's full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="mother_occupation">Mother's Occupation</label>
+                        <input type="text" id="mother_occupation" name="mother_occupation" value="<?php echo htmlspecialchars($_POST['mother_occupation'] ?? ''); ?>" placeholder="Occupation">
+                    </div>
+                    <div class="form-group">
+                        <label for="mother_workplace">Mother's Place of Work</label>
+                        <input type="text" id="mother_workplace" name="mother_workplace" value="<?php echo htmlspecialchars($_POST['mother_workplace'] ?? ''); ?>" placeholder="Company / Organization">
+                    </div>
+                    <div class="form-group">
+                        <label for="mother_phone">Mother's Phone Number</label>
+                        <input type="tel" id="mother_phone" name="mother_phone" value="<?php echo htmlspecialchars($_POST['mother_phone'] ?? ''); ?>" placeholder="080...">
+                    </div>
+                    <div class="form-group">
+                        <label for="mother_email">Mother's Email Address</label>
+                        <input type="email" id="mother_email" name="mother_email" value="<?php echo htmlspecialchars($_POST['mother_email'] ?? ''); ?>" placeholder="mother@example.com">
+                    </div>
+                </div>
+
+                <!-- Guardian's Details (If Different) -->
+                <h4 style="margin:18px 0 10px; color:#001440; font-size:0.95rem; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">Guardian's Details (If Different)</h4>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="guardian_name">Guardian's Name</label>
+                        <input type="text" id="guardian_name" name="guardian_name" value="<?php echo htmlspecialchars($_POST['guardian_name'] ?? ''); ?>" placeholder="Guardian's full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="guardian_relationship">Relationship</label>
+                        <input type="text" id="guardian_relationship" name="guardian_relationship" value="<?php echo htmlspecialchars($_POST['guardian_relationship'] ?? ''); ?>" placeholder="e.g. Aunt, Uncle, Grandparent">
+                    </div>
+                    <div class="form-group">
+                        <label for="guardian_phone">Guardian's Phone Number</label>
+                        <input type="tel" id="guardian_phone" name="guardian_phone" value="<?php echo htmlspecialchars($_POST['guardian_phone'] ?? ''); ?>" placeholder="080...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: PREVIOUS SCHOOL, HEALTH INFORMATION & EMERGENCY CONTACT -->
+            <div class="form-section">
+                <h3><i class="fas fa-heartbeat"></i> 3. Previous School, Health Information &amp; Emergency Contact</h3>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="previous_school">Name of Previous School (if any)</label>
+                        <input type="text" id="previous_school" name="previous_school"
+                               value="<?php echo htmlspecialchars($_POST['previous_school'] ?? ''); ?>"
+                               placeholder="Name of previous school (if applicable)">
                     </div>
 
-                    <div class="form-group full-width">
-                        <?php location_fields($_POST, 'Enugu'); ?>
+                    <div class="form-group">
+                        <label for="last_class_attended">Last Class Attended</label>
+                        <input type="text" id="last_class_attended" name="last_class_attended"
+                               value="<?php echo htmlspecialchars($_POST['last_class_attended'] ?? ''); ?>"
+                               placeholder="e.g. Pre-Nursery, Nursery 1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="has_medical_condition">Does the child have any medical condition?</label>
+                        <select id="has_medical_condition" name="has_medical_condition">
+                            <option value="no" <?php echo (($_POST['has_medical_condition'] ?? 'no') === 'no') ? 'selected' : ''; ?>>No</option>
+                            <option value="yes" <?php echo (($_POST['has_medical_condition'] ?? '') === 'yes') ? 'selected' : ''; ?>>Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medical_conditions">If Yes, please specify medical condition</label>
+                        <input type="text" id="medical_conditions" name="medical_conditions"
+                               value="<?php echo htmlspecialchars($_POST['medical_conditions'] ?? ''); ?>"
+                               placeholder="Specify any medical condition (optional)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="has_allergies">Does the child have any allergies?</label>
+                        <select id="has_allergies" name="has_allergies">
+                            <option value="no" <?php echo (($_POST['has_allergies'] ?? 'no') === 'no') ? 'selected' : ''; ?>>No</option>
+                            <option value="yes" <?php echo (($_POST['has_allergies'] ?? '') === 'yes') ? 'selected' : ''; ?>>Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="allergies_details">If Yes, please state allergies</label>
+                        <input type="text" id="allergies_details" name="allergies_details"
+                               value="<?php echo htmlspecialchars($_POST['allergies_details'] ?? ''); ?>"
+                               placeholder="State food, drug, or environmental allergies (optional)">
                     </div>
 
                     <div class="form-group">
                         <label for="emergency_name">Emergency Contact Name</label>
                         <input type="text" id="emergency_name" name="emergency_name"
                                value="<?php echo htmlspecialchars($_POST['emergency_name'] ?? ''); ?>"
-                               placeholder="Alternative person to reach in an emergency">
+                               placeholder="Full name of emergency contact">
                     </div>
 
                     <div class="form-group">
-                        <label for="emergency_phone">Emergency Contact Phone &amp; Relationship</label>
+                        <label for="emergency_relationship">Emergency Contact Relationship</label>
+                        <input type="text" id="emergency_relationship" name="emergency_relationship"
+                               value="<?php echo htmlspecialchars($_POST['emergency_relationship'] ?? ''); ?>"
+                               placeholder="e.g. Uncle, Family Doctor, Neighbour">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emergency_phone">Emergency Contact Phone Number</label>
                         <input type="tel" id="emergency_phone" name="emergency_phone"
                                value="<?php echo htmlspecialchars($_POST['emergency_phone'] ?? ''); ?>"
                                placeholder="e.g. 08031234567">
@@ -998,23 +1193,40 @@ if (empty($classes)) {
                 </div>
             </div>
 
-            <!-- SECTION 3: SEQUENTIAL REQUIRED DOCUMENTS DROPDOWN UPLOADER -->
+            <!-- SECTION 4: DOCUMENTS & OPTIONAL PHOTOGRAPHS -->
             <div class="form-section">
-                <h3><i class="fas fa-file-upload"></i> 3. Required Documents (Select &amp; Upload One After Another)</h3>
+                <h3><i class="fas fa-file-upload"></i> 4. Documents Submitted &amp; Optional Photographs (Student &amp; Parent)</h3>
                 <?php renderSequentialDocumentsUploader(); ?>
             </div>
 
-            <!-- SECTION 4: ONLINE PAYMENT & RECEIPT GENERATION -->
+            <!-- SECTION 5: ONLINE PAYMENT & RECEIPT GENERATION -->
             <div class="form-section">
-                <h3><i class="fas fa-credit-card"></i> 4. Online Fee Payment &amp; Instant Receipt</h3>
+                <h3><i class="fas fa-credit-card"></i> 5. Online Fee Payment &amp; Instant Receipt</h3>
                 <?php renderOnlinePaymentSection(); ?>
             </div>
 
-            <div class="form-group">
-                <label class="checkbox-label">
-                    <input type="checkbox" name="terms" id="terms" required>
-                    <span>I confirm that the information provided is accurate and I agree to the admission terms of St. Benedict's Early Years British Academy.</span>
-                </label>
+            <!-- PARENT / GUARDIAN'S DECLARATION -->
+            <div class="form-section" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:18px 20px;">
+                <h3 style="margin-top:0;"><i class="fas fa-file-signature"></i> Parent / Guardian's Declaration</h3>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="terms" id="terms" required>
+                        <span>I hereby certify that the information provided in this application form is true and correct to the best of my knowledge. I agree to abide by the rules and regulations of St. Benedict's Early Years British Academy.</span>
+                    </label>
+                </div>
+                <div class="form-grid" style="margin-top:12px;">
+                    <div class="form-group">
+                        <label for="declaration_name">Parent / Guardian's Name *</label>
+                        <input type="text" id="declaration_name" name="declaration_name"
+                               value="<?php echo htmlspecialchars($_POST['declaration_name'] ?? ''); ?>"
+                               placeholder="Type your full name as digital signature" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="declaration_date">Date</label>
+                        <input type="date" id="declaration_date" name="declaration_date"
+                               value="<?php echo htmlspecialchars($_POST['declaration_date'] ?? date('Y-m-d')); ?>">
+                    </div>
+                </div>
             </div>
 
             <?php if (function_exists('turnstile_widget')) echo turnstile_widget('light', 'admissions'); ?>
@@ -1040,24 +1252,20 @@ document.addEventListener('DOMContentLoaded', function() {
     if (form) {
         form.addEventListener('submit', function(e) {
             const birthInput = document.getElementById('doc_input_birth_certificate');
-            const photoInput = document.getElementById('doc_input_passport_photo');
+            const ninInput = document.getElementById('parent_nin');
+
+            if (ninInput && !/^\d{11}$/.test((ninInput.value || '').replace(/\D+/g, ''))) {
+                e.preventDefault();
+                alert('Parent / Guardian NIN is mandatory and must be exactly 11 digits.');
+                ninInput.focus();
+                return;
+            }
 
             if (!birthInput || !birthInput.files || !birthInput.files[0]) {
                 e.preventDefault();
                 alert('Please select "Birth Certificate (Required)" from the Required Documents dropdown and upload the file.');
                 if (dropdown) {
                     dropdown.value = 'birth_certificate';
-                    dropdown.dispatchEvent(new Event('change'));
-                    dropdown.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-                return;
-            }
-
-            if (!photoInput || !photoInput.files || !photoInput.files[0]) {
-                e.preventDefault();
-                alert('Please select "Child\'s Passport Photograph (Required)" from the Required Documents dropdown and upload the file.');
-                if (dropdown) {
-                    dropdown.value = 'passport_photo';
                     dropdown.dispatchEvent(new Event('change'));
                     dropdown.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
