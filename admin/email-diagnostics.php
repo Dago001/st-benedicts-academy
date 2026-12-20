@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'first_name'     => $_SESSION['user_name'] ?? 'Staff Member',
                 'last_name'      => '',
                 'email'          => $targetEmail,
-                'official_email' => 'staff.test@stbenedictsacademy.com.ng',
+                'official_email' => 'staff.test@stbenedictsacademy.com',
                 'username'       => 'test.user',
                 'role'           => 'teacher'
             ];
@@ -90,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($action === 'backfill_student_emails') {
         $count = SystemSchema::backfillStudentOfficialEmails($db->getConnection());
-        flash_redirect("Provisioned/refreshed official emails (@stbenedictsacademy.com.ng) for {$count} student(s) successfully!", 'success', 'email-diagnostics');
+        flash_redirect("Provisioned/refreshed official emails (@stbenedictsacademy.com) for {$count} student(s) successfully!", 'success', 'email-diagnostics');
     }
 
     if ($action === 'dispatch_student_credentials') {
@@ -117,7 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // Stats
 $schoolEmail = Mailer::getSchoolEmail();
 $totalStudents = (int)$db->getRow("SELECT COUNT(*) c FROM students")['c'];
-$studentsWithOfficialEmail = (int)$db->getRow("SELECT COUNT(*) c FROM students WHERE official_email LIKE '%@stbenedictsacademy.com.ng'")['c'];
+$studentsWithOfficialEmail = (int)$db->getRow("SELECT COUNT(*) c FROM students WHERE official_email LIKE '%@stbenedictsacademy.com'")['c'];
 $studentsList = $db->getRows(
     "SELECT s.id, s.admission_number, s.official_email, c.class_name,
             u.first_name, u.last_name, u.email AS user_email, u.username
@@ -143,7 +143,7 @@ render_alert($message, $messageType);
                 <div>
                     <div style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase;">Official School Sender</div>
                     <div style="font-size: 16px; font-weight: 700; color: #001440; margin-top: 6px; word-break: break-all;">
-                        <?php echo e($schoolEmail ?: 'mail@stbenedictsacademy.com.ng'); ?>
+                        <?php echo e($schoolEmail ?: 'mail@stbenedictsacademy.com'); ?>
                     </div>
                     <div style="font-size: 12px; color: #16a34a; margin-top: 4px;">
                         <i class="fas fa-check-circle"></i> Active & SPF Aligned
@@ -180,7 +180,7 @@ render_alert($message, $messageType);
                         <?php echo $studentsWithOfficialEmail; ?> / <?php echo $totalStudents; ?>
                     </div>
                     <div style="font-size: 12px; color: #64748b; margin-top: 4px;">
-                        @stbenedictsacademy.com.ng
+                        @stbenedictsacademy.com
                     </div>
                 </div>
                 <div style="background: #fef3c7; color: #d97706; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px;">
@@ -243,7 +243,7 @@ render_alert($message, $messageType);
     <div class="card" style="border-radius: 10px; border: 1px solid #e2e8f0;">
         <div class="card-header" style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
             <h3 style="margin: 0; font-size: 17px; color: #001440;">
-                <i class="fas fa-user-graduate" style="margin-right: 8px; color: #001440;"></i> Student Official School Emails (@stbenedictsacademy.com.ng)
+                <i class="fas fa-user-graduate" style="margin-right: 8px; color: #001440;"></i> Student Official School Emails (@stbenedictsacademy.com)
             </h3>
             <form method="POST" style="margin: 0;">
                 <?php echo csrf_field(); ?>

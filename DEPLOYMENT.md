@@ -26,9 +26,9 @@ Password resets and confirmations are sent through `includes/mailer.php`. Withou
 define('SMTP_HOST', 'smtp.yourprovider.com');
 define('SMTP_PORT', 587);
 define('SMTP_SECURE', 'tls');            // 'tls' (587), 'ssl' (465) or '' (none)
-define('SMTP_USER', 'noreply@stbenedictsacademy.com.ng');
+define('SMTP_USER', 'noreply@stbenedictsacademy.com');
 define('SMTP_PASS', '...');
-define('MAIL_FROM', 'noreply@stbenedictsacademy.com.ng');
+define('MAIL_FROM', 'noreply@stbenedictsacademy.com');
 ```
 Add SPF and DKIM records for the sending domain at your DNS host (your mail provider shows the exact values) so messages reach inboxes.
 
@@ -49,7 +49,7 @@ Point an uptime monitor (UptimeRobot, Better Stack) at `https://your-domain/heal
 * Sign-in is throttled per account (5 failures = 15-minute lock) and per IP address (20 failures / 15 minutes).
 * A Content-Security-Policy is sent on every page; all scripts/fonts/styles are self-hosted in `assets/vendor/`.
 
-## Upgrading the live site (stbenedictsacademy.com.ng)
+## Upgrading the live site (stbenedictsacademy.com)
 1. **Back up first**: export the database (phpMyAdmin or `mysqldump`) and download the whole `uploads/` folder. The new version stops tracking uploaded files in git, so a `git pull` on the server can remove tracked files from `uploads/` - restoring your backup afterwards puts them back.
 2. Put the new code on the server (git pull of this branch, or upload the files). Keep the existing `uploads/` contents.
 3. Create `config/local.php` from `config/local.php.example` with the live database details.

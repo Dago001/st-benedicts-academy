@@ -141,7 +141,7 @@ if (!function_exists('sendEmail')) {
 if (!function_exists('generate_student_official_email')) {
     /**
      * Generates a clean, functional school official email address for students.
-     * Format: <sanitized_admission_number>@stbenedictsacademy.com.ng
+     * Format: <sanitized_admission_number>@stbenedictsacademy.com
      */
     function generate_student_official_email($admissionNumber, $firstName = '', $lastName = '') {
         $adm = trim((string)$admissionNumber);
@@ -150,7 +150,7 @@ if (!function_exists('generate_student_official_email')) {
             $namePart = strtolower(preg_replace('/[^a-z0-9]/i', '', $firstName . '.' . $lastName));
             $clean = ($namePart ?: 'student') . mt_rand(100, 999);
         }
-        return $clean . '@stbenedictsacademy.com.ng';
+        return $clean . '@stbenedictsacademy.com';
     }
 }
 

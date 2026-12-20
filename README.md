@@ -2,7 +2,7 @@
 
 School website and management portal for a nursery/primary school in Enugu, Nigeria. Plain PHP 8 + MySQL/MariaDB, no framework and no Composer, so it runs on ordinary cPanel hosting.
 
-Live site: https://stbenedictsacademy.com.ng
+Live site: https://stbenedictsacademy.com
 
 ## Features
 

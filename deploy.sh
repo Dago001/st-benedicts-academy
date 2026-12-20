@@ -1,7 +1,15 @@
 #!/bin/bash
 set -e
 
-DEPLOYPATH="/home/stbenedi/public_html"
+# Auto-detect cPanel public_html path (supports any hosting username; override via DEPLOYPATH=...)
+if [ -z "${DEPLOYPATH:-}" ]; then
+    if [ -n "${HOME:-}" ] && [ -d "$HOME/public_html" ]; then
+        DEPLOYPATH="$HOME/public_html"
+    else
+        DEPLOYPATH="/home/stbenedi/public_html"
+    fi
+fi
+echo "Deploying to: $DEPLOYPATH"
 mkdir -p "$DEPLOYPATH" "$DEPLOYPATH/uploads" "$DEPLOYPATH/storage/applications" "$DEPLOYPATH/logs"
 
 # Ensure target root directory is accessible immediately

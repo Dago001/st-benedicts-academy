@@ -205,7 +205,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Handle parent linkage
             $parentId = null;
             $parentFullName = $fatherName ?: ($motherName ?: ($prefill['parent_name'] ?? ''));
-            $parentEmail = $email ?: ('parent.' . $username . '@stbenedictsacademy.com.ng');
+            $parentEmail = $email ?: ('parent.' . $username . '@stbenedictsacademy.com');
             $pUserId = null;
             if ($parentFullName !== '') {
                 $pUser = $db->getRow("SELECT id FROM users WHERE email = ? AND role = 'parent'", [$parentEmail]);

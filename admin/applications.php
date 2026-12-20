@@ -311,7 +311,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                      VALUES (?, ?, ?, ?, ?, 'student', 1)",
                     [
                         $stuUsername,
-                        'stu_' . bin2hex(random_bytes(4)) . '@stbenedictsacademy.com.ng',
+                        'stu_' . bin2hex(random_bytes(4)) . '@stbenedictsacademy.com',
                         Security::hashPassword(generateRandomString(12)),
                         $norm['child_first_name'],
                         $norm['child_last_name']

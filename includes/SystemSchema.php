@@ -52,7 +52,7 @@ class SystemSchema
 
             // Sync public contact/support email, official school address, school motto, and founding year in site_content
             try {
-                $db->exec("UPDATE site_content SET content_value = 'support@stbenedictsacademy.com.ng' WHERE content_key = 'school.email'");
+                $db->exec("UPDATE site_content SET content_value = 'support@stbenedictsacademy.com' WHERE content_key = 'school.email'");
                 $db->exec("UPDATE site_content SET content_value = 'Plot 560 A A Ngbowo street New G.R.A TRANS- EKULU, Enugu.' WHERE content_key = 'school.address' AND content_value LIKE '%560%' AND content_value NOT LIKE '%Ngbowo%'");
                 $db->exec("UPDATE site_content SET content_value = 'Christo Duce, Simul Crescimus' WHERE content_key = 'school.motto' AND (content_value LIKE '%Una Sapientia%' OR content_value LIKE '%Christo Dulce%')");
                 $db->exec("UPDATE site_content SET content_value = '2024' WHERE content_key IN ('school.founded_year', 'about.stat1_value') AND content_value = '2010'");
@@ -193,7 +193,7 @@ class SystemSchema
                 ApplicationHelper::ensureSchema();
             }
 
-            // 9. Backfill Student Official School Emails (@stbenedictsacademy.com.ng)
+            // 9. Backfill Student Official School Emails (@stbenedictsacademy.com)
             self::backfillStudentOfficialEmails($db);
 
         } catch (Throwable $e) {
@@ -202,7 +202,7 @@ class SystemSchema
     }
 
     /**
-     * Ensures all students have a valid official email in the domain @stbenedictsacademy.com.ng
+     * Ensures all students have a valid official email in the domain @stbenedictsacademy.com
      */
     public static function backfillStudentOfficialEmails(PDO $db): int
     {
@@ -221,7 +221,7 @@ class SystemSchema
                 if ($clean === '') {
                     $clean = strtolower(preg_replace('/[^a-z0-9]/i', '', ($st['first_name'] ?? '') . '.' . ($st['last_name'] ?? ''))) . $st['id'];
                 }
-                $officialEmail = $clean . '@stbenedictsacademy.com.ng';
+                $officialEmail = $clean . '@stbenedictsacademy.com';
 
                 $uStmt = $db->prepare("UPDATE students SET official_email = ? WHERE id = ?");
                 $uStmt->execute([$officialEmail, $st['id']]);

@@ -1,8 +1,8 @@
 <?php
 // includes/mailer.php - Robust Mailer & Minimal SMTP client (STARTTLS / implicit TLS, AUTH LOGIN/PLAIN) with mail() fallback.
 // Configure in config/local.php:
-//   define('SMTP_HOST', 'mail.stbenedictsacademy.com.ng'); define('SMTP_PORT', 465); define('SMTP_SECURE', 'ssl');
-//   define('SMTP_USER', 'mail@stbenedictsacademy.com.ng'); define('SMTP_PASS', '...'); define('MAIL_FROM', 'mail@stbenedictsacademy.com.ng');
+//   define('SMTP_HOST', 'mail.stbenedictsacademy.com'); define('SMTP_PORT', 465); define('SMTP_SECURE', 'ssl');
+//   define('SMTP_USER', 'mail@stbenedictsacademy.com'); define('SMTP_PASS', '...'); define('MAIL_FROM', 'mail@stbenedictsacademy.com');
 
 class Mailer {
     private $sock;
@@ -21,7 +21,7 @@ class Mailer {
         if (defined('SCHOOL_EMAIL') && SCHOOL_EMAIL !== '') {
             return SCHOOL_EMAIL;
         }
-        return 'mail@stbenedictsacademy.com.ng';
+        return 'mail@stbenedictsacademy.com';
     }
 
     /**
@@ -51,7 +51,7 @@ class Mailer {
     public function buildMessage($to, $subject, $html, $from) {
         $text = trim(html_entity_decode(strip_tags(preg_replace('/<br\s*\/?>|<\/p>/i', "\n", $html)), ENT_QUOTES, 'UTF-8'));
         $b = 'b' . bin2hex(random_bytes(8));
-        $domain = substr(strrchr($from, '@') ?: '@stbenedictsacademy.com.ng', 1);
+        $domain = substr(strrchr($from, '@') ?: '@stbenedictsacademy.com', 1);
         $schoolName = defined('SCHOOL_NAME') ? SCHOOL_NAME : "St. Benedict's Early Years British Academy";
         $h = [
             'Date: ' . date('r'),
@@ -81,7 +81,7 @@ class Mailer {
      */
     private function viaMail($to, $subject, $html, $from) {
         $schoolName = defined('SCHOOL_NAME') ? SCHOOL_NAME : "St. Benedict's Early Years British Academy";
-        $domain = substr(strrchr($from, '@') ?: '@stbenedictsacademy.com.ng', 1);
+        $domain = substr(strrchr($from, '@') ?: '@stbenedictsacademy.com', 1);
         $messageId = '<' . time() . '.' . bin2hex(random_bytes(8)) . '@' . $domain . '>';
 
         $headers = [
@@ -176,7 +176,7 @@ class Mailer {
         $schoolAddress = defined('SCHOOL_ADDRESS') ? SCHOOL_ADDRESS : 'Plot 560 A A Ngbowo street New G.R.A TRANS- EKULU, Enugu.';
         $schoolPhone = defined('SCHOOL_PHONE') ? SCHOOL_PHONE : '09044472688';
         $schoolEmail = self::getSchoolEmail();
-        $siteUrl = defined('BASE_URL') ? BASE_URL : 'https://stbenedictsacademy.com.ng';
+        $siteUrl = defined('BASE_URL') ? BASE_URL : 'https://stbenedictsacademy.com';
         $logoUrl = $siteUrl . '/assets/images/logo.png';
         $year = date('Y');
 

@@ -219,22 +219,22 @@ echo "\n=== 8. EMAIL SYSTEM, OFFICIAL STUDENT EMAILS & ONE-TIME PASSWORDS ===\n"
 require_once __DIR__ . '/../includes/mailer.php';
 require_once __DIR__ . '/../includes/helpers.php';
 
-test('Mailer::getSchoolEmail() is mail@stbenedictsacademy.com.ng', Mailer::getSchoolEmail() === 'mail@stbenedictsacademy.com.ng');
-test('config.php defines SCHOOL_EMAIL as support@stbenedictsacademy.com.ng', defined('SCHOOL_EMAIL') && SCHOOL_EMAIL === 'support@stbenedictsacademy.com.ng');
-test('config.php defines MAIL_FROM as mail@stbenedictsacademy.com.ng', defined('MAIL_FROM') && MAIL_FROM === 'mail@stbenedictsacademy.com.ng');
+test('Mailer::getSchoolEmail() is mail@stbenedictsacademy.com', Mailer::getSchoolEmail() === 'mail@stbenedictsacademy.com');
+test('config.php defines SCHOOL_EMAIL as support@stbenedictsacademy.com', defined('SCHOOL_EMAIL') && SCHOOL_EMAIL === 'support@stbenedictsacademy.com');
+test('config.php defines MAIL_FROM as mail@stbenedictsacademy.com', defined('MAIL_FROM') && MAIL_FROM === 'mail@stbenedictsacademy.com');
 
 // Student official email generation
 $email1 = generate_student_official_email('STB/2026/001', 'David', 'Okeke');
-test('generate_student_official_email produces stb2026001@stbenedictsacademy.com.ng', $email1 === 'stb2026001@stbenedictsacademy.com.ng');
+test('generate_student_official_email produces stb2026001@stbenedictsacademy.com', $email1 === 'stb2026001@stbenedictsacademy.com');
 $email2 = generate_student_official_email('SBA-ADM-452', 'Mary', 'Eze');
-test('generate_student_official_email cleans hyphens and lowercase', $email2 === 'sbaadm452@stbenedictsacademy.com.ng');
+test('generate_student_official_email cleans hyphens and lowercase', $email2 === 'sbaadm452@stbenedictsacademy.com');
 
 // Email template mobile formatting
-$sampleTemplate = Mailer::formatTemplate('Results Published', '<p>Test content</p>', 'https://stbenedictsacademy.com.ng/login', 'Sign In');
+$sampleTemplate = Mailer::formatTemplate('Results Published', '<p>Test content</p>', 'https://stbenedictsacademy.com/login', 'Sign In');
 test('Mailer::formatTemplate produces responsive mobile email', strpos($sampleTemplate, '<meta name="viewport" content="width=device-width, initial-scale=1.0">') !== false);
 test('Mailer::formatTemplate contains school logo URL', strpos($sampleTemplate, 'assets/images/logo.png') !== false);
 test('Mailer::formatTemplate contains primary school color #001440', strpos($sampleTemplate, '#001440') !== false);
-test('Mailer::formatTemplate contains school email mail@stbenedictsacademy.com.ng', strpos($sampleTemplate, 'mail@stbenedictsacademy.com.ng') !== false);
+test('Mailer::formatTemplate contains school email mail@stbenedictsacademy.com', strpos($sampleTemplate, 'mail@stbenedictsacademy.com') !== false);
 test('Mailer::formatTemplate includes call-to-action button', strpos($sampleTemplate, 'Sign In') !== false);
 
 // Welcome email builder with one-time password
@@ -246,7 +246,7 @@ test('notify_approved_results exists and is callable', function_exists('notify_a
 test('admin/email-diagnostics.php exists', file_exists(__DIR__ . '/../admin/email-diagnostics.php'));
 $emailDiagContent = file_get_contents(__DIR__ . '/../admin/email-diagnostics.php');
 test('admin/email-diagnostics.php supports send_test_email action', strpos($emailDiagContent, "'send_test_email'") !== false);
-test('admin/email-diagnostics.php displays mail@stbenedictsacademy.com.ng', strpos($emailDiagContent, 'mail@stbenedictsacademy.com.ng') !== false);
+test('admin/email-diagnostics.php displays mail@stbenedictsacademy.com', strpos($emailDiagContent, 'mail@stbenedictsacademy.com') !== false);
 
 test('valid_username accepts email addresses with @ symbol', valid_username('admin@stbenedicts.edu.ng') && valid_username('teacher.one@school.com'));
 test('admin/teachers.php supports automated One-Time Password and email login', strpos(file_get_contents(__DIR__ . '/../admin/teachers.php'), 'One-Time Password (OTP)') !== false);
@@ -308,7 +308,7 @@ test('index.php mvg-container uses min-height: 0 to eliminate 300px blank void',
 test('polish.css contains compact mvg-slideshow rules', strpos($polishCss, 'body .mvg-container') !== false && strpos($polishCss, 'min-height: 0 !important') !== false);
 test('includes/footer.php has centered footer-bottom copyright and privacy notice', strpos($footerContent, '<div class="footer-bottom" style="text-align: center;">') !== false);
 test('polish.css enforces text-align center on .footer-bottom for mobile', strpos($polishCss, 'body .footer-bottom, body .footer-bottom p') !== false && strpos($polishCss, 'text-align: center !important') !== false);
-test('cms_default school.email returns support@stbenedictsacademy.com.ng', cms_default('school.email') === 'support@stbenedictsacademy.com.ng');
+test('cms_default school.email returns support@stbenedictsacademy.com', cms_default('school.email') === 'support@stbenedictsacademy.com');
 test('index.php pillars-grid has 1fr column layout on mobile', strpos($indexContent, '.pillars-grid {') !== false && strpos($indexContent, 'grid-template-columns: 1fr !important;') !== false);
 $mobileCss = file_get_contents(__DIR__ . '/../assets/css/mobile.css');
 test('mobile.css enforces 1fr for pillars-grid on <= 767px', strpos($mobileCss, 'body .core-pillars-section .pillars-grid') !== false && strpos($mobileCss, 'grid-template-columns: 1fr !important;') !== false);
