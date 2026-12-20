@@ -382,10 +382,10 @@ body.in-portal .kpi-card:hover {
 body.in-portal .stat-card .stat-icon,
 body.in-portal .stat-box .stat-icon,
 body.in-portal .kpi-icon {
-    width: 44px !important;
-    height: 44px !important;
-    border-radius: var(--radius-md) !important;
-    font-size: 1.05rem !important;
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 7px !important;
+    font-size: 0.78rem !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -508,15 +508,15 @@ body.in-portal .erp-quick-tile:hover {
 }
 
 body.in-portal .erp-quick-tile i {
-    width: 34px;
-    height: 34px;
-    border-radius: var(--radius-sm);
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
     background: rgba(0, 20, 64, 0.08);
     color: var(--brand-navy);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.9rem;
+    font-size: 0.72rem;
     flex-shrink: 0;
 }
 
