@@ -196,6 +196,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 // Dual-write into applications table for unified synchronization
                 try {
+                    $pParts = preg_split('/\s+/', trim($parentName), 2);
+                    $pFirst = $pParts[0] ?? $parentName;
+                    $pLast  = $pParts[1] ?? $pFirst;
                     $db->insert(
                         "INSERT INTO applications (
                             application_number, child_first_name, child_middle_name, child_last_name, child_dob, child_gender,
@@ -216,7 +219,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             $appNumber, $firstName, $middleName ?: null, $lastName, $dob, $gender,
                             $class, $academicSession, $entryTerm, $nationality, $religion ?: null, $motherTongue ?: null,
                             $bloodGroup ?: null, $genotype ?: null, $hasMedicalCond, $medicalConditions ?: null, $hasAllergies, $allergiesDetails ?: null,
-                            $parentTitle ?: null, $firstName, $lastName, $parentRelationship, $parentNin,
+                            $parentTitle ?: null, $pFirst, $pLast, $parentRelationship, $parentNin,
                             $parentEmail, $parentPhone, $parentOccupation ?: null,
                             $fatherName ?: null, $fatherOccupation ?: null, $fatherWorkplace ?: null, $fatherPhone ?: null, $fatherEmail ?: null,
                             $motherName ?: null, $motherOccupation ?: null, $motherWorkplace ?: null, $motherPhone ?: null, $motherEmail ?: null,
@@ -746,10 +749,10 @@ if (empty($classes)) {
                 <h3>Admission Requirements</h3>
                 <ul>
                     <li>Birth certificate (original &amp; copy) - <strong>Required</strong></li>
-                    <li>Recent passport photograph - <strong>Required</strong></li>
-                    <li>Immunization / health records - <strong>Recommended</strong></li>
-                    <li>Previous school report (if applicable)</li>
-                    <li>Parent / Guardian Valid ID Card</li>
+                    <li>Parent / Guardian 11-digit NIN - <strong>Required</strong></li>
+                    <li>Student &amp; Parent passport photographs - <strong>Optional</strong></li>
+                    <li>Immunization card (for Day Care &amp; Nursery pupils)</li>
+                    <li>Previous school report &amp; Transfer letter (where applicable)</li>
                     <li>Admission form fee (&#8358;<?php echo number_format(ApplicationHelper::APPLICATION_FEE, 0); ?>)</li>
                 </ul>
             </div>
@@ -866,31 +869,24 @@ if (empty($classes)) {
 
                 <div class="form-grid">
                     <div class="form-group">
-                        <label for="first_name">Child's First Name *</label>
-                        <input type="text" id="first_name" name="first_name"
-                               value="<?php echo htmlspecialchars($_POST['first_name'] ?? ''); ?>"
-                               placeholder="Enter child's first name" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="middle_name">Child's Middle Name</label>
-                        <input type="text" id="middle_name" name="middle_name"
-                               value="<?php echo htmlspecialchars($_POST['middle_name'] ?? ''); ?>"
-                               placeholder="Enter child's middle name (optional)">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="last_name">Child's Surname / Last Name *</label>
+                        <label for="last_name">Surname *</label>
                         <input type="text" id="last_name" name="last_name"
                                value="<?php echo htmlspecialchars($_POST['last_name'] ?? ''); ?>"
                                placeholder="Enter child's surname" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="dob">Date of Birth *</label>
-                        <input type="date" id="dob" name="dob"
-                               value="<?php echo htmlspecialchars($_POST['dob'] ?? ''); ?>"
-                               required>
+                        <label for="first_name">First Name *</label>
+                        <input type="text" id="first_name" name="first_name"
+                               value="<?php echo htmlspecialchars($_POST['first_name'] ?? ''); ?>"
+                               placeholder="Enter child's first name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="middle_name">Middle Name</label>
+                        <input type="text" id="middle_name" name="middle_name"
+                               value="<?php echo htmlspecialchars($_POST['middle_name'] ?? ''); ?>"
+                               placeholder="Enter child's middle name (optional)">
                     </div>
 
                     <div class="form-group">
@@ -900,6 +896,20 @@ if (empty($classes)) {
                             <option value="male" <?php echo (($_POST['gender'] ?? '') == 'male') ? 'selected' : ''; ?>>Male</option>
                             <option value="female" <?php echo (($_POST['gender'] ?? '') == 'female') ? 'selected' : ''; ?>>Female</option>
                         </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">Date of Birth *</label>
+                        <input type="date" id="dob" name="dob"
+                               value="<?php echo htmlspecialchars($_POST['dob'] ?? ''); ?>"
+                               max="<?php echo date('Y-m-d'); ?>"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="child_age">Age</label>
+                        <input type="text" id="child_age" name="child_age"
+                               placeholder="Auto-calculated from DOB" readonly>
                     </div>
 
                     <div class="form-group">
@@ -1248,6 +1258,19 @@ document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('admissionForm');
     const submitBtn = document.getElementById('submitBtn');
     const dropdown = document.getElementById('requiredDocDropdown');
+
+    const dobInput = document.getElementById('dob');
+    const ageInput = document.getElementById('child_age');
+    function updateAge() {
+        if (!dobInput || !ageInput || !dobInput.value) { if (ageInput) ageInput.value = ''; return; }
+        const d = new Date(dobInput.value), now = new Date();
+        if (isNaN(d.getTime()) || d > now) { ageInput.value = ''; return; }
+        let y = now.getFullYear() - d.getFullYear(), m = now.getMonth() - d.getMonth();
+        if (now.getDate() < d.getDate()) m--;
+        if (m < 0) { y--; m += 12; }
+        ageInput.value = y > 0 ? y + (y === 1 ? ' yr' : ' yrs') + (m > 0 ? ', ' + m + ' mo' : '') : m + (m === 1 ? ' month' : ' months');
+    }
+    if (dobInput) { dobInput.addEventListener('change', updateAge); updateAge(); }
 
     if (form) {
         form.addEventListener('submit', function(e) {

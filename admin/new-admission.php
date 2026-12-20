@@ -261,15 +261,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
-            $motherTongue = trim((string)($_POST['mother_tongue'] ?? ''));
-            $medCondition = trim((string)($_POST['medical_conditions'] ?? ''));
-            $allergies    = trim((string)($_POST['allergies_details'] ?? ''));
-            $emergContact = trim((string)($_POST['emergency_contact'] ?? ''));
+            $motherTongue      = trim((string)($_POST['mother_tongue'] ?? ''));
+            $hasMedCond        = in_array($_POST['has_medical_condition'] ?? 'no', ['yes', 'no'], true) ? $_POST['has_medical_condition'] : 'no';
+            $medCondition      = trim((string)($_POST['medical_conditions'] ?? ''));
+            $hasAllergies      = in_array($_POST['has_allergies'] ?? 'no', ['yes', 'no'], true) ? $_POST['has_allergies'] : 'no';
+            $allergies         = trim((string)($_POST['allergies_details'] ?? ''));
+            $fatherWorkplace   = trim((string)($_POST['father_workplace'] ?? ''));
+            $fatherPhone       = trim((string)($_POST['father_phone'] ?? ''));
+            $fatherEmail       = trim((string)($_POST['father_email'] ?? ''));
+            $motherOcc         = trim((string)($_POST['mother_occupation'] ?? ''));
+            $motherWorkplace   = trim((string)($_POST['mother_workplace'] ?? ''));
+            $motherPhone       = trim((string)($_POST['mother_phone'] ?? ''));
+            $motherEmail       = trim((string)($_POST['mother_email'] ?? ''));
+            $guardianName      = trim((string)($_POST['guardian_name'] ?? ''));
+            $guardianRel       = trim((string)($_POST['guardian_relationship'] ?? ''));
+            $guardianPhone     = trim((string)($_POST['guardian_phone'] ?? ''));
+            $emergName         = trim((string)($_POST['emergency_name'] ?? ''));
+            $emergRel          = trim((string)($_POST['emergency_relationship'] ?? ''));
+            $emergPhone        = trim((string)($_POST['emergency_phone'] ?? ''));
+            $docsSubmitted     = array_values(array_filter(array_map('trim', (array)($_POST['documents_submitted'] ?? []))));
+            $declName          = trim((string)($_POST['declaration_name'] ?? ''));
+            $declDate          = valid_date($_POST['declaration_date'] ?? '') ?: date('Y-m-d');
+
             $medicalNotesCombined = implode(' | ', array_filter([
                 $motherTongue !== '' ? "Mother Tongue: {$motherTongue}" : '',
-                $medCondition !== '' ? "Medical: {$medCondition}" : '',
-                $allergies !== '' ? "Allergies: {$allergies}" : '',
-                $emergContact !== '' ? "Emergency: {$emergContact}" : '',
+                "Medical Condition: " . strtoupper($hasMedCond) . ($medCondition !== '' ? " ({$medCondition})" : ''),
+                "Allergies: " . strtoupper($hasAllergies) . ($allergies !== '' ? " ({$allergies})" : ''),
+                ($fatherWorkplace || $fatherPhone || $fatherEmail) ? "Father: " . implode(', ', array_filter([$fatherWorkplace, $fatherPhone, $fatherEmail])) : '',
+                ($motherOcc || $motherWorkplace || $motherPhone || $motherEmail) ? "Mother: " . implode(', ', array_filter([$motherOcc, $motherWorkplace, $motherPhone, $motherEmail])) : '',
+                ($guardianName || $guardianRel || $guardianPhone) ? "Guardian: " . implode(', ', array_filter([$guardianName, $guardianRel, $guardianPhone])) : '',
+                ($emergName || $emergRel || $emergPhone) ? "Emergency: " . implode(', ', array_filter([$emergName, $emergRel, $emergPhone])) : '',
+                !empty($docsSubmitted) ? "Docs: " . implode(', ', $docsSubmitted) : '',
+                $declName !== '' ? "Declaration: {$declName} ({$declDate})" : '',
             ]));
 
             // Insert Student Record with official_email
@@ -645,16 +668,16 @@ render_alert($message, $messageType);
     <form method="POST" action="" enctype="multipart/form-data">
         <?php echo csrf_field(); ?>
 
-        <!-- SECTION 1: Basic Information -->
+        <!-- SECTION 1: Class Applying For & Child's Personal Information -->
         <div class="adm-section-card">
             <div class="adm-section-header">
                 <div class="adm-section-icon"><i class="fas fa-id-card"></i></div>
-                <h3 class="adm-section-title">Basic Information</h3>
+                <h3 class="adm-section-title">1. Class Applying For &amp; Child's Personal Information</h3>
             </div>
 
             <div class="adm-grid-3">
                 <div class="adm-form-group">
-                    <label for="admission_number">Adm No *</label>
+                    <label for="admission_number">Admission No *</label>
                     <input type="text" id="admission_number" name="admission_number" class="form-control"
                            value="<?php echo e($defaultAdmNumber); ?>" required readonly>
                     <span class="adm-input-hint">Unique official student enrollment ID</span>
@@ -667,114 +690,15 @@ render_alert($message, $messageType);
                     <span class="adm-input-hint">Enquiry or portal application reference</span>
                 </div>
                 <div class="adm-form-group">
-                    <label for="pen_number">PEN No (Optional)</label>
-                    <input type="text" id="pen_number" name="pen_number" class="form-control" placeholder="Permanent Education Number">
-                    <span class="adm-input-hint">Unique national or school PEN ID</span>
+                    <label for="admission_date">Date *</label>
+                    <input type="date" id="admission_date" name="admission_date" class="form-control" required
+                           value="<?php echo date('Y-m-d'); ?>">
                 </div>
             </div>
 
             <div class="adm-grid-3">
                 <div class="adm-form-group">
-                    <label for="first_name">Candidate First Name *</label>
-                    <input type="text" id="first_name" name="first_name" class="form-control" required
-                           placeholder="First name" value="<?php echo e($prefill['first_name'] ?? ''); ?>">
-                </div>
-                <div class="adm-form-group">
-                    <label for="middle_name">Middle Name</label>
-                    <input type="text" id="middle_name" name="middle_name" class="form-control"
-                           placeholder="Middle name" value="<?php echo e($prefill['middle_name'] ?? ''); ?>">
-                </div>
-                <div class="adm-form-group">
-                    <label for="last_name">Last Name *</label>
-                    <input type="text" id="last_name" name="last_name" class="form-control" required
-                           placeholder="Last name" value="<?php echo e($prefill['last_name'] ?? ''); ?>">
-                </div>
-            </div>
-
-            <div class="adm-grid-3">
-                <div class="adm-form-group">
-                    <label for="date_of_birth">Date of Birth *</label>
-                    <input type="date" id="date_of_birth" name="date_of_birth" class="form-control" required
-                           value="<?php echo e($prefill['dob'] ?? ''); ?>">
-                </div>
-                <div class="adm-form-group">
-                    <label for="gender">Gender *</label>
-                    <select id="gender" name="gender" class="form-control" required>
-                        <option value="male" <?php echo ($prefill['gender'] ?? '') === 'male' ? 'selected' : ''; ?>>Male</option>
-                        <option value="female" <?php echo ($prefill['gender'] ?? '') === 'female' ? 'selected' : ''; ?>>Female</option>
-                        <option value="other">Other</option>
-                    </select>
-                </div>
-                <div class="adm-form-group">
-                    <label for="blood_group">Blood Group</label>
-                    <select id="blood_group" name="blood_group" class="form-control">
-                        <option value="">Select Blood Group</option>
-                        <?php foreach (['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] as $bg): ?>
-                            <option value="<?php echo $bg; ?>"><?php echo $bg; ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-            </div>
-
-            <div class="adm-grid-3">
-                <div class="adm-form-group">
-                    <label for="father_name">Father's Name</label>
-                    <input type="text" id="father_name" name="father_name" class="form-control"
-                           placeholder="Father's full name" value="<?php echo e($prefill['parent_name'] ?? ''); ?>">
-                </div>
-                <div class="adm-form-group">
-                    <label for="mother_name">Mother's Name</label>
-                    <input type="text" id="mother_name" name="mother_name" class="form-control"
-                           placeholder="Mother's full name">
-                </div>
-                <div class="adm-form-group">
-                    <label for="national_id_number">Parent / Guardian NIN (11 Digits) *</label>
-                    <input type="text" id="national_id_number" name="national_id_number" class="form-control"
-                           placeholder="11-digit National ID Number" pattern="[0-9]{11}" maxlength="11" inputmode="numeric" required>
-                </div>
-            </div>
-
-            <div class="adm-grid-3">
-                <div class="adm-form-group">
-                    <label for="mother_tongue">Mother Tongue</label>
-                    <input type="text" id="mother_tongue" name="mother_tongue" class="form-control" placeholder="e.g. Igbo, Yoruba, Hausa, English">
-                </div>
-                <div class="adm-form-group">
-                    <label for="student_photo">Student Passport Photo (Optional)</label>
-                    <input type="file" id="student_photo" name="student_photo" class="form-control" accept=".jpg,.jpeg,.png">
-                </div>
-                <div class="adm-form-group">
-                    <label for="parent_photo">Parent / Guardian Photo (Optional)</label>
-                    <input type="file" id="parent_photo" name="parent_photo" class="form-control" accept=".jpg,.jpeg,.png">
-                </div>
-            </div>
-
-            <div class="adm-grid-3">
-                <div class="adm-form-group">
-                    <label for="medical_conditions">Medical Condition (if any)</label>
-                    <input type="text" id="medical_conditions" name="medical_conditions" class="form-control" placeholder="Specify medical condition or leave blank">
-                </div>
-                <div class="adm-form-group">
-                    <label for="allergies_details">Allergies (if any)</label>
-                    <input type="text" id="allergies_details" name="allergies_details" class="form-control" placeholder="Specify any allergies or leave blank">
-                </div>
-                <div class="adm-form-group">
-                    <label for="emergency_contact">Emergency Contact</label>
-                    <input type="text" id="emergency_contact" name="emergency_contact" class="form-control" placeholder="Name, Relationship &amp; Phone">
-                </div>
-            </div>
-        </div>
-
-        <!-- SECTION 2: Class & Admission -->
-        <div class="adm-section-card">
-            <div class="adm-section-header">
-                <div class="adm-section-icon" style="background:#f0fdf4; color:#16a34a;"><i class="fas fa-graduation-cap"></i></div>
-                <h3 class="adm-section-title">Class &amp; Admission</h3>
-            </div>
-
-            <div class="adm-grid-3">
-                <div class="adm-form-group">
-                    <label for="class_id">Class *</label>
+                    <label for="class_id">Class Applying For *</label>
                     <select id="class_id" name="class_id" class="form-control" required>
                         <option value="">Select Class</option>
                         <?php foreach ($classes as $c): ?>
@@ -803,38 +727,41 @@ render_alert($message, $messageType);
 
             <div class="adm-grid-3">
                 <div class="adm-form-group">
-                    <label for="admission_date">Admission Date *</label>
-                    <input type="date" id="admission_date" name="admission_date" class="form-control" required
-                           value="<?php echo date('Y-m-d'); ?>">
+                    <label for="last_name">Surname *</label>
+                    <input type="text" id="last_name" name="last_name" class="form-control" required
+                           placeholder="Child's surname" value="<?php echo e($prefill['last_name'] ?? ''); ?>">
                 </div>
                 <div class="adm-form-group">
-                    <label for="category">Category</label>
-                    <select id="category" name="category" class="form-control">
-                        <option value="General" selected>General</option>
-                        <option value="Early Years">Early Years (EYFS)</option>
-                        <option value="Scholarship">Scholarship</option>
-                        <option value="Staff Ward">Staff Ward</option>
-                    </select>
+                    <label for="first_name">First Name *</label>
+                    <input type="text" id="first_name" name="first_name" class="form-control" required
+                           placeholder="Child's first name" value="<?php echo e($prefill['first_name'] ?? ''); ?>">
                 </div>
                 <div class="adm-form-group">
-                    <label for="religion">Religion</label>
-                    <select id="religion" name="religion" class="form-control">
-                        <option value="Christian" selected>Christian</option>
-                        <option value="Catholic">Catholic</option>
-                        <option value="Anglican">Anglican</option>
-                        <option value="Pentecostal">Pentecostal</option>
-                        <option value="Muslim">Muslim</option>
-                        <option value="Other">Other</option>
-                    </select>
+                    <label for="middle_name">Middle Name</label>
+                    <input type="text" id="middle_name" name="middle_name" class="form-control"
+                           placeholder="Middle name (optional)" value="<?php echo e($prefill['middle_name'] ?? ''); ?>">
                 </div>
             </div>
-        </div>
 
-        <!-- SECTION 3: Other Details (Optional) -->
-        <div class="adm-section-card">
-            <div class="adm-section-header">
-                <div class="adm-section-icon" style="background:#f5f3ff; color:#7c3aed;"><i class="fas fa-users-cog"></i></div>
-                <h3 class="adm-section-title">Other Details <small>(optional)</small></h3>
+            <div class="adm-grid-3">
+                <div class="adm-form-group">
+                    <label for="gender">Gender *</label>
+                    <select id="gender" name="gender" class="form-control" required>
+                        <option value="male" <?php echo ($prefill['gender'] ?? '') === 'male' ? 'selected' : ''; ?>>Male</option>
+                        <option value="female" <?php echo ($prefill['gender'] ?? '') === 'female' ? 'selected' : ''; ?>>Female</option>
+                    </select>
+                </div>
+                <div class="adm-form-group">
+                    <label for="date_of_birth">Date of Birth *</label>
+                    <input type="date" id="date_of_birth" name="date_of_birth" class="form-control" required
+                           max="<?php echo date('Y-m-d'); ?>"
+                           value="<?php echo e($prefill['dob'] ?? ''); ?>">
+                </div>
+                <div class="adm-form-group">
+                    <label for="student_age">Age</label>
+                    <input type="text" id="student_age" name="student_age" class="form-control"
+                           placeholder="Auto-calculated from DOB" readonly>
+                </div>
             </div>
 
             <div class="adm-grid-3">
@@ -849,68 +776,47 @@ render_alert($message, $messageType);
                     </select>
                 </div>
                 <div class="adm-form-group">
-                    <label for="medium">Medium of Instruction</label>
-                    <select id="medium" name="medium" class="form-control">
-                        <option value="English" selected>English (British Curriculum)</option>
-                        <option value="Bilingual">Bilingual</option>
+                    <label for="religion">Religion</label>
+                    <select id="religion" name="religion" class="form-control">
+                        <option value="Christian" selected>Christianity</option>
+                        <option value="Catholic">Catholic</option>
+                        <option value="Anglican">Anglican</option>
+                        <option value="Pentecostal">Pentecostal</option>
+                        <option value="Muslim">Islam</option>
+                        <option value="Other">Other</option>
                     </select>
                 </div>
                 <div class="adm-form-group">
-                    <label for="father_occupation">Father's Occupation</label>
-                    <input type="text" id="father_occupation" name="father_occupation" class="form-control"
-                           placeholder="e.g. Business, Doctor, Civil Servant">
+                    <label for="mother_tongue">Mother Tongue</label>
+                    <input type="text" id="mother_tongue" name="mother_tongue" class="form-control" placeholder="e.g. Igbo, Yoruba, Hausa, English">
                 </div>
             </div>
 
             <div class="adm-grid-3">
                 <div class="adm-form-group">
-                    <label for="previous_school">Previous School</label>
-                    <input type="text" id="previous_school" name="previous_school" class="form-control"
-                           placeholder="Name of last school attended" value="<?php echo e($prefill['previous_school'] ?? ''); ?>">
+                    <label for="blood_group">Blood Group</label>
+                    <select id="blood_group" name="blood_group" class="form-control">
+                        <option value="">Select Blood Group</option>
+                        <?php foreach (['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] as $bg): ?>
+                            <option value="<?php echo $bg; ?>"><?php echo $bg; ?></option>
+                        <?php endforeach; ?>
+                    </select>
                 </div>
                 <div class="adm-form-group">
-                    <label for="last_class_studied">Last Class Studied</label>
-                    <input type="text" id="last_class_studied" name="last_class_studied" class="form-control"
-                           placeholder="e.g. Nursery / Creche">
+                    <label for="student_photo">Student Passport Photo (Optional)</label>
+                    <input type="file" id="student_photo" name="student_photo" class="form-control" accept=".jpg,.jpeg,.png">
                 </div>
                 <div class="adm-form-group">
-                    <label for="tc_number">TC Number (Transfer Certificate)</label>
-                    <input type="text" id="tc_number" name="tc_number" class="form-control"
-                           placeholder="Transfer Certificate No.">
-                </div>
-            </div>
-        </div>
-
-        <!-- SECTION 4: Contact Details -->
-        <div class="adm-section-card">
-            <div class="adm-section-header">
-                <div class="adm-section-icon" style="background:#ecfdf5; color:#059669;"><i class="fas fa-phone-alt"></i></div>
-                <h3 class="adm-section-title">Contact Details</h3>
-            </div>
-
-            <div class="adm-grid-3">
-                <div class="adm-form-group">
-                    <label for="phone">Primary Mobile No *</label>
-                    <input type="text" id="phone" name="phone" class="form-control" required
-                           placeholder="e.g. 08012345678" value="<?php echo e($prefill['parent_phone'] ?? ''); ?>">
-                </div>
-                <div class="adm-form-group">
-                    <label for="alt_phone">Alt Mobile No (For ID Card)</label>
-                    <input type="text" id="alt_phone" name="alt_phone" class="form-control"
-                           placeholder="e.g. 08087654321">
-                </div>
-                <div class="adm-form-group">
-                    <label for="email">Parent / Contact Email</label>
-                    <input type="email" id="email" name="email" class="form-control"
-                           placeholder="parent@example.com" value="<?php echo e($prefill['parent_email'] ?? ''); ?>">
+                    <label for="parent_photo">Parent / Guardian Photo (Optional)</label>
+                    <input type="file" id="parent_photo" name="parent_photo" class="form-control" accept=".jpg,.jpeg,.png">
                 </div>
             </div>
 
             <div class="adm-grid-3">
                 <div class="adm-form-group" style="grid-column: span 2;">
-                    <label for="address">Full Residential Address *</label>
+                    <label for="address">Home Address *</label>
                     <input type="text" id="address" name="address" class="form-control" required
-                           placeholder="Full street address" value="<?php echo e($prefill['address'] ?? ''); ?>">
+                           placeholder="Full residential home address" value="<?php echo e($prefill['address'] ?? ''); ?>">
                 </div>
                 <div class="adm-form-group">
                     <label for="postal_code">Pin Code / Postal Code</label>
@@ -925,6 +831,224 @@ render_alert($message, $messageType);
                 ];
                 location_fields($locPrefill, '', false);
             ?>
+        </div>
+
+        <!-- SECTION 2: Parents' / Guardians' Information -->
+        <div class="adm-section-card">
+            <div class="adm-section-header">
+                <div class="adm-section-icon" style="background:#f0fdf4; color:#16a34a;"><i class="fas fa-users"></i></div>
+                <h3 class="adm-section-title">2. Parents' / Guardians' Information</h3>
+            </div>
+
+            <div class="adm-grid-3">
+                <div class="adm-form-group">
+                    <label for="national_id_number">Parent / Guardian NIN (11 Digits) *</label>
+                    <input type="text" id="national_id_number" name="national_id_number" class="form-control"
+                           placeholder="11-digit National ID Number" pattern="[0-9]{11}" maxlength="11" inputmode="numeric" required>
+                </div>
+                <div class="adm-form-group">
+                    <label for="phone">Primary Phone Number *</label>
+                    <input type="text" id="phone" name="phone" class="form-control" required
+                           placeholder="e.g. 08012345678" value="<?php echo e($prefill['parent_phone'] ?? ''); ?>">
+                </div>
+                <div class="adm-form-group">
+                    <label for="email">Primary Parent / Contact Email</label>
+                    <input type="email" id="email" name="email" class="form-control"
+                           placeholder="parent@example.com" value="<?php echo e($prefill['parent_email'] ?? ''); ?>">
+                </div>
+            </div>
+
+            <h4 style="margin:14px 0 10px; font-size:0.88rem; color:#001440; text-transform:uppercase; letter-spacing:0.4px; border-bottom:1px solid #f1f5f9; padding-bottom:6px;">Father's Details</h4>
+            <div class="adm-grid-3">
+                <div class="adm-form-group">
+                    <label for="father_name">Father's Name</label>
+                    <input type="text" id="father_name" name="father_name" class="form-control"
+                           placeholder="Father's full name" value="<?php echo e($prefill['parent_name'] ?? ''); ?>">
+                </div>
+                <div class="adm-form-group">
+                    <label for="father_occupation">Father's Occupation</label>
+                    <input type="text" id="father_occupation" name="father_occupation" class="form-control"
+                           placeholder="e.g. Business, Doctor, Civil Servant">
+                </div>
+                <div class="adm-form-group">
+                    <label for="father_workplace">Father's Place of Work</label>
+                    <input type="text" id="father_workplace" name="father_workplace" class="form-control"
+                           placeholder="Company / Organization">
+                </div>
+            </div>
+            <div class="adm-grid-3">
+                <div class="adm-form-group">
+                    <label for="father_phone">Father's Phone Number</label>
+                    <input type="tel" id="father_phone" name="father_phone" class="form-control" placeholder="080...">
+                </div>
+                <div class="adm-form-group">
+                    <label for="father_email">Father's Email Address</label>
+                    <input type="email" id="father_email" name="father_email" class="form-control" placeholder="father@example.com">
+                </div>
+                <div class="adm-form-group">
+                    <label for="alt_phone">Alt Mobile No (For ID Card)</label>
+                    <input type="text" id="alt_phone" name="alt_phone" class="form-control" placeholder="e.g. 08087654321">
+                </div>
+            </div>
+
+            <h4 style="margin:14px 0 10px; font-size:0.88rem; color:#001440; text-transform:uppercase; letter-spacing:0.4px; border-bottom:1px solid #f1f5f9; padding-bottom:6px;">Mother's Details</h4>
+            <div class="adm-grid-3">
+                <div class="adm-form-group">
+                    <label for="mother_name">Mother's Name</label>
+                    <input type="text" id="mother_name" name="mother_name" class="form-control" placeholder="Mother's full name">
+                </div>
+                <div class="adm-form-group">
+                    <label for="mother_occupation">Mother's Occupation</label>
+                    <input type="text" id="mother_occupation" name="mother_occupation" class="form-control" placeholder="Occupation">
+                </div>
+                <div class="adm-form-group">
+                    <label for="mother_workplace">Mother's Place of Work</label>
+                    <input type="text" id="mother_workplace" name="mother_workplace" class="form-control" placeholder="Company / Organization">
+                </div>
+            </div>
+            <div class="adm-grid-3">
+                <div class="adm-form-group">
+                    <label for="mother_phone">Mother's Phone Number</label>
+                    <input type="tel" id="mother_phone" name="mother_phone" class="form-control" placeholder="080...">
+                </div>
+                <div class="adm-form-group">
+                    <label for="mother_email">Mother's Email Address</label>
+                    <input type="email" id="mother_email" name="mother_email" class="form-control" placeholder="mother@example.com">
+                </div>
+                <div class="adm-form-group">
+                    <label for="pen_number">PEN No (Optional)</label>
+                    <input type="text" id="pen_number" name="pen_number" class="form-control" placeholder="Permanent Education Number">
+                </div>
+            </div>
+
+            <h4 style="margin:14px 0 10px; font-size:0.88rem; color:#001440; text-transform:uppercase; letter-spacing:0.4px; border-bottom:1px solid #f1f5f9; padding-bottom:6px;">Guardian's Details (If Different)</h4>
+            <div class="adm-grid-3">
+                <div class="adm-form-group">
+                    <label for="guardian_name">Guardian's Name</label>
+                    <input type="text" id="guardian_name" name="guardian_name" class="form-control" placeholder="Guardian's full name">
+                </div>
+                <div class="adm-form-group">
+                    <label for="guardian_relationship">Relationship</label>
+                    <input type="text" id="guardian_relationship" name="guardian_relationship" class="form-control" placeholder="e.g. Aunt, Uncle, Grandparent">
+                </div>
+                <div class="adm-form-group">
+                    <label for="guardian_phone">Guardian's Phone Number</label>
+                    <input type="tel" id="guardian_phone" name="guardian_phone" class="form-control" placeholder="080...">
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: Previous School, Health Information, Emergency Contact & Documents -->
+        <div class="adm-section-card">
+            <div class="adm-section-header">
+                <div class="adm-section-icon" style="background:#f5f3ff; color:#7c3aed;"><i class="fas fa-heartbeat"></i></div>
+                <h3 class="adm-section-title">3. Previous School, Health, Emergency Contact &amp; Documents</h3>
+            </div>
+
+            <div class="adm-grid-3">
+                <div class="adm-form-group">
+                    <label for="previous_school">Name of Previous School (if any)</label>
+                    <input type="text" id="previous_school" name="previous_school" class="form-control"
+                           placeholder="Name of last school attended" value="<?php echo e($prefill['previous_school'] ?? ''); ?>">
+                </div>
+                <div class="adm-form-group">
+                    <label for="last_class_studied">Last Class Attended</label>
+                    <input type="text" id="last_class_studied" name="last_class_studied" class="form-control"
+                           placeholder="e.g. Pre-Nursery, Nursery 1">
+                </div>
+                <div class="adm-form-group">
+                    <label for="tc_number">Transfer Letter / TC No.</label>
+                    <input type="text" id="tc_number" name="tc_number" class="form-control"
+                           placeholder="Transfer Certificate No. (where applicable)">
+                </div>
+            </div>
+
+            <div class="adm-grid-3">
+                <div class="adm-form-group">
+                    <label for="has_medical_condition">Any Medical Condition?</label>
+                    <select id="has_medical_condition" name="has_medical_condition" class="form-control">
+                        <option value="no" selected>No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </div>
+                <div class="adm-form-group" style="grid-column: span 2;">
+                    <label for="medical_conditions">If Yes, Please Specify Medical Condition</label>
+                    <input type="text" id="medical_conditions" name="medical_conditions" class="form-control"
+                           placeholder="Specify medical condition or leave blank">
+                </div>
+            </div>
+
+            <div class="adm-grid-3">
+                <div class="adm-form-group">
+                    <label for="has_allergies">Any Allergies?</label>
+                    <select id="has_allergies" name="has_allergies" class="form-control">
+                        <option value="no" selected>No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </div>
+                <div class="adm-form-group" style="grid-column: span 2;">
+                    <label for="allergies_details">If Yes, Please State Allergies</label>
+                    <input type="text" id="allergies_details" name="allergies_details" class="form-control"
+                           placeholder="State food, drug, or environmental allergies or leave blank">
+                </div>
+            </div>
+
+            <div class="adm-grid-3">
+                <div class="adm-form-group">
+                    <label for="emergency_name">Emergency Contact Name</label>
+                    <input type="text" id="emergency_name" name="emergency_name" class="form-control" placeholder="Full name">
+                </div>
+                <div class="adm-form-group">
+                    <label for="emergency_relationship">Emergency Contact Relationship</label>
+                    <input type="text" id="emergency_relationship" name="emergency_relationship" class="form-control" placeholder="e.g. Uncle, Aunt, Neighbour">
+                </div>
+                <div class="adm-form-group">
+                    <label for="emergency_phone">Emergency Contact Phone</label>
+                    <input type="tel" id="emergency_phone" name="emergency_phone" class="form-control" placeholder="080...">
+                </div>
+            </div>
+
+            <div class="adm-grid-3">
+                <div class="adm-form-group">
+                    <label for="declaration_name">Parent / Guardian Declaration Name</label>
+                    <input type="text" id="declaration_name" name="declaration_name" class="form-control" placeholder="Parent / Guardian's full name">
+                </div>
+                <div class="adm-form-group">
+                    <label for="declaration_date">Declaration Date</label>
+                    <input type="date" id="declaration_date" name="declaration_date" class="form-control" value="<?php echo date('Y-m-d'); ?>">
+                </div>
+                <div class="adm-form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category" class="form-control">
+                        <option value="General" selected>General</option>
+                        <option value="Early Years">Early Years (EYFS)</option>
+                        <option value="Scholarship">Scholarship</option>
+                        <option value="Staff Ward">Staff Ward</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="margin-top:8px; padding:12px 14px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
+                <div style="font-size:0.78rem; font-weight:700; color:#334155; text-transform:uppercase; margin-bottom:8px;">Documents Submitted (Tick all received)</div>
+                <div class="adm-grid-3" style="gap:8px;">
+                    <label style="display:flex; align-items:center; gap:8px; font-size:0.86rem; color:#0f172a; cursor:pointer;">
+                        <input type="checkbox" name="documents_submitted[]" value="Birth Certificate"> Birth Certificate
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px; font-size:0.86rem; color:#0f172a; cursor:pointer;">
+                        <input type="checkbox" name="documents_submitted[]" value="Passport Photographs"> Passport Photograph(s) (Optional)
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px; font-size:0.86rem; color:#0f172a; cursor:pointer;">
+                        <input type="checkbox" name="documents_submitted[]" value="Previous School Report"> Previous School Report
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px; font-size:0.86rem; color:#0f172a; cursor:pointer;">
+                        <input type="checkbox" name="documents_submitted[]" value="Transfer Letter"> Transfer Letter (where applicable)
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px; font-size:0.86rem; color:#0f172a; cursor:pointer;">
+                        <input type="checkbox" name="documents_submitted[]" value="Immunization Card"> Immunization Card (Day Care / Nursery)
+                    </label>
+                </div>
+            </div>
+            <input type="hidden" name="medium" value="English">
         </div>
 
         <!-- SECTION 5: Class Fees & Initial Payment -->
@@ -1120,6 +1244,19 @@ render_alert($message, $messageType);
                 classSelect.addEventListener('change', function () { renderForClass(this.value); });
                 if (classSelect.value) renderForClass(classSelect.value);
             }
+            // Auto-calculate Age from Date of Birth
+            var dobEl = document.getElementById('date_of_birth');
+            var ageEl = document.getElementById('student_age');
+            function calcAdminAge() {
+                if (!dobEl || !ageEl || !dobEl.value) { if (ageEl) ageEl.value = ''; return; }
+                var d = new Date(dobEl.value), now = new Date();
+                if (isNaN(d.getTime()) || d > now) { ageEl.value = ''; return; }
+                var y = now.getFullYear() - d.getFullYear(), m = now.getMonth() - d.getMonth();
+                if (now.getDate() < d.getDate()) m--;
+                if (m < 0) { y--; m += 12; }
+                ageEl.value = y > 0 ? y + (y === 1 ? ' yr' : ' yrs') + (m > 0 ? ', ' + m + ' mo' : '') : m + (m === 1 ? ' month' : ' months');
+            }
+            if (dobEl) { dobEl.addEventListener('change', calcAdminAge); calcAdminAge(); }
             var btnAll = document.getElementById('btnSelectAllFees');
             var btnClear = document.getElementById('btnClearAllFees');
             if (btnAll) {

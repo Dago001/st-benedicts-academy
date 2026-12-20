@@ -317,7 +317,7 @@ echo "\n=== 12. ADMISSION APPLICATION DUAL PAYMENT, PASSPORT UPLOAD, INTERVIEWS 
 $applyContent = file_get_contents(__DIR__ . '/../public/apply.php');
 test('public/apply.php has child_passport_photo input in Step 1', strpos($applyContent, 'id="child_passport_photo"') !== false);
 test('public/apply.php has child-passport-card preview frame', strpos($applyContent, 'id="childPassportCard"') !== false && strpos($applyContent, 'id="passportLivePreviewImg"') !== false);
-test('public/apply.php validates child passport photo in validateStep(1)', strpos($applyContent, 'Child\'s Passport Photograph on Step 1') !== false);
+test('public/apply.php makes child passport photo optional and validates mandatory 11-digit Parent NIN', strpos($applyContent, 'Child\'s Passport Photograph on Step 1') === false && strpos($applyContent, 'name="parent_nin"') !== false && strpos($applyContent, 'name="parent_passport_photo"') !== false);
 test('public/apply.php handles pay_at_school payment status pending_school_payment', strpos($applyContent, "payStatus = 'pending_school_payment'") !== false);
 test('public/apply.php blocks unverified online Paystack payments before submission', strpos($applyContent, 'PAYMENT_NOT_VERIFIED') !== false);
 test('public/apply.php has client-side submit guard checking payment verification', strpos($applyContent, 'Online Payment Required Before Submission') !== false);
@@ -815,6 +815,32 @@ test('admin/new-admission.php requires mandatory 11-digit Parent NIN and support
     strpos($newAdmCheck, 'Parent / Guardian NIN (11 Digits) *') !== false &&
     strpos($newAdmCheck, 'name="student_photo"') !== false &&
     strpos($newAdmCheck, 'name="parent_photo"') !== false
+);
+test('public/apply.php matches all official PDF Admission Form fields 1-to-1 with optional photos and auto-calculated age',
+    strpos($applyContent, 'id="child_age"') !== false &&
+    strpos($applyContent, 'name="nationality"') !== false &&
+    strpos($applyContent, 'name="religion"') !== false &&
+    strpos($applyContent, 'name="mother_tongue"') !== false &&
+    strpos($applyContent, 'name="father_workplace"') !== false &&
+    strpos($applyContent, 'name="mother_workplace"') !== false &&
+    strpos($applyContent, 'name="guardian_name"') !== false &&
+    strpos($applyContent, 'name="last_class_attended"') !== false &&
+    strpos($applyContent, 'name="has_medical_condition"') !== false &&
+    strpos($applyContent, 'name="has_allergies"') !== false &&
+    strpos($applyContent, 'name="declaration_name"') !== false &&
+    strpos($applyContent, "location_fields(\$_POST, '')") !== false
+);
+test('admin/new-admission.php matches all official PDF Admission Form fields in 3-column rows',
+    strpos($newAdmCheck, 'id="student_age"') !== false &&
+    strpos($newAdmCheck, 'name="father_workplace"') !== false &&
+    strpos($newAdmCheck, 'name="mother_occupation"') !== false &&
+    strpos($newAdmCheck, 'name="mother_workplace"') !== false &&
+    strpos($newAdmCheck, 'name="guardian_name"') !== false &&
+    strpos($newAdmCheck, 'name="has_medical_condition"') !== false &&
+    strpos($newAdmCheck, 'name="has_allergies"') !== false &&
+    strpos($newAdmCheck, 'name="emergency_name"') !== false &&
+    strpos($newAdmCheck, 'name="documents_submitted[]"') !== false &&
+    strpos($newAdmCheck, 'name="declaration_name"') !== false
 );
 
 echo "\n==========================================\n";
