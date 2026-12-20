@@ -801,7 +801,7 @@ render_alert($message, $messageType);
                 </div>
             </div>
 
-            <div class="adm-grid-4">
+            <div class="adm-grid-3">
                 <div class="adm-form-group">
                     <label for="admission_date">Admission Date *</label>
                     <input type="date" id="admission_date" name="admission_date" class="form-control" required
@@ -827,16 +827,6 @@ render_alert($message, $messageType);
                         <option value="Other">Other</option>
                     </select>
                 </div>
-                <div class="adm-form-group">
-                    <label for="nationality">Nationality</label>
-                    <select id="nationality" name="nationality" class="form-control">
-                        <option value="Nigerian" selected>Nigerian</option>
-                        <option value="British">British</option>
-                        <option value="American">American</option>
-                        <option value="Canadian">Canadian</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
             </div>
         </div>
 
@@ -849,6 +839,16 @@ render_alert($message, $messageType);
 
             <div class="adm-grid-3">
                 <div class="adm-form-group">
+                    <label for="nationality">Nationality</label>
+                    <select id="nationality" name="nationality" class="form-control">
+                        <option value="Nigerian" selected>Nigerian</option>
+                        <option value="British">British</option>
+                        <option value="American">American</option>
+                        <option value="Canadian">Canadian</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="adm-form-group">
                     <label for="medium">Medium of Instruction</label>
                     <select id="medium" name="medium" class="form-control">
                         <option value="English" selected>English (British Curriculum)</option>
@@ -860,14 +860,14 @@ render_alert($message, $messageType);
                     <input type="text" id="father_occupation" name="father_occupation" class="form-control"
                            placeholder="e.g. Business, Doctor, Civil Servant">
                 </div>
+            </div>
+
+            <div class="adm-grid-3">
                 <div class="adm-form-group">
                     <label for="previous_school">Previous School</label>
                     <input type="text" id="previous_school" name="previous_school" class="form-control"
                            placeholder="Name of last school attended" value="<?php echo e($prefill['previous_school'] ?? ''); ?>">
                 </div>
-            </div>
-
-            <div class="adm-grid-2">
                 <div class="adm-form-group">
                     <label for="last_class_studied">Last Class Studied</label>
                     <input type="text" id="last_class_studied" name="last_class_studied" class="form-control"
@@ -906,11 +906,11 @@ render_alert($message, $messageType);
                 </div>
             </div>
 
-            <div class="adm-grid-2">
-                <div class="adm-form-group">
+            <div class="adm-grid-3">
+                <div class="adm-form-group" style="grid-column: span 2;">
                     <label for="address">Full Residential Address *</label>
-                    <textarea id="address" name="address" rows="2" class="form-control" required
-                              placeholder="Full street address"><?php echo e($prefill['address'] ?? ''); ?></textarea>
+                    <input type="text" id="address" name="address" class="form-control" required
+                           placeholder="Full street address" value="<?php echo e($prefill['address'] ?? ''); ?>">
                 </div>
                 <div class="adm-form-group">
                     <label for="postal_code">Pin Code / Postal Code</label>
