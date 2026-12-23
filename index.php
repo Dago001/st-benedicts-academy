@@ -769,13 +769,17 @@ try {
     }
 
     .news-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: var(--spacing-lg);
         margin-top: var(--spacing-lg);
     }
 
     .news-card {
+        flex: 0 1 360px;
+        width: 100%;
+        max-width: 380px;
         background: var(--white);
         border-radius: var(--radius-lg);
         overflow: hidden;
@@ -790,7 +794,7 @@ try {
 
     .news-image {
         position: relative;
-        height: 200px;
+        height: 230px;
         overflow: hidden;
     }
 
@@ -798,6 +802,7 @@ try {
         width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: center top;
         transition: transform var(--transition-slow);
     }
 

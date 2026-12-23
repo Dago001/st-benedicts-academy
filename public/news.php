@@ -50,19 +50,19 @@ if ($db) {
         $limit = 6;
         $offset = ($page - 1) * $limit;
 
-        // Get total count for pagination
+        // Get total count for pagination (include both published news and events)
         $totalNewsResult = $db->getRow(
-            "SELECT COUNT(*) as count FROM news_events WHERE is_published = 1 AND type = 'news'"
+            "SELECT COUNT(*) as count FROM news_events WHERE is_published = 1"
         );
-        $totalNews = $totalNewsResult ? $totalNewsResult['count'] : 0;
-        $totalPages = ceil($totalNews / $limit);
+        $totalNews = $totalNewsResult ? (int)$totalNewsResult['count'] : 0;
+        $totalPages = max(1, (int)ceil($totalNews / $limit));
 
-        // Get news items
+        // Get all published news & events
         $news = $db->getRows(
             "SELECT n.*, u.first_name, u.last_name
              FROM news_events n
              LEFT JOIN users u ON n.created_by = u.id
-             WHERE n.is_published = 1 AND n.type = 'news'
+             WHERE n.is_published = 1
              ORDER BY n.created_at DESC
              LIMIT ? OFFSET ?",
             [$limit, $offset]
@@ -77,10 +77,10 @@ if ($db) {
              LIMIT 5"
         );
 
-        // Get featured news
+        // Get featured story (news or event)
         $featuredNews = $db->getRow(
             "SELECT * FROM news_events
-             WHERE is_published = 1 AND type = 'news' AND is_featured = 1
+             WHERE is_published = 1 AND is_featured = 1
              ORDER BY created_at DESC LIMIT 1"
         );
     } catch (Exception $e) {
@@ -358,6 +358,7 @@ if ($db) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center top;
     transition: transform var(--transition-slow);
 }
 
@@ -907,34 +908,41 @@ if ($db) {
 <section class="news-grid-section">
     <div class="container">
         <div class="section-header text-center">
-            <span class="section-tag">Latest Updates</span>
-            <h2 class="section-title">Recent <span class="text-highlight">News</span></h2>
+            <h2 class="section-title">Latest <span class="text-highlight">News &amp; Events</span></h2>
         </div>
 
         <?php if (!empty($news)): ?>
         <div class="news-grid">
-            <?php foreach ($news as $item): ?>
+            <?php foreach ($news as $item):
+                $itemImg = !empty($item['image_path']) ? basename($item['image_path']) : '';
+                $hasImg = ($itemImg !== '' && is_file(UPLOAD_PATH . 'news/' . $itemImg));
+                $displayDate = ($item['type'] === 'event' && !empty($item['event_date'])) ? $item['event_date'] : $item['created_at'];
+                $author = trim(($item['first_name'] ?? '') . ' ' . ($item['last_name'] ?? '')) ?: 'Admin';
+            ?>
             <article class="news-article">
                 <div class="article-image">
-                    <?php if (!empty($item['image_path'])): ?>
-                    <img src="<?php echo BASE_URL; ?>/uploads/news/<?php echo htmlspecialchars($item['image_path']); ?>"
-                         alt="<?php echo htmlspecialchars($item['title']); ?>">
-                    <?php else: ?>
-                    <img src="<?php echo BASE_URL; ?>/assets/images/news-placeholder.jpg" alt="News">
-                    <?php endif; ?>
+                    <a href="news-detail?id=<?php echo (int)$item['id']; ?>">
+                        <?php if ($hasImg): ?>
+                        <img src="<?php echo BASE_URL; ?>/uploads/news/<?php echo e(rawurlencode($itemImg)); ?>"
+                             alt="<?php echo e($item['title']); ?>"
+                             onerror="this.onerror=null; this.src='<?php echo BASE_URL; ?>/assets/images/school-logo-share.jpg';">
+                        <?php else: ?>
+                        <img src="<?php echo BASE_URL; ?>/assets/images/school-logo-share.jpg" alt="<?php echo e($item['title']); ?>">
+                        <?php endif; ?>
+                    </a>
                     <div class="article-date">
-                        <span class="day"><?php echo date('d', strtotime($item['created_at'])); ?></span>
-                        <span class="month"><?php echo date('M', strtotime($item['created_at'])); ?></span>
+                        <span class="day"><?php echo date('d', strtotime($displayDate)); ?></span>
+                        <span class="month"><?php echo date('M', strtotime($displayDate)); ?></span>
                     </div>
                 </div>
                 <div class="article-content">
-                    <h3><a href="news-detail?id=<?php echo e($item['id']); ?>"><?php echo htmlspecialchars($item['title']); ?></a></h3>
-                    <p><?php echo htmlspecialchars(substr($item['content'], 0, 150)); ?>...</p>
+                    <h3><a href="news-detail?id=<?php echo (int)$item['id']; ?>"><?php echo e($item['title']); ?></a></h3>
+                    <p><?php echo e(mb_substr(strip_tags((string)$item['content']), 0, 150)); ?><?php echo mb_strlen(strip_tags((string)$item['content'])) > 150 ? '...' : ''; ?></p>
                     <div class="article-footer">
                         <span class="article-author">
-                            <i class="far fa-user"></i> <?php echo htmlspecialchars(($item['first_name'] ?? 'Admin') . ' ' . ($item['last_name'] ?? '')); ?>
+                            <i class="far fa-user"></i> <?php echo e($author); ?>
                         </span>
-                        <a href="news-detail?id=<?php echo e($item['id']); ?>" class="read-more">
+                        <a href="news-detail?id=<?php echo (int)$item['id']; ?>" class="read-more">
                             Read More <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
