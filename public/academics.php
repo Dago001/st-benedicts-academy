@@ -727,7 +727,7 @@ if ($db) {
             </div>
 
             <div class="approach-image">
-                <img src="<?php echo e(cms_img('academics.approach_image', BASE_URL . '/assets/images/hero-playground-2.jpg')); ?>" alt="Children learning through play" loading="lazy">
+                <img src="<?php echo e(cms_img('academics.approach_image', BASE_URL . '/assets/images/play-learning.jpg')); ?>" alt="Children learning through play" loading="lazy">
                 <div class="approach-quote">
                     <i class="fas fa-quote-left"></i>
                     <p><?php echo cms_e('academics.quote'); ?></p>

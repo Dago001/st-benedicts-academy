@@ -100,34 +100,6 @@ if (empty($categories)) {
         ['category' => 'culture']
     ];
 }
-
-// Default campus showcase photos when database gallery has no uploads yet
-$defaultCampusPhotos = [
-    [
-        'image_url' => BASE_URL . '/assets/images/hero-playground-1.jpg',
-        'title' => 'Vibrant Outdoor Playground',
-        'description' => 'Pupils enjoying active outdoor play on our safe artificial turf playground.',
-        'category' => 'sports',
-    ],
-    [
-        'image_url' => BASE_URL . '/assets/images/hero-playground-2.jpg',
-        'title' => 'Early Years Confidence & Play',
-        'description' => 'Developing motor skills and joyful friendships in St. Benedict\'s uniform.',
-        'category' => 'academics',
-    ],
-    [
-        'image_url' => BASE_URL . '/assets/images/hero-playground-3.jpg',
-        'title' => 'Safe & Nurturing Environment',
-        'description' => 'Colourful educational murals and child-friendly recreation spaces.',
-        'category' => 'events',
-    ],
-];
-if (empty($featuredImages)) {
-    $featuredImages = $defaultCampusPhotos;
-}
-if (empty($images)) {
-    $images = $defaultCampusPhotos;
-}
 ?>
 
 <!-- Page-Specific Styles -->

@@ -795,16 +795,6 @@ if (empty($classes)) {
         </div>
 
         <?php renderAdmissionFeeScheduleCard(false); ?>
-
-        <!-- Campus Life Preview Strip -->
-        <div class="admissions-campus-strip">
-            <div class="admissions-campus-photo">
-                <img src="<?php echo BASE_URL; ?>/assets/images/hero-playground-1.jpg" alt="St. Benedict's Academy outdoor playground and pupils" loading="lazy">
-            </div>
-            <div class="admissions-campus-photo">
-                <img src="<?php echo BASE_URL; ?>/assets/images/hero-playground-3.jpg" alt="Happy early years pupils playing on our safe turf campus" loading="lazy">
-            </div>
-        </div>
     </div>
 </section>
 

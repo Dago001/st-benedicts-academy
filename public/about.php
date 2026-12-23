@@ -776,7 +776,7 @@ if (empty($leadership)) {
                 </div>
             </div>
             <div class="history-image animate-fade-in" style="animation-delay: 0.2s;">
-                <img src="<?php echo e(cms_img('about.history_image', BASE_URL . '/assets/images/hero-playground-1.jpg')); ?>"
+                <img src="<?php echo e(cms_img('about.history_image', BASE_URL . '/assets/images/about-history.jpg')); ?>"
                      alt="School History">
             </div>
         </div>

@@ -1230,25 +1230,15 @@ try {
 <!-- ===== HERO SECTION WITH SLIDER ===== -->
 <section class="hero-section">
     <div class="hero-slider">
-        <?php $heroSlides = cms_slides();
-        $defaultHeroPhotos = [
-            BASE_URL . '/assets/images/hero-playground-1.jpg',
-            BASE_URL . '/assets/images/hero-playground-2.jpg',
-            BASE_URL . '/assets/images/hero-playground-3.jpg',
-        ];
-        $heroOverlays = [
-            'linear-gradient(135deg, rgba(0, 20, 64, 0.58) 0%, rgba(102, 0, 51, 0.45) 100%)',
-            'linear-gradient(135deg, rgba(0, 20, 64, 0.56) 0%, rgba(0, 12, 41, 0.46) 100%)',
-            'linear-gradient(135deg, rgba(102, 0, 51, 0.52) 0%, rgba(0, 20, 64, 0.54) 100%)',
-        ]; ?>
+        <?php $heroSlides = cms_slides(); $gradients = [
+            'linear-gradient(135deg, rgba(0, 20, 64,0.85) 0%, rgba(102, 0, 51,0.85) 100%)',
+            'linear-gradient(135deg, rgba(102, 0, 51,0.85) 0%, rgba(255,215,0,0.85) 100%)',
+            'linear-gradient(135deg, rgba(255,215,0,0.85) 0%, rgba(0, 20, 64,0.85) 100%)']; ?>
         <?php foreach ($heroSlides as $i => $sl):
-            $overlay = $heroOverlays[$i % count($heroOverlays)];
-            $slidePhoto = $defaultHeroPhotos[$i % count($defaultHeroPhotos)];
+            $bg = $gradients[(int)$sl['grad'] % 3];
             if (!empty($sl['image']) && is_file(UPLOAD_PATH . 'site/' . basename($sl['image']))) {
-                $slidePhoto = BASE_URL . '/uploads/site/' . rawurlencode(basename($sl['image']));
-            }
-            $bg = $overlay . ', url(\'' . $slidePhoto . '\') center 30%/cover no-repeat';
-        ?>
+                $bg = 'linear-gradient(135deg, rgba(0, 20, 64,0.62) 0%, rgba(0, 12, 41,0.55) 100%), url(\'' . BASE_URL . '/uploads/site/' . rawurlencode(basename($sl['image'])) . '\') center/cover no-repeat';
+            } ?>
         <div class="hero-slide<?php echo $i === 0 ? ' active' : ''; ?>" style="background: <?php echo e($bg); ?>;">
             <div class="container">
                 <div class="hero-content">
@@ -1365,7 +1355,7 @@ try {
 
             <div class="welcome-image">
                 <div class="image-wrapper">
-                    <img src="<?php echo e(cms_img('home.welcome_image', BASE_URL . '/assets/images/hero-playground-2.jpg')); ?>" alt="Pupils enjoying outdoor play at St. Benedict's Academy" loading="lazy" onerror="this.onerror=null; this.src='<?php echo BASE_URL; ?>/assets/images/welcome-image.jpg';">
+                    <img src="<?php echo e(cms_img('home.welcome_image', BASE_URL . '/assets/images/welcome-image.jpg')); ?>" alt="Students learning at St. Benedict's" onerror="this.onerror=null; this.src='<?php echo BASE_URL; ?>/assets/images/placeholder.jpg';">
                     <div class="experience-badge">
                         <span class="years"><?php echo e($stats['years']); ?>+</span>
                         <span class="text">Years of Excellence</span>
@@ -1614,42 +1604,6 @@ try {
 
         <div class="text-center mt-4">
             <a href="<?php echo BASE_URL; ?>/public/news" class="btn btn-primary">View All News</a>
-        </div>
-    </div>
-</section>
-
-<!-- ===== CAMPUS LIFE PHOTO SHOWCASE ===== -->
-<section class="campus-life-section">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Life at St. Benedict's Academy</h2>
-            <p class="section-subtitle">Safe, joyful outdoor play and early-years discovery on our Enugu campus</p>
-        </div>
-        <div class="campus-life-grid">
-            <figure class="campus-life-card">
-                <img src="<?php echo BASE_URL; ?>/assets/images/hero-playground-1.jpg" alt="Pupils playing on scooters and tricycles in our vibrant outdoor playground" loading="lazy">
-                <figcaption>
-                    <h4>Vibrant Outdoor Playground</h4>
-                    <p>Safe green turf and colourful early-years murals that spark curiosity every day.</p>
-                </figcaption>
-            </figure>
-            <figure class="campus-life-card">
-                <img src="<?php echo BASE_URL; ?>/assets/images/hero-playground-2.jpg" alt="Happy pupils in St. Benedict's uniform enjoying active recreation" loading="lazy">
-                <figcaption>
-                    <h4>Confidence &amp; Active Play</h4>
-                    <p>Developing motor skills, teamwork, and joyful independence through guided play.</p>
-                </figcaption>
-            </figure>
-            <figure class="campus-life-card">
-                <img src="<?php echo BASE_URL; ?>/assets/images/hero-playground-3.jpg" alt="Early years children exploring and smiling on campus" loading="lazy">
-                <figcaption>
-                    <h4>Nurturing Campus Environment</h4>
-                    <p>A secure, welcoming space designed specifically for early-years and primary learners.</p>
-                </figcaption>
-            </figure>
-        </div>
-        <div class="text-center mt-4">
-            <a href="<?php echo BASE_URL; ?>/public/gallery" class="btn btn-primary">Explore Photo Gallery</a>
         </div>
     </div>
 </section>
