@@ -75,12 +75,12 @@ if ($popBtnUrl !== '') {
 .stb-popup-card {
     position: relative;
     width: 100%;
-    max-width: 540px;
-    max-height: 90vh;
+    max-width: 620px;
+    max-height: 92vh;
     overflow-y: auto;
     background: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 30px 80px rgba(0, 11, 38, 0.45), 0 0 0 1px rgba(212, 160, 23, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 28px 72px rgba(0, 11, 38, 0.45), 0 0 0 1px rgba(212, 160, 23, 0.35);
     will-change: transform, opacity;
 }
 .stb-popup-backdrop.is-visible .stb-popup-card.anim-zoom_bounce {
@@ -129,45 +129,34 @@ if ($popBtnUrl !== '') {
 }
 .stb-popup-media {
     position: relative;
-    background: #001440;
+    background: #ffffff;
     overflow: hidden;
+    text-align: center;
 }
 .stb-popup-media img {
     width: 100%;
-    max-height: 320px;
-    object-fit: cover;
+    height: auto;
+    max-height: 68vh;
+    object-fit: contain;
     display: block;
+    margin: 0 auto;
 }
 .stb-popup-body {
-    padding: 24px 26px 26px;
+    padding: 16px 22px 20px;
     text-align: center;
 }
-.stb-popup-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 13px;
-    border-radius: 999px;
-    background: rgba(102, 0, 51, 0.1);
-    color: #660033;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-}
 .stb-popup-title {
-    margin: 0 0 10px;
-    font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+    margin: 0 0 8px;
+    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
     font-weight: 800;
     color: #001440;
     line-height: 1.25;
 }
 .stb-popup-text {
-    margin: 0 0 20px;
-    font-size: 0.93rem;
+    margin: 0 0 14px;
+    font-size: 0.9rem;
     color: #475569;
-    line-height: 1.6;
+    line-height: 1.55;
 }
 .stb-popup-actions {
     display: flex;
@@ -179,28 +168,28 @@ if ($popBtnUrl !== '') {
 .stb-popup-cta {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 12px 26px;
-    border-radius: 10px;
+    gap: 7px;
+    padding: 9px 20px;
+    border-radius: 8px;
     background: linear-gradient(135deg, #001440 0%, #660033 100%);
     color: #ffffff !important;
-    font-weight: 700;
-    font-size: 0.92rem;
+    font-weight: 600;
+    font-size: 0.88rem;
     text-decoration: none;
-    box-shadow: 0 8px 22px rgba(0, 20, 64, 0.25);
+    box-shadow: 0 6px 16px rgba(0, 20, 64, 0.22);
     transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 .stb-popup-cta:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 26px rgba(102, 0, 51, 0.32);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(102, 0, 51, 0.28);
 }
 .stb-popup-dismiss {
     background: transparent;
     border: 1px solid #cbd5e1;
     color: #475569;
-    padding: 11px 18px;
-    border-radius: 10px;
-    font-size: 0.86rem;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
 }
@@ -223,9 +212,6 @@ if ($popBtnUrl !== '') {
         </div>
         <?php endif; ?>
         <div class="stb-popup-body">
-            <?php if ($popBadge !== ''): ?>
-                <div class="stb-popup-badge"><i class="fas fa-sparkles" aria-hidden="true"></i> <?php echo e($popBadge); ?></div>
-            <?php endif; ?>
             <h2 class="stb-popup-title" id="stbPopupHeading"><?php echo e($popTitle); ?></h2>
             <?php if ($popMsg !== ''): ?>
                 <p class="stb-popup-text"><?php echo nl2br(e($popMsg)); ?></p>
