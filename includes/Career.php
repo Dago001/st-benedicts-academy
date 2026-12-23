@@ -5,7 +5,7 @@ class Career {
     private static $tablesChecked = false;
 
     /**
-     * Ensure database tables exist and seed default vacancies if empty.
+     * Ensure database tables exist (never auto-seeds fake vacancies so admin has full control).
      */
     public static function ensureTables() {
         if (self::$tablesChecked) return;
@@ -20,7 +20,7 @@ class Career {
                 title VARCHAR(150) NOT NULL,
                 department VARCHAR(100) NOT NULL,
                 job_type VARCHAR(50) NOT NULL DEFAULT 'Full-time',
-                location VARCHAR(100) NOT NULL DEFAULT 'Main Campus, Abuja',
+                location VARCHAR(100) NOT NULL DEFAULT 'New G.R.A Trans-Ekulu, Enugu',
                 experience_level VARCHAR(50) NULL,
                 description TEXT NOT NULL,
                 requirements TEXT NULL,
@@ -61,78 +61,33 @@ class Career {
             if (!is_dir($careersStorage)) {
                 @mkdir($careersStorage, 0750, true);
             }
-
-            // Seed initial vacancies if none exist
-            $count = (int)$db->getRow("SELECT COUNT(*) AS c FROM job_vacancies")['c'];
-            if ($count === 0) {
-                $sampleVacancies = [
-                    [
-                        'Early Years / Nursery Lead Educator',
-                        'Early Years / Academic',
-                        'Full-time',
-                        'Main Campus, Abuja',
-                        '3+ Years',
-                        "We are seeking an enthusiastic, passionate, and certified Early Years Educator with experience in the British Early Years Foundation Stage (EYFS) curriculum to nurture, guide, and inspire our pupils.",
-                        "- Minimum of B.Ed or PGDE in Early Childhood Education or related field.\n- Demonstrated knowledge of the British EYFS framework.\n- Excellent communication and creative pedagogical skills.\n- Genuine love for early childhood development and child safety.",
-                        date('Y-m-d', strtotime('+30 days')),
-                        'published'
-                    ],
-                    [
-                        'Primary Key Stage 1 / 2 Class Teacher',
-                        'Academic',
-                        'Full-time',
-                        'Main Campus, Abuja',
-                        '2+ Years',
-                        "We are looking for a qualified Primary Teacher who can deliver inspiring lessons across English, Mathematics, and Science according to the British National Curriculum.",
-                        "- Bachelor's Degree in Education (B.Ed) or relevant discipline with PGDE.\n- Solid understanding of Cambridge Primary / British Curriculum.\n- Strong classroom management and digital teaching tool proficiency.\n- Proven track record of student engagement and academic excellence.",
-                        date('Y-m-d', strtotime('+45 days')),
-                        'published'
-                    ],
-                    [
-                        'Administrative & Admissions Officer',
-                        'Administration',
-                        'Full-time',
-                        'Main Campus, Abuja',
-                        '2+ Years',
-                        "Support the school's front desk, admissions coordination, parent communication, and administrative operations with professional warmth and excellence.",
-                        "- B.Sc or HND in Business Administration, Mass Communication, or related field.\n- Proficiency in Microsoft Office Suite and school management systems.\n- Exceptional interpersonal, written, and verbal communication skills.\n- High level of confidentiality, punctuality, and organization.",
-                        date('Y-m-d', strtotime('+20 days')),
-                        'published'
-                    ]
-                ];
-
-                foreach ($sampleVacancies as $v) {
-                    $db->query(
-                        "INSERT INTO job_vacancies (title, department, job_type, location, experience_level, description, requirements, deadline, status)
-                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                        $v
-                    );
-                }
-            }
         } catch (Throwable $e) {
             error_log("Career::ensureTables Error: " . $e->getMessage());
         }
     }
 
     /**
-     * Get vacancies.
+     * Get vacancies. When $onlyOpen is true, excludes vacancies past their deadline.
      */
-    public static function getVacancies($status = null) {
+    public static function getVacancies($status = null, $onlyOpen = false) {
         self::ensureTables();
         $db = Database::getInstance();
+        $where = [];
+        $params = [];
         if ($status) {
-            return $db->getRows(
-                "SELECT v.*, (SELECT COUNT(*) FROM career_applications a WHERE a.vacancy_id = v.id) AS application_count
-                 FROM job_vacancies v
-                 WHERE v.status = ?
-                 ORDER BY v.created_at DESC",
-                [$status]
-            );
+            $where[] = "v.status = ?";
+            $params[] = $status;
         }
+        if ($onlyOpen) {
+            $where[] = "(v.deadline IS NULL OR v.deadline >= CURDATE())";
+        }
+        $whereSql = $where ? "WHERE " . implode(" AND ", $where) : "";
         return $db->getRows(
             "SELECT v.*, (SELECT COUNT(*) FROM career_applications a WHERE a.vacancy_id = v.id) AS application_count
              FROM job_vacancies v
-             ORDER BY v.created_at DESC"
+             $whereSql
+             ORDER BY v.created_at DESC",
+            $params
         );
     }
 
@@ -154,7 +109,7 @@ class Career {
         $title = trim($data['title'] ?? '');
         $department = trim($data['department'] ?? 'General');
         $job_type = trim($data['job_type'] ?? 'Full-time');
-        $location = trim($data['location'] ?? 'Main Campus, Abuja');
+        $location = trim($data['location'] ?? 'New G.R.A Trans-Ekulu, Enugu');
         $experience_level = trim($data['experience_level'] ?? '');
         $description = trim($data['description'] ?? '');
         $requirements = trim($data['requirements'] ?? '');
@@ -287,15 +242,15 @@ class Career {
             $errors[] = "A valid phone number is required.";
         }
 
-        if ($vacancyId) {
+        if (!$vacancyId) {
+            $errors[] = "Please select an open position to apply for.";
+        } else {
             $vac = self::getVacancy($vacancyId);
-            if ($vac) {
+            if (!$vac || $vac['status'] !== 'published' || (!empty($vac['deadline']) && $vac['deadline'] < date('Y-m-d'))) {
+                $errors[] = "The selected job vacancy is no longer open for applications.";
+            } else {
                 $positionApplied = $vac['title'];
             }
-        }
-
-        if ($positionApplied === '') {
-            $positionApplied = 'General Application';
         }
 
         // Validate CV upload (required)

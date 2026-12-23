@@ -73,6 +73,7 @@ if (!function_exists('nav_sections')) {
                     ['news', 'News & Events', 'fa-newspaper', ''],
                     ['gallery', 'Photo Gallery', 'fa-images', ''],
                     ['popups', 'Website Pop-Ups', 'fa-window-restore', 'accent-orange'],
+                    ['careers', 'Careers & Vacancies', 'fa-briefcase', ''],
                     ['slides', 'Home Slider', 'fa-photo-video', ''],
                     ['site-content', 'Website & Settings', 'fa-cog', ''],
                 ];

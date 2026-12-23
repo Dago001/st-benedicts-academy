@@ -18,9 +18,16 @@ $metaTags = [
 $errors = [];
 $successData = null;
 
-// Handle job application submission
+// Fetch active, non-expired published vacancies regulated from Admin -> Careers & Vacancies
+$vacancies = Career::getVacancies('published', true);
+$hasOpenVacancies = !empty($vacancies);
+$departments = array_unique(array_filter(array_column($vacancies, 'department')));
+
+// Handle job application submission (only permitted when open job offers exist)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!Security::verifyCSRFToken($_POST['csrf_token'] ?? '')) {
+    if (!$hasOpenVacancies) {
+        $errors[] = 'There are currently no open job offers available. Job applications are temporarily closed.';
+    } elseif (!Security::verifyCSRFToken($_POST['csrf_token'] ?? '')) {
         $errors[] = 'Your session expired. Please reload the page and try again.';
     } else {
         $ts = turnstile_verify();
@@ -28,29 +35,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors[] = $ts['error'];
         }
     }
-    if (!empty($_POST['website'])) {
-        // Honeypot field filled by bot: pretend success
-        $successData = [
-            'reference_no' => 'STB-JOB-' . date('Y') . '-0000',
-            'position' => 'General Application'
-        ];
-    } elseif (($_SESSION['career_apply_attempts'][date('YmdH')] ?? 0) >= 6) {
-        $errors[] = 'Too many submissions from this device. Please try again later or contact the school office directly.';
-    } else {
-        $_SESSION['career_apply_attempts'] = [date('YmdH') => ($_SESSION['career_apply_attempts'][date('YmdH')] ?? 0) + 1];
 
-        $result = Career::submitApplication($_POST, $_FILES);
-        if ($result['success']) {
-            $successData = $result;
+    if (empty($errors)) {
+        if (!empty($_POST['website'])) {
+            // Honeypot field filled by bot: pretend success
+            $successData = [
+                'reference_no' => 'STB-JOB-' . date('Y') . '-0000',
+                'position' => 'Application'
+            ];
+        } elseif (($_SESSION['career_apply_attempts'][date('YmdH')] ?? 0) >= 6) {
+            $errors[] = 'Too many submissions from this device. Please try again later or contact the school office directly.';
         } else {
-            $errors = $result['errors'];
+            $_SESSION['career_apply_attempts'] = [date('YmdH') => ($_SESSION['career_apply_attempts'][date('YmdH')] ?? 0) + 1];
+
+            $result = Career::submitApplication($_POST, $_FILES);
+            if ($result['success']) {
+                $successData = $result;
+            } else {
+                $errors = $result['errors'];
+            }
         }
     }
 }
-
-// Fetch active published vacancies
-$vacancies = Career::getVacancies('published');
-$departments = array_unique(array_filter(array_column($vacancies, 'department')));
 
 include __DIR__ . '/../includes/header.php';
 ?>
@@ -525,12 +531,21 @@ include __DIR__ . '/../includes/header.php';
             At St. Benedict's Early Years British Academy, we are dedicated to fostering excellence, innovation, and holistic child development. Discover rewarding career opportunities and help shape future global leaders.
         </p>
         <div class="hero-cta-buttons">
-            <a href="#vacancies" class="btn btn-gold">
-                <i class="fas fa-search"></i> View Open Positions
-            </a>
-            <a href="#apply" class="btn btn-outline-white">
-                <i class="fas fa-file-signature"></i> Submit Application
-            </a>
+            <?php if ($hasOpenVacancies): ?>
+                <a href="#vacancies" class="btn btn-gold">
+                    <i class="fas fa-search"></i> View Open Positions (<?php echo count($vacancies); ?>)
+                </a>
+                <a href="#apply" class="btn btn-outline-white">
+                    <i class="fas fa-file-signature"></i> Submit Application
+                </a>
+            <?php else: ?>
+                <a href="#vacancies" class="btn btn-gold">
+                    <i class="fas fa-info-circle"></i> Recruitment Status: No Open Offers
+                </a>
+                <a href="<?php echo BASE_URL; ?>/public/contact" class="btn btn-outline-white">
+                    <i class="fas fa-envelope"></i> Contact School Office
+                </a>
+            <?php endif; ?>
         </div>
     </div>
 </section>
@@ -646,16 +661,31 @@ include __DIR__ . '/../includes/header.php';
                 <?php endforeach; ?>
             </div>
         <?php else: ?>
-            <div class="no-vacancies-card">
-                <i class="fas fa-clipboard-check"></i>
-                <h3>No Vacancies Currently Published</h3>
-                <p>We do not have any open vacancies listed at this moment. However, we are continuously expanding our talent pool. Submit a general application below, and our Human Resources team will review your qualifications!</p>
-                <a href="#apply" class="btn btn-primary"><i class="fas fa-file-signature"></i> Submit General Application</a>
+            <div class="no-vacancies-card" role="status" aria-live="polite" style="border: 1.5px solid #e2e8f0; max-width: 720px; margin: 0 auto; padding: 48px 32px;">
+                <div style="width: 72px; height: 72px; border-radius: 50%; background: #fef3c7; color: #b45309; display: inline-flex; align-items: center; justify-content: center; font-size: 1.9rem; margin-bottom: 18px;">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div style="display: inline-block; background: #fee2e2; color: #991b1b; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 5px 14px; border-radius: 9999px; margin-bottom: 14px;">
+                    Recruitment Currently Closed
+                </div>
+                <h3 style="color: #001440; font-size: 1.55rem; margin-bottom: 12px;">No Job Offers Available at This Time</h3>
+                <p style="color: #475569; font-size: 1rem; line-height: 1.65; max-width: 560px; margin: 0 auto 24px;">
+                    There are currently <strong>no open job vacancies or recruitment offers</strong> at St. Benedict's Early Years British Academy. New positions will be published on this page as soon as recruitment opens. Please check back later.
+                </p>
+                <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                    <a href="<?php echo BASE_URL; ?>/public/contact" class="btn btn-primary" style="border-radius: 8px; padding: 11px 22px;">
+                        <i class="fas fa-envelope"></i> Contact School Office
+                    </a>
+                    <a href="<?php echo BASE_URL; ?>/" class="btn btn-outline" style="border-radius: 8px; padding: 11px 22px;">
+                        <i class="fas fa-home"></i> Return to Home
+                    </a>
+                </div>
             </div>
         <?php endif; ?>
     </div>
 </section>
 
+<?php if ($hasOpenVacancies || $successData): ?>
 <!-- Application Form Section -->
 <section class="application-form-section" id="apply">
     <div class="container">
@@ -729,8 +759,8 @@ include __DIR__ . '/../includes/header.php';
                             </div>
                             <div class="form-group-field">
                                 <label for="appVacancy">Position Applied For <span class="req">*</span></label>
-                                <select id="appVacancy" name="vacancy_id">
-                                    <option value="">General Application / Talent Pool</option>
+                                <select id="appVacancy" name="vacancy_id" required>
+                                    <option value="">-- Select an Open Position --</option>
                                     <?php foreach ($vacancies as $vac): ?>
                                         <option value="<?php echo (int)$vac['id']; ?>" <?php echo ((string)($_POST['vacancy_id'] ?? '') === (string)$vac['id']) ? 'selected' : ''; ?>>
                                             <?php echo e($vac['title']); ?> (<?php echo e($vac['department']); ?>)
@@ -811,6 +841,7 @@ include __DIR__ . '/../includes/header.php';
         </div>
     </div>
 </section>
+<?php endif; ?>
 
 <script nonce="<?php echo CSP_NONCE; ?>">
 document.addEventListener('DOMContentLoaded', function() {

@@ -919,6 +919,31 @@ test('admin/popups.php and includes/popup_modal.php implement animated image pop
     strpos($footerPopCheck, 'popup_modal.php') !== false
 );
 
+// Careers Regulation, Empty-State Notice & CV Review
+$careerModelCheck  = file_get_contents(__DIR__ . '/../includes/Career.php');
+$careerPublicCheck = file_get_contents(__DIR__ . '/../public/careers.php');
+$careerAdminCheck  = file_get_contents(__DIR__ . '/../admin/careers.php');
+test('WEBSITE & MEDIA sidebar exposes Careers & Vacancies management link',
+    strpos($layoutCheck, "['careers', 'Careers & Vacancies'") !== false
+);
+test('includes/Career.php does not auto-seed fake vacancies and enforces open-vacancy validation',
+    strpos($careerModelCheck, 'sampleVacancies') === false &&
+    strpos($careerModelCheck, 'Main Campus, Abuja') === false &&
+    strpos($careerModelCheck, 'CURDATE()') !== false
+);
+test('public/careers.php clearly states when no job offers are available and closes application form',
+    strpos($careerPublicCheck, 'No Job Offers Available at This Time') !== false &&
+    strpos($careerPublicCheck, 'if ($hasOpenVacancies || $successData)') !== false &&
+    strpos($careerPublicCheck, 'if (!$hasOpenVacancies)') !== false
+);
+test('admin/careers.php supports vacancy regulation, CV preview/download, and applicant review',
+    strpos($careerAdminCheck, 'Preview CV') !== false &&
+    strpos($careerAdminCheck, 'Download CV') !== false &&
+    strpos($careerAdminCheck, 'close_all_vacancies') !== false &&
+    strpos($careerAdminCheck, 'update_application') !== false &&
+    strpos($careerAdminCheck, 'Main Campus, Abuja') === false
+);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

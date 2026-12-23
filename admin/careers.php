@@ -35,10 +35,15 @@ if (isset($_GET['action']) && $_GET['action'] === 'download') {
 
     $finfo = new finfo(FILEINFO_MIME_TYPE);
     $mime = $finfo->file($filepath) ?: 'application/octet-stream';
+    $forceDownload = isset($_GET['dl']) && $_GET['dl'] === '1';
+    $ext = pathinfo($filename, PATHINFO_EXTENSION);
+    $safeApplicant = preg_replace('/[^A-Za-z0-9_-]+/', '_', trim($app['full_name'] ?? 'Applicant'));
+    $friendlyName = $safeApplicant . '_' . ($type === 'doc' ? 'Document' : 'CV') . ($ext ? '.' . $ext : '');
+    $disposition = $forceDownload ? 'attachment' : 'inline';
 
     while (ob_get_level()) { ob_end_clean(); }
     header('Content-Type: ' . $mime);
-    header('Content-Disposition: inline; filename="' . basename($filename) . '"');
+    header('Content-Disposition: ' . $disposition . '; filename="' . $friendlyName . '"');
     header('Content-Length: ' . filesize($filepath));
     header('X-Content-Type-Options: nosniff');
     header('Cache-Control: private, max-age=3600');
@@ -101,7 +106,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $title = trim(Security::sanitize($_POST['title'] ?? ''));
         $department = trim(Security::sanitize($_POST['department'] ?? ''));
         $jobType = trim(Security::sanitize($_POST['job_type'] ?? 'Full-time'));
-        $location = trim(Security::sanitize($_POST['location'] ?? 'Main Campus, Abuja'));
+        $location = trim(Security::sanitize($_POST['location'] ?? 'New G.R.A Trans-Ekulu, Enugu'));
         $experienceLevel = trim(Security::sanitize($_POST['experience_level'] ?? ''));
         $deadline = !empty($_POST['deadline']) ? valid_date($_POST['deadline']) : null;
         $status = in_array($_POST['status'] ?? '', ['published', 'draft', 'closed'], true) ? $_POST['status'] : 'published';
@@ -147,6 +152,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         Security::logAudit('DELETED_JOB_VACANCY', 'job_vacancies', $vacId);
         flash_redirect('Job vacancy removed.', 'success', BASE_URL . '/admin/careers?tab=vacancies');
     }
+
+    // 6. Close All Published Vacancies (one-click pause hiring)
+    if ($postAction === 'close_all_vacancies') {
+        $db->query("UPDATE job_vacancies SET status = 'closed' WHERE status = 'published'");
+        Security::logAudit('CLOSED_ALL_JOB_VACANCIES', 'job_vacancies', 0);
+        flash_redirect('All open vacancies have been closed. The public Careers page now states that no job offers are available.', 'success', BASE_URL . '/admin/careers?tab=vacancies');
+    }
 }
 
 // Active Tab
@@ -164,7 +176,7 @@ $vacancies = Career::getVacancies();
 $statsTotalApps = (int)$db->getRow("SELECT COUNT(*) AS c FROM career_applications")['c'];
 $statsPendingApps = (int)$db->getRow("SELECT COUNT(*) AS c FROM career_applications WHERE status = 'pending'")['c'];
 $statsShortlisted = (int)$db->getRow("SELECT COUNT(*) AS c FROM career_applications WHERE status = 'shortlisted'")['c'];
-$statsActiveVacancies = (int)$db->getRow("SELECT COUNT(*) AS c FROM job_vacancies WHERE status = 'published'")['c'];
+$statsActiveVacancies = (int)$db->getRow("SELECT COUNT(*) AS c FROM job_vacancies WHERE status = 'published' AND (deadline IS NULL OR deadline >= CURDATE())")['c'];
 
 $pageTitle = 'Manage Careers & Applications';
 $extraCSS = ['admin.css', 'dashboard.css'];
@@ -471,6 +483,50 @@ render_alert($message, $messageType);
 }
 </style>
 
+<!-- Public Careers Page Regulation Banner -->
+<div class="card" style="margin-bottom: 20px; border: 1px solid <?php echo $statsActiveVacancies > 0 ? '#bbf7d0' : '#fde68a'; ?>; background: <?php echo $statsActiveVacancies > 0 ? '#f0fdf4' : '#fffbeb'; ?>;">
+    <div class="card-body" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; padding: 16px 20px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="width: 40px; height: 40px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: <?php echo $statsActiveVacancies > 0 ? '#dcfce7' : '#fef3c7'; ?>; color: <?php echo $statsActiveVacancies > 0 ? '#15803d' : '#b45309'; ?>; font-size: 1.05rem;">
+                <i class="fas <?php echo $statsActiveVacancies > 0 ? 'fa-broadcast-tower' : 'fa-pause-circle'; ?>"></i>
+            </span>
+            <div>
+                <div style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">
+                    <?php if ($statsActiveVacancies > 0): ?>
+                        Public Careers Page: Accepting Applications (<?php echo $statsActiveVacancies; ?> Open <?php echo $statsActiveVacancies === 1 ? 'Offer' : 'Offers'; ?>)
+                    <?php else: ?>
+                        Public Careers Page: No Open Job Offers
+                    <?php endif; ?>
+                </div>
+                <div style="font-size: 0.84rem; color: #475569;">
+                    <?php if ($statsActiveVacancies > 0): ?>
+                        Visitors can view active vacancies and submit their CV online. Close all vacancies below to pause hiring.
+                    <?php else: ?>
+                        Visitors currently see a clear <strong>"No Job Offers Available at This Time"</strong> notice and the application form is closed.
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <a href="<?php echo BASE_URL; ?>/public/careers" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
+                <i class="fas fa-external-link-alt"></i> View Public Page
+            </a>
+            <?php if ($statsActiveVacancies > 0): ?>
+                <form method="POST" action="<?php echo BASE_URL; ?>/admin/careers?tab=vacancies" style="display: inline-block;" onsubmit="return confirm('Close all currently published vacancies? The public Careers page will display No Job Offers Available.');">
+                    <?php echo csrf_field(); ?>
+                    <input type="hidden" name="form_action" value="close_all_vacancies">
+                    <button type="submit" class="btn btn-sm btn-outline" style="color: #b45309; border-color: #fcd34d;">
+                        <i class="fas fa-lock"></i> Close All Offers
+                    </button>
+                </form>
+            <?php endif; ?>
+            <a href="<?php echo BASE_URL; ?>/admin/careers?tab=vacancies" class="btn btn-sm btn-primary">
+                <i class="fas fa-briefcase"></i> Regulate Vacancies
+            </a>
+        </div>
+    </div>
+</div>
+
 <!-- Top Statistics Cards -->
 <div class="career-stats-grid">
     <div class="career-stat-card">
@@ -630,12 +686,15 @@ render_alert($message, $messageType);
                         <!-- Documents & Action Panel -->
                         <div class="app-actions-panel">
                             <div class="doc-buttons-group">
-                                <a href="<?php echo BASE_URL; ?>/admin/careers?action=download&type=resume&id=<?php echo (int)$app['id']; ?>" target="_blank" class="btn-doc primary">
-                                    <i class="fas fa-file-pdf"></i> Download CV / Resume
+                                <a href="<?php echo BASE_URL; ?>/admin/careers?action=download&type=resume&id=<?php echo (int)$app['id']; ?>" target="_blank" rel="noopener" class="btn-doc primary">
+                                    <i class="fas fa-eye"></i> Preview CV
+                                </a>
+                                <a href="<?php echo BASE_URL; ?>/admin/careers?action=download&type=resume&dl=1&id=<?php echo (int)$app['id']; ?>" class="btn-doc">
+                                    <i class="fas fa-download"></i> Download CV
                                 </a>
                                 <?php if (!empty($app['additional_doc_path'])): ?>
-                                    <a href="<?php echo BASE_URL; ?>/admin/careers?action=download&type=doc&id=<?php echo (int)$app['id']; ?>" target="_blank" class="btn-doc">
-                                        <i class="fas fa-paperclip"></i> View Additional Document
+                                    <a href="<?php echo BASE_URL; ?>/admin/careers?action=download&type=doc&id=<?php echo (int)$app['id']; ?>" target="_blank" rel="noopener" class="btn-doc">
+                                        <i class="fas fa-paperclip"></i> View Supporting Doc
                                     </a>
                                 <?php endif; ?>
                             </div>
@@ -837,7 +896,7 @@ render_alert($message, $messageType);
                     <div class="form-row">
                         <div class="form-group" style="flex: 1;">
                             <label>Location</label>
-                            <input type="text" name="location" id="modalLocation" class="form-control" value="Main Campus, Abuja">
+                            <input type="text" name="location" id="modalLocation" class="form-control" value="New G.R.A Trans-Ekulu, Enugu">
                         </div>
                         <div class="form-group" style="flex: 1;">
                             <label>Experience Level</label>
@@ -903,7 +962,7 @@ render_alert($message, $messageType);
                 document.getElementById('modalTitle').value = '';
                 document.getElementById('modalDepartment').value = 'Academic';
                 document.getElementById('modalJobType').value = 'Full-time';
-                document.getElementById('modalLocation').value = 'Main Campus, Abuja';
+                document.getElementById('modalLocation').value = 'New G.R.A Trans-Ekulu, Enugu';
                 document.getElementById('modalExperience').value = '';
                 document.getElementById('modalDeadline').value = '';
                 document.getElementById('modalStatus').value = 'published';
