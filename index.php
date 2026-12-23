@@ -1236,8 +1236,37 @@ try {
             'linear-gradient(135deg, rgba(255,215,0,0.85) 0%, rgba(0, 20, 64,0.85) 100%)']; ?>
         <?php foreach ($heroSlides as $i => $sl):
             $bg = $gradients[(int)$sl['grad'] % 3];
-            if (!empty($sl['image']) && is_file(UPLOAD_PATH . 'site/' . basename($sl['image']))) {
-                $bg = 'linear-gradient(135deg, rgba(0, 20, 64,0.58) 0%, rgba(0, 12, 41,0.50) 100%), url(\'' . BASE_URL . '/uploads/site/' . rawurlencode(basename($sl['image'])) . '\') center top/cover no-repeat';
+            if (!empty($sl['image'])) {
+                $imgFile = UPLOAD_PATH . 'site/' . basename($sl['image']);
+                if (is_file($imgFile)) {
+                    $imgUrl = BASE_URL . '/uploads/site/' . rawurlencode(basename($sl['image']));
+                    $imgInfo = @getimagesize($imgFile);
+                    $isWidePhoto = ($imgInfo && !empty($imgInfo[0]) && !empty($imgInfo[1]) && ($imgInfo[0] / $imgInfo[1]) >= 1.35);
+                    $seamlessBgColor = null;
+                    if (!$isWidePhoto && function_exists('imagecreatefromstring')) {
+                        $rawBytes = @file_get_contents($imgFile);
+                        $gd = $rawBytes ? @imagecreatefromstring($rawBytes) : false;
+                        if ($gd) {
+                            $w = imagesx($gd);
+                            $h = imagesy($gd);
+                            $c1 = imagecolorsforindex($gd, imagecolorat($gd, min(2, $w - 1), min(2, $h - 1)));
+                            $c2 = imagecolorsforindex($gd, imagecolorat($gd, max(0, $w - 3), min(2, $h - 1)));
+                            imagedestroy($gd);
+                            $delta = abs($c1['red'] - $c2['red']) + abs($c1['green'] - $c2['green']) + abs($c1['blue'] - $c2['blue']);
+                            if ($delta <= 45) {
+                                $r = (int)round(($c1['red'] + $c2['red']) / 2);
+                                $g = (int)round(($c1['green'] + $c2['green']) / 2);
+                                $b = (int)round(($c1['blue'] + $c2['blue']) / 2);
+                                $seamlessBgColor = "rgb($r, $g, $b)";
+                            }
+                        }
+                    }
+                    if ($seamlessBgColor) {
+                        $bg = 'linear-gradient(135deg, rgba(0, 20, 64,0.56) 0%, rgba(0, 12, 41,0.48) 100%), url(\'' . $imgUrl . '\') center top/contain no-repeat, ' . $seamlessBgColor;
+                    } else {
+                        $bg = 'linear-gradient(135deg, rgba(0, 20, 64,0.58) 0%, rgba(0, 12, 41,0.50) 100%), url(\'' . $imgUrl . '\') center 18%/cover no-repeat';
+                    }
+                }
             } ?>
         <div class="hero-slide<?php echo $i === 0 ? ' active' : ''; ?>" style="background: <?php echo e($bg); ?>;">
             <div class="container">
