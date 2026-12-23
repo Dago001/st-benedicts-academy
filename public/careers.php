@@ -118,11 +118,14 @@ include __DIR__ . '/../includes/header.php';
     flex-wrap: wrap;
 }
 .hero-cta-buttons .btn {
-    padding: 12px 28px;
-    font-weight: 700;
-    font-size: 1rem;
-    border-radius: 8px;
+    padding: 9px 18px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 6px;
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 .btn-gold {
     background: #ffd700;
@@ -173,16 +176,16 @@ include __DIR__ . '/../includes/header.php';
     box-shadow: 0 8px 20px rgba(0, 20, 64, 0.08);
 }
 .benefit-icon {
-    width: 54px;
-    height: 54px;
-    margin: 0 auto 16px;
-    border-radius: 50%;
-    background: rgba(0, 20, 64, 0.08);
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 14px;
+    border-radius: 10px;
+    background: rgba(0, 20, 64, 0.07);
     color: var(--navy, #001440);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.4rem;
+    font-size: 1.1rem;
 }
 .benefit-card h4 {
     margin: 0 0 8px;
@@ -346,27 +349,57 @@ include __DIR__ . '/../includes/header.php';
 
 .no-vacancies-card {
     text-align: center;
-    padding: 50px 24px;
+    padding: 36px 28px;
     background: #ffffff;
-    border: 2px dashed #cbd5e1;
-    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    max-width: 680px;
+    margin: 0 auto;
 }
-.no-vacancies-card i {
-    font-size: 3rem;
-    color: #94a3b8;
-    margin-bottom: 16px;
+.no-vacancies-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(0, 20, 64, 0.07);
+    color: var(--navy, #001440);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    margin-bottom: 14px;
 }
 .no-vacancies-card h3 {
-    margin: 0 0 8px;
-    font-size: 1.4rem;
-    color: #1e293b;
+    margin: 0 0 10px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #001440;
 }
 .no-vacancies-card p {
-    margin: 0 0 20px;
-    color: #64748b;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
+    margin: 0 auto 22px;
+    color: #475569;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 540px;
+}
+.no-vacancies-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.no-vacancies-actions .btn {
+    padding: 8px 16px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    line-height: 1.3;
+}
+.no-vacancies-actions .btn i {
+    font-size: 0.875rem;
+    margin: 0;
 }
 
 /* ===== APPLICATION FORM SECTION ===== */
@@ -523,9 +556,6 @@ include __DIR__ . '/../includes/header.php';
 <!-- Careers Hero Section -->
 <section class="careers-hero">
     <div class="container">
-        <span class="careers-badge">
-            <i class="fas fa-briefcase"></i> Careers at St. Benedict's
-        </span>
         <h1>Join Our Exceptional Educational Community</h1>
         <p>
             At St. Benedict's Early Years British Academy, we are dedicated to fostering excellence, innovation, and holistic child development. Discover rewarding career opportunities and help shape future global leaders.
@@ -582,7 +612,6 @@ include __DIR__ . '/../includes/header.php';
 <section class="vacancies-section" id="vacancies">
     <div class="container">
         <div class="section-heading-wrapper">
-            <span class="section-tag">Current Openings</span>
             <h2>Published Job Vacancies</h2>
             <p>Explore current career opportunities across our academic and administrative departments.</p>
         </div>
@@ -661,22 +690,19 @@ include __DIR__ . '/../includes/header.php';
                 <?php endforeach; ?>
             </div>
         <?php else: ?>
-            <div class="no-vacancies-card" role="status" aria-live="polite" style="border: 1.5px solid #e2e8f0; max-width: 720px; margin: 0 auto; padding: 48px 32px;">
-                <div style="width: 72px; height: 72px; border-radius: 50%; background: #fef3c7; color: #b45309; display: inline-flex; align-items: center; justify-content: center; font-size: 1.9rem; margin-bottom: 18px;">
+            <div class="no-vacancies-card" role="status" aria-live="polite">
+                <div class="no-vacancies-icon">
                     <i class="fas fa-briefcase"></i>
                 </div>
-                <div style="display: inline-block; background: #fee2e2; color: #991b1b; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 5px 14px; border-radius: 9999px; margin-bottom: 14px;">
-                    Recruitment Currently Closed
-                </div>
-                <h3 style="color: #001440; font-size: 1.55rem; margin-bottom: 12px;">No Job Offers Available at This Time</h3>
-                <p style="color: #475569; font-size: 1rem; line-height: 1.65; max-width: 560px; margin: 0 auto 24px;">
+                <h3>No Job Offers Available at This Time</h3>
+                <p>
                     There are currently <strong>no open job vacancies or recruitment offers</strong> at St. Benedict's Early Years British Academy. New positions will be published on this page as soon as recruitment opens. Please check back later.
                 </p>
-                <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-                    <a href="<?php echo BASE_URL; ?>/public/contact" class="btn btn-primary" style="border-radius: 8px; padding: 11px 22px;">
+                <div class="no-vacancies-actions">
+                    <a href="<?php echo BASE_URL; ?>/public/contact" class="btn btn-primary">
                         <i class="fas fa-envelope"></i> Contact School Office
                     </a>
-                    <a href="<?php echo BASE_URL; ?>/" class="btn btn-outline" style="border-radius: 8px; padding: 11px 22px;">
+                    <a href="<?php echo BASE_URL; ?>/" class="btn btn-outline">
                         <i class="fas fa-home"></i> Return to Home
                     </a>
                 </div>
