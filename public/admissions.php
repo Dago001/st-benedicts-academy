@@ -756,14 +756,14 @@ if (empty($classes)) {
             <div class="info-card animate-fade-in">
                 <i class="fas fa-file-alt"></i>
                 <h3>Admission Requirements</h3>
-                <ul>
+                <ol>
                     <li>Birth certificate (original &amp; copy) - <strong>Required</strong></li>
                     <li>Parent / Guardian 11-digit NIN - <strong>Required</strong></li>
                     <li>Student &amp; Parent passport photographs - <strong>Optional</strong></li>
                     <li>Immunization card (for Day Care &amp; Nursery pupils)</li>
                     <li>Previous school report &amp; Transfer letter (where applicable)</li>
                     <li>Admission form fee (&#8358;<?php echo number_format(ApplicationHelper::APPLICATION_FEE, 0); ?>)</li>
-                </ul>
+                </ol>
             </div>
 
             <div class="info-card animate-fade-in" style="animation-delay: 0.2s;">
