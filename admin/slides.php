@@ -89,7 +89,7 @@ if ($edit || $new): $s = $edit ?: ['title' => '', 'subtitle' => '', 'text' => ''
         <div class="form-group"><label for="grad">Colour (when there is no picture)</label><select class="form-control" id="grad" name="grad"><?php foreach (['Navy &rarr; Red', 'Red &rarr; Gold', 'Gold &rarr; Navy'] as $i => $l): ?><option value="<?php echo $i; ?>" <?php echo (int)$s['grad'] === $i ? 'selected' : ''; ?>><?php echo $l; ?></option><?php endforeach; ?></select></div>
         <div class="form-group"><label for="sort_order">Order</label><input type="number" class="form-control" id="sort_order" name="sort_order" value="<?php echo (int)$s['sort_order']; ?>"></div>
     </div>
-    <div class="form-group"><label for="image">Background picture (optional, wide photo works best)</label>
+    <div class="form-group"><label for="image">Slide picture (optional — wide photos fill the background; portrait/square photos display uncropped beside the headline)</label>
         <?php if (!empty($s['image'])): ?><div><img src="<?php echo e(BASE_URL . '/uploads/site/' . rawurlencode($s['image'])); ?>" alt="" style="max-width:240px;border-radius:8px"></div><label class="checkbox-label"><input type="checkbox" name="clear_image" value="1"> Remove picture</label><?php endif; ?>
         <input type="file" class="form-control" id="image" name="image" accept="image/*"></div>
     <label class="checkbox-label"><input type="checkbox" name="is_active" <?php echo $s['is_active'] ? 'checked' : ''; ?>> Show this slide</label>
