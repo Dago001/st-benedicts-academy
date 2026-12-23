@@ -48,39 +48,73 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         switch ($postAction) {
             case 'upload':
-                if (!isset($_FILES['image']) || $_FILES['image']['error'] === UPLOAD_ERR_NO_FILE) {
-                    $message = 'No image uploaded';
+                // Support both multi-file images[] and single-file image uploads
+                $fileList = [];
+                if (isset($_FILES['images']) && is_array($_FILES['images']['name'])) {
+                    $countFiles = count($_FILES['images']['name']);
+                    for ($fi = 0; $fi < $countFiles; $fi++) {
+                        if ($_FILES['images']['error'][$fi] === UPLOAD_ERR_NO_FILE) continue;
+                        $fileList[] = [
+                            'name'     => $_FILES['images']['name'][$fi],
+                            'type'     => $_FILES['images']['type'][$fi],
+                            'tmp_name' => $_FILES['images']['tmp_name'][$fi],
+                            'error'    => $_FILES['images']['error'][$fi],
+                            'size'     => $_FILES['images']['size'][$fi],
+                        ];
+                    }
+                } elseif (isset($_FILES['image']) && $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE) {
+                    $fileList[] = $_FILES['image'];
+                }
+
+                if (empty($fileList)) {
+                    $message = 'Please select at least one image to upload.';
                     $messageType = 'error';
                     break;
                 }
-                $upload = Security::validateFileUpload($_FILES['image'], ['jpg', 'jpeg', 'png', 'gif']);
-                if (!$upload['valid']) {
-                    $message = 'Invalid file: ' . $upload['message'];
-                    $messageType = 'error';
-                    break;
+
+                $uploadedCount = 0;
+                $failedNames = [];
+                $totalSelected = count($fileList);
+                foreach ($fileList as $idx => $singleFile) {
+                    $upload = Security::validateFileUpload($singleFile, ['jpg', 'jpeg', 'png', 'gif']);
+                    if (!$upload['valid']) {
+                        $failedNames[] = basename((string)$singleFile['name']) . ' (' . $upload['message'] . ')';
+                        continue;
+                    }
+                    $filename = 'gallery_' . time() . '_' . bin2hex(random_bytes(8)) . '.' . $upload['extension'];
+                    $thumbnail = 'thumb_' . $filename;
+                    if (!move_uploaded_file($singleFile['tmp_name'], $galleryDir . $filename)) {
+                        $failedNames[] = basename((string)$singleFile['name']) . ' (move failed)';
+                        continue;
+                    }
+                    @chmod($galleryDir . $filename, 0644);
+                    Security::createThumbnail($galleryDir . $filename, $galleryDir . $thumbnail, 400);
+                    $itemTitle = $totalSelected > 1 ? ($title . ' (' . ($idx + 1) . ')') : $title;
+                    try {
+                        $newId = $db->insert(
+                            "INSERT INTO gallery (title, description, image_path, thumbnail_path, category, is_published, uploaded_by)
+                             VALUES (?, ?, ?, ?, ?, ?, ?)",
+                            [$itemTitle, $description, $filename, $thumbnail, $category, $is_published, $_SESSION['user_id']]
+                        );
+                        Security::logAudit('UPLOADED_IMAGE', 'gallery', $newId);
+                        $uploadedCount++;
+                    } catch (Exception $e) {
+                        $removeFile($filename);
+                        $removeFile($thumbnail);
+                        $failedNames[] = basename((string)$singleFile['name']) . ' (save error)';
+                    }
                 }
-                $filename = 'gallery_' . time() . '_' . bin2hex(random_bytes(8)) . '.' . $upload['extension'];
-                $thumbnail = 'thumb_' . $filename;
-                if (!move_uploaded_file($_FILES['image']['tmp_name'], $galleryDir . $filename)) {
-                    $message = 'Failed to upload image';
-                    $messageType = 'error';
-                    break;
-                }
-                @chmod($galleryDir . $filename, 0644);
-                Security::createThumbnail($galleryDir . $filename, $galleryDir . $thumbnail, 400);
-                try {
-                    $newId = $db->insert(
-                        "INSERT INTO gallery (title, description, image_path, thumbnail_path, category, is_published, uploaded_by)
-                         VALUES (?, ?, ?, ?, ?, ?, ?)",
-                        [$title, $description, $filename, $thumbnail, $category, $is_published, $_SESSION['user_id']]
-                    );
-                    Security::logAudit('UPLOADED_IMAGE', 'gallery', $newId);
-                    $message = 'Image uploaded successfully';
+
+                if ($uploadedCount > 0 && empty($failedNames)) {
+                    $message = $uploadedCount === 1
+                        ? 'Image uploaded successfully.'
+                        : "{$uploadedCount} images uploaded successfully.";
                     $messageType = 'success';
-                } catch (Exception $e) {
-                    $removeFile($filename);
-                    $removeFile($thumbnail);
-                    $message = 'Error saving image';
+                } elseif ($uploadedCount > 0) {
+                    $message = "{$uploadedCount} image(s) uploaded. Skipped: " . implode(', ', $failedNames);
+                    $messageType = 'warning';
+                } else {
+                    $message = 'Upload failed: ' . implode(', ', $failedNames);
                     $messageType = 'error';
                 }
                 break;
@@ -249,14 +283,15 @@ $categories = $db->getRows("SELECT DISTINCT category FROM gallery ORDER BY categ
                         </div>
 
                         <div class="form-group">
-                            <label for="image">Select Image</label>
-                            <input type="file" id="image" name="image" class="form-control-file"
-                                   accept="image/*" required onchange="previewImage(this)">
-                            <small class="form-text">Max file size: 5MB. Allowed: JPG, PNG, GIF</small>
+                            <label for="image">Select Image(s) — You can select multiple photos at once</label>
+                            <input type="file" id="image" name="images[]" class="form-control"
+                                   accept="image/*" multiple required onchange="previewImage(this)">
+                            <small class="form-text">Hold Ctrl / Cmd or Shift to select multiple pictures at once. Max 5MB per photo (JPG, PNG, GIF).</small>
                         </div>
 
-                        <div id="imagePreview" class="image-preview" style="display: none;">
-                            <img id="preview" src="#" alt="Preview">
+                        <div id="imagePreview" class="image-preview" style="display: none; margin-top:10px;">
+                            <div id="previewCountBadge" style="font-size:0.8rem; font-weight:700; color:#001440; margin-bottom:8px;"></div>
+                            <div id="previewGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(88px, 1fr)); gap:8px;"></div>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -618,15 +653,34 @@ function closeModal(modalId) {
 
 function previewImage(input) {
     const preview = document.getElementById('imagePreview');
-    const previewImg = document.getElementById('preview');
+    const grid = document.getElementById('previewGrid');
+    const countBadge = document.getElementById('previewCountBadge');
+    if (!preview || !grid) return;
 
-    if (input.files && input.files[0]) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            previewImg.src = e.target.result;
-            preview.style.display = 'block';
+    grid.innerHTML = '';
+    if (input.files && input.files.length > 0) {
+        const files = Array.from(input.files);
+        if (countBadge) {
+            countBadge.textContent = files.length + (files.length === 1 ? ' photo selected' : ' photos selected');
         }
-        reader.readAsDataURL(input.files[0]);
+        files.forEach(function (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.alt = file.name;
+                img.style.width = '100%';
+                img.style.height = '76px';
+                img.style.objectFit = 'cover';
+                img.style.borderRadius = '8px';
+                img.style.border = '1px solid #cbd5e1';
+                grid.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+        });
+        preview.style.display = 'block';
+    } else {
+        preview.style.display = 'none';
     }
 }
 
