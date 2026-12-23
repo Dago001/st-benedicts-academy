@@ -370,7 +370,15 @@ class Security {
             return ['valid' => false, 'message' => 'Invalid upload'];
         }
         if ($file['error'] !== UPLOAD_ERR_OK) {
-            return ['valid' => false, 'message' => 'Upload failed'];
+            $errMap = [
+                UPLOAD_ERR_INI_SIZE   => 'File exceeds server upload limit (' . (ini_get('upload_max_filesize') ?: '2M') . ')',
+                UPLOAD_ERR_FORM_SIZE  => 'File exceeds form upload limit',
+                UPLOAD_ERR_PARTIAL    => 'Upload was interrupted; please retry',
+                UPLOAD_ERR_NO_FILE    => 'No file was uploaded',
+                UPLOAD_ERR_NO_TMP_DIR => 'Server temporary upload folder missing',
+                UPLOAD_ERR_CANT_WRITE => 'Server could not save the uploaded file',
+            ];
+            return ['valid' => false, 'message' => $errMap[$file['error']] ?? 'Upload failed'];
         }
         if ($file['size'] > MAX_FILE_SIZE) {
             return ['valid' => false, 'message' => 'File too large (max 5MB)'];

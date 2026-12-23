@@ -808,6 +808,50 @@ window.onclick = function(event) {
     }
 }
 
+// Client-side image optimizer: automatically resizes/compresses large photos (>1.2MB or >1920px)
+// so high-res PNGs and phone photos never hit shared-hosting upload_max_filesize limits.
+function optimizeImageForUpload(file) {
+    return new Promise(function (resolve) {
+        if (!file || !file.type || file.type === 'image/gif' || !file.type.startsWith('image/')) {
+            return resolve(file);
+        }
+        if (file.size <= 1200 * 1024) {
+            return resolve(file);
+        }
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = function () {
+            URL.revokeObjectURL(url);
+            const maxDim = 1920;
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (w > maxDim || h > maxDim) {
+                const scale = Math.min(maxDim / w, maxDim / h);
+                w = Math.max(1, Math.round(w * scale));
+                h = Math.max(1, Math.round(h * scale));
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return resolve(file);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            canvas.toBlob(function (blob) {
+                if (!blob || blob.size >= file.size) return resolve(file);
+                const baseName = file.name.replace(/\.[^.]+$/, '');
+                resolve(new File([blob], baseName + '.jpg', { type: 'image/jpeg' }));
+            }, 'image/jpeg', 0.86);
+        };
+        img.onerror = function () {
+            URL.revokeObjectURL(url);
+            resolve(file);
+        };
+        img.src = url;
+    });
+}
+
 // Sequential multi-image upload so large batches never exceed PHP post_max_size
 const galleryUploadForm = document.getElementById('galleryUploadForm');
 if (galleryUploadForm && window.fetch && window.FormData) {
@@ -845,6 +889,8 @@ if (galleryUploadForm && window.fetch && window.FormData) {
             if (progressText) progressText.textContent = `Uploading photo ${i + 1} of ${files.length}: ${files[i].name}`;
             if (progressBar) progressBar.style.width = pct + '%';
 
+            const readyFile = await optimizeImageForUpload(files[i]);
+
             const fd = new FormData();
             fd.append('csrf_token', csrfToken);
             fd.append('action', 'upload');
@@ -855,7 +901,7 @@ if (galleryUploadForm && window.fetch && window.FormData) {
             if (isPublished) fd.append('is_published', '1');
             fd.append('batch_total', String(files.length));
             fd.append('batch_index', String(i + 1));
-            fd.append('images[]', files[i]);
+            fd.append('images[]', readyFile, readyFile.name);
 
             try {
                 const resp = await fetch('<?php echo BASE_URL; ?>/admin/gallery?ajax=1', {
