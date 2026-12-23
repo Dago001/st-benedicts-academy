@@ -285,20 +285,29 @@ $categories = $db->getRows("SELECT DISTINCT category FROM gallery ORDER BY categ
             <div class="card-body">
                 <?php if (!empty($images)): ?>
                 <div class="gallery-grid">
-                    <?php foreach ($images as $image): ?>
-                    <div class="gallery-item" data-category="<?php echo e($image['category']); ?>">
+                    <?php foreach ($images as $image):
+                        $thumbFile = !empty($image['thumbnail_path']) && is_file($galleryDir . basename($image['thumbnail_path']))
+                            ? basename($image['thumbnail_path'])
+                            : basename((string)($image['image_path'] ?? ''));
+                    ?>
+                    <div class="gallery-item"
+                         data-id="<?php echo (int)$image['id']; ?>"
+                         data-title="<?php echo e($image['title']); ?>"
+                         data-description="<?php echo e($image['description'] ?? ''); ?>"
+                         data-category="<?php echo e($image['category']); ?>"
+                         data-published="<?php echo !empty($image['is_published']) ? '1' : '0'; ?>">
                         <div class="gallery-image">
-                            <img src="<?php echo BASE_URL; ?>/uploads/gallery/<?php echo e($image['thumbnail_path']); ?>"
+                            <img src="<?php echo BASE_URL; ?>/uploads/gallery/<?php echo e($thumbFile); ?>"
                                  alt="<?php echo htmlspecialchars($image['title']); ?>">
+                            <input type="checkbox" class="gallery-select" value="<?php echo e($image['id']); ?>" aria-label="Select image">
                             <div class="gallery-actions">
-                                <input type="checkbox" class="gallery-select" value="<?php echo e($image['id']); ?>">
-                                <button class="btn-icon" onclick="editImage(<?php echo e($image['id']); ?>)" title="Edit">
+                                <button type="button" class="btn-icon" onclick="editImage(<?php echo (int)$image['id']; ?>)" title="Edit">
                                     <i class="fas fa-edit"></i>
                                 </button>
-                                <button class="btn-icon text-danger" onclick="deleteImage(<?php echo e($image['id']); ?>)" title="Delete">
+                                <button type="button" class="btn-icon text-danger" onclick="deleteImage(<?php echo (int)$image['id']; ?>)" title="Delete">
                                     <i class="fas fa-trash"></i>
                                 </button>
-                                <a href="<?php echo BASE_URL; ?>/uploads/gallery/<?php echo e($image['image_path']); ?>"
+                                <a href="<?php echo BASE_URL; ?>/uploads/gallery/<?php echo e(basename((string)$image['image_path'])); ?>"
                                    class="btn-icon" target="_blank" title="View Full Size">
                                     <i class="fas fa-external-link-alt"></i>
                                 </a>
@@ -445,8 +454,8 @@ $categories = $db->getRows("SELECT DISTINCT category FROM gallery ORDER BY categ
     right: 10px;
     display: flex;
     gap: 5px;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    opacity: 1;
+    transition: opacity 0.2s ease;
 }
 
 .gallery-item:hover .gallery-actions {
@@ -467,6 +476,57 @@ $categories = $db->getRows("SELECT DISTINCT category FROM gallery ORDER BY categ
     width: 20px;
     height: 20px;
     cursor: pointer;
+    z-index: 2;
+    accent-color: #001440;
+}
+
+#uploadModal.modal,
+#editModal.modal {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 100000 !important;
+    background: rgba(0, 11, 38, 0.72) !important;
+    backdrop-filter: blur(5px) !important;
+    opacity: 1 !important;
+    overflow-y: auto !important;
+    padding: 28px 16px !important;
+}
+
+#uploadModal .modal-content,
+#editModal .modal-content {
+    background: #ffffff !important;
+    max-width: 540px !important;
+    margin: 30px auto !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    box-shadow: 0 24px 60px rgba(0, 11, 38, 0.4) !important;
+    opacity: 1 !important;
+}
+
+#uploadModal .modal-header,
+#editModal .modal-header {
+    background: #f8fafc !important;
+    padding: 16px 20px !important;
+    border-bottom: 1px solid #e5eaf2 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+#uploadModal .modal-body,
+#editModal .modal-body {
+    background: #ffffff !important;
+    padding: 18px 20px !important;
+}
+
+#uploadModal .modal-footer,
+#editModal .modal-footer {
+    background: #f8fafc !important;
+    padding: 14px 20px !important;
+    border-top: 1px solid #e5eaf2 !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
 }
 
 .gallery-info {
@@ -571,19 +631,14 @@ function previewImage(input) {
 }
 
 function editImage(id) {
-    // Fetch image details via AJAX
-    fetch(`../api/get-gallery-image?id=${id}`)
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                document.getElementById('edit_id').value = data.image.id;
-                document.getElementById('edit_title').value = data.image.title;
-                document.getElementById('edit_description').value = data.image.description;
-                document.getElementById('edit_category').value = data.image.category;
-                document.getElementById('edit_published').checked = data.image.is_published == 1;
-                document.getElementById('editModal').style.display = 'block';
-            }
-        });
+    const card = document.querySelector('.gallery-item[data-id="' + id + '"]');
+    if (!card) return;
+    document.getElementById('edit_id').value = id;
+    document.getElementById('edit_title').value = card.dataset.title || '';
+    document.getElementById('edit_description').value = card.dataset.description || '';
+    document.getElementById('edit_category').value = card.dataset.category || 'general';
+    document.getElementById('edit_published').checked = card.dataset.published === '1';
+    document.getElementById('editModal').style.display = 'block';
 }
 
 function deleteImage(id) {

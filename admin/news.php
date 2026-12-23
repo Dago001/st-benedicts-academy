@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $edit = isset($_GET['edit']) ? $db->getRow('SELECT * FROM news_events WHERE id = ?', [(int)$_GET['edit']]) : null;
-$items = $db->getRows('SELECT id, title, type, event_date, is_published, is_featured, created_at FROM news_events ORDER BY created_at DESC LIMIT 100');
+$newsItems = $db->getRows('SELECT id, title, type, event_date, is_published, is_featured, created_at FROM news_events ORDER BY created_at DESC LIMIT 100') ?: [];
 
 $pageTitle = 'News & Events';
 $extraCSS = ['admin.css', 'dashboard.css'];
@@ -96,16 +96,16 @@ render_alert($message, $messageType);
     <div class="form-actions"><button class="btn btn-primary" type="submit"><i class="fas fa-save"></i> Save</button></div>
 </form></div></div>
 
-<div class="card"><div class="card-header"><h3>All items (<?php echo count($items); ?>)</h3></div><div class="card-body"><div class="table-responsive"><table class="table"><thead><tr><th>Title</th><th>Type</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody>
-<?php foreach ($items as $it): ?><tr>
-    <td><?php echo e($it['title']); ?><?php echo $it['is_featured'] ? ' <i class="fas fa-star" title="Featured"></i>' : ''; ?></td><td><?php echo e(ucfirst($it['type'])); ?></td>
+<div class="card"><div class="card-header"><h3>All News &amp; Events (<?php echo count($newsItems); ?>)</h3></div><div class="card-body"><div class="table-responsive"><table class="table"><thead><tr><th>Title</th><th>Type</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+<?php foreach ($newsItems as $it): ?><tr>
+    <td><strong><?php echo e($it['title']); ?></strong><?php echo !empty($it['is_featured']) ? ' <i class="fas fa-star" style="color:var(--brand-gold);" title="Featured"></i>' : ''; ?></td><td><span class="badge badge-navy"><?php echo e(ucfirst($it['type'])); ?></span></td>
     <td><?php echo e(formatDate($it['type'] === 'event' ? $it['event_date'] : $it['created_at'], 'd M Y')); ?></td>
-    <td><?php echo $it['is_published'] ? 'Published' : 'Draft'; ?></td>
+    <td><span class="badge <?php echo !empty($it['is_published']) ? 'badge-success' : 'badge-warning'; ?>"><?php echo !empty($it['is_published']) ? 'Published' : 'Draft'; ?></span></td>
     <td class="action-buttons"><a class="btn-icon" href="?edit=<?php echo (int)$it['id']; ?>" title="Edit"><i class="fas fa-edit"></i></a>
         <a class="btn-icon" href="<?php echo e(BASE_URL); ?>/public/news-detail?id=<?php echo (int)$it['id']; ?>" target="_blank" rel="noopener" title="View"><i class="fas fa-eye"></i></a>
         <form method="POST" style="display:inline" onsubmit="return confirm('Delete this item?')"><?php echo csrf_field(); ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?php echo (int)$it['id']; ?>">
         <button class="btn-icon text-danger" type="submit" title="Delete"><i class="fas fa-trash"></i></button></form></td></tr>
 <?php endforeach; ?>
-<?php if (!$items): ?><tr><td colspan="5" class="text-center text-muted">Nothing published yet.</td></tr><?php endif; ?>
+<?php if (empty($newsItems)): ?><tr><td colspan="5" class="text-center text-muted">Nothing published yet.</td></tr><?php endif; ?>
 </tbody></table></div></div></div>
 <?php dashboard_close(); include __DIR__ . '/../includes/footer.php';

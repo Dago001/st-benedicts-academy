@@ -1527,9 +1527,9 @@ try {
                 <div class="news-card">
                     <div class="news-image">
                         <?php if (!empty($item['image_path']) && file_exists(__DIR__ . '/../uploads/news/' . $item['image_path'])): ?>
-                        <img src="<?php echo BASE_URL; ?>/uploads/news/<?php echo e($item['image_path']); ?>" alt="<?php echo htmlspecialchars($item['title']); ?>" onerror="this.onerror=null; this.src='<?php echo BASE_URL; ?>/assets/images/news-placeholder.jpg';">
+                        <img src="<?php echo BASE_URL; ?>/uploads/news/<?php echo e($item['image_path']); ?>" alt="<?php echo htmlspecialchars($item['title']); ?>" onerror="this.onerror=null; this.src='<?php echo BASE_URL; ?>/assets/images/school-logo-share.jpg';">
                         <?php else: ?>
-                        <img src="<?php echo BASE_URL; ?>/assets/images/news-placeholder.jpg" alt="News">
+                        <img src="<?php echo BASE_URL; ?>/assets/images/school-logo-share.jpg" alt="News">
                         <?php endif; ?>
                         <div class="news-date">
                             <span class="day"><?php echo date('d', strtotime($item['created_at'])); ?></span>
@@ -1550,7 +1550,7 @@ try {
                 <!-- Fallback news items -->
                 <div class="news-card">
                     <div class="news-image">
-                        <img src="<?php echo BASE_URL; ?>/assets/images/news-1.jpg" alt="News" onerror="this.onerror=null; this.src='<?php echo BASE_URL; ?>/assets/images/news-placeholder.jpg';">
+                        <img src="<?php echo BASE_URL; ?>/assets/images/news-1.jpg" alt="News" onerror="this.onerror=null; this.src='<?php echo BASE_URL; ?>/assets/images/school-logo-share.jpg';">
                         <div class="news-date">
                             <span class="day">15</span>
                             <span class="month">Jan</span>
@@ -1567,7 +1567,7 @@ try {
                 </div>
                 <div class="news-card">
                     <div class="news-image">
-                        <img src="<?php echo BASE_URL; ?>/assets/images/news-2.jpg" alt="News" onerror="this.onerror=null; this.src='<?php echo BASE_URL; ?>/assets/images/news-placeholder.jpg';">
+                        <img src="<?php echo BASE_URL; ?>/assets/images/news-2.jpg" alt="News" onerror="this.onerror=null; this.src='<?php echo BASE_URL; ?>/assets/images/school-logo-share.jpg';">
                         <div class="news-date">
                             <span class="day">10</span>
                             <span class="month">Jan</span>
@@ -1584,7 +1584,7 @@ try {
                 </div>
                 <div class="news-card">
                     <div class="news-image">
-                        <img src="<?php echo BASE_URL; ?>/assets/images/news-3.jpg" alt="News" onerror="this.onerror=null; this.src='<?php echo BASE_URL; ?>/assets/images/news-placeholder.jpg';">
+                        <img src="<?php echo BASE_URL; ?>/assets/images/news-3.jpg" alt="News" onerror="this.onerror=null; this.src='<?php echo BASE_URL; ?>/assets/images/school-logo-share.jpg';">
                         <div class="news-date">
                             <span class="day">05</span>
                             <span class="month">Jan</span>
