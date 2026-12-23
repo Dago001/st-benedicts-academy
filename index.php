@@ -156,57 +156,48 @@ try {
         min-width: 180px;
     }
 
-    /* Split Hero Layout (automatically used for portrait/square slide photos so faces are never cropped) */
-    .hero-split-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
-        align-items: center;
-        gap: 36px;
+    /* Full-Background Adaptive Image Layers (keeps full subject visible for any aspect ratio) */
+    .hero-slide-has-image {
+        overflow: hidden;
+    }
+    .hero-slide-has-image > .container {
+        position: relative;
+        z-index: 3;
+    }
+    .hero-bg-blur {
+        position: absolute;
+        inset: -24px;
+        background-size: cover;
+        background-position: center;
+        filter: blur(22px) brightness(0.65);
+        transform: scale(1.08);
+        z-index: 0;
+        pointer-events: none;
+    }
+    .hero-bg-main {
+        position: absolute;
+        inset: 0;
         width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
     }
-    .hero-split-grid .hero-content {
-        text-align: left;
-        margin: 0;
-        max-width: 100%;
+    .hero-bg-main.is-wide {
+        object-fit: cover;
+        object-position: center 20%;
     }
-    .hero-split-grid .hero-buttons {
-        justify-content: flex-start;
-    }
-    .hero-split-media {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-    .hero-split-media img {
-        display: block;
-        max-height: min(440px, 52vh);
-        max-width: 100%;
-        width: auto;
-        height: auto;
+    .hero-bg-main.is-fit {
         object-fit: contain;
-        object-position: top center;
-        border-radius: 14px;
-        background: #ffffff;
-        padding: 8px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-        border: 2px solid rgba(255, 215, 0, 0.35);
+        object-position: center top;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.92) 12%, rgba(0, 0, 0, 0.92) 88%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.92) 12%, rgba(0, 0, 0, 0.92) 88%, transparent 100%);
     }
-
-    @media (max-width: 992px) {
-        .hero-split-grid {
-            grid-template-columns: 1fr;
-            gap: 20px;
-            text-align: center;
-        }
-        .hero-split-grid .hero-content {
-            text-align: center;
-        }
-        .hero-split-grid .hero-buttons {
-            justify-content: center;
-        }
-        .hero-split-media img {
-            max-height: 230px;
-        }
+    .hero-bg-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(0, 20, 64, 0.56) 0%, rgba(0, 12, 41, 0.48) 100%);
+        z-index: 2;
+        pointer-events: none;
     }
 
     /* Slider Controls */
@@ -1289,24 +1280,25 @@ try {
             'linear-gradient(135deg, rgba(255,215,0,0.85) 0%, rgba(0, 20, 64,0.85) 100%)']; ?>
         <?php foreach ($heroSlides as $i => $sl):
             $bg = $gradients[(int)$sl['grad'] % 3];
-            $splitImageUrl = null;
+            $slideImgUrl = null;
+            $isWidePhoto = true;
             if (!empty($sl['image'])) {
                 $imgFile = UPLOAD_PATH . 'site/' . basename($sl['image']);
                 if (is_file($imgFile)) {
-                    $imgUrl = BASE_URL . '/uploads/site/' . rawurlencode(basename($sl['image']));
+                    $slideImgUrl = BASE_URL . '/uploads/site/' . rawurlencode(basename($sl['image']));
                     $imgInfo = @getimagesize($imgFile);
                     $isWidePhoto = ($imgInfo && !empty($imgInfo[0]) && !empty($imgInfo[1]) && ($imgInfo[0] / $imgInfo[1]) >= 1.35);
-                    if ($isWidePhoto) {
-                        $bg = 'linear-gradient(135deg, rgba(0, 20, 64,0.62) 0%, rgba(0, 12, 41,0.55) 100%), url(\'' . $imgUrl . '\') center 20%/cover no-repeat';
-                    } else {
-                        // Portrait or square photo: display cleanly uncropped beside the headline
-                        $splitImageUrl = $imgUrl;
-                    }
                 }
             } ?>
-        <div class="hero-slide<?php echo $i === 0 ? ' active' : ''; ?><?php echo $splitImageUrl ? ' hero-slide-split' : ''; ?>" style="background: <?php echo e($bg); ?>;">
+        <div class="hero-slide<?php echo $i === 0 ? ' active' : ''; ?><?php echo $slideImgUrl ? ' hero-slide-has-image' : ''; ?>"<?php echo !$slideImgUrl ? ' style="background: ' . e($bg) . ';"' : ''; ?>>
+            <?php if ($slideImgUrl): ?>
+                <?php if (!$isWidePhoto): ?>
+                    <div class="hero-bg-blur" style="background-image: url('<?php echo e($slideImgUrl); ?>');"></div>
+                <?php endif; ?>
+                <img class="hero-bg-main <?php echo $isWidePhoto ? 'is-wide' : 'is-fit'; ?>" src="<?php echo e($slideImgUrl); ?>" alt="" aria-hidden="true">
+                <div class="hero-bg-overlay"></div>
+            <?php endif; ?>
             <div class="container">
-                <?php if ($splitImageUrl): ?><div class="hero-split-grid"><?php endif; ?>
                 <div class="hero-content">
                     <?php if ($sl['subtitle'] !== '' && $sl['subtitle'] !== null): ?><span class="hero-subtitle"><?php echo e($sl['subtitle']); ?></span><?php endif; ?>
                     <h1 class="hero-title"><?php echo preg_replace('/\*([^*]+)\*/', '<span>$1</span>', e($sl['title'])); ?></h1>
@@ -1321,12 +1313,6 @@ try {
                         <?php if (!empty($sl['btn2_label'])): ?><a href="<?php echo e(cms_link($sl['btn2_url'])); ?>" class="btn btn-outline-light btn-large"><?php echo e($sl['btn2_label']); ?></a><?php endif; ?>
                     </div>
                 </div>
-                <?php if ($splitImageUrl): ?>
-                    <div class="hero-split-media">
-                        <img src="<?php echo e($splitImageUrl); ?>" alt="<?php echo e(str_replace('*', '', $sl['title'])); ?>">
-                    </div>
-                </div>
-                <?php endif; ?>
             </div>
         </div>
         <?php endforeach; ?>
