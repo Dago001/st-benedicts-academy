@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $edit = isset($_GET['edit']) ? $db->getRow('SELECT * FROM news_events WHERE id = ?', [(int)$_GET['edit']]) : null;
-$newsItems = $db->getRows('SELECT id, title, type, event_date, is_published, is_featured, created_at FROM news_events ORDER BY created_at DESC LIMIT 100') ?: [];
+$newsItems = $db->getRows('SELECT id, title, type, event_date, image_path, is_published, is_featured, created_at FROM news_events ORDER BY created_at DESC LIMIT 100') ?: [];
 
 $pageTitle = 'News & Events';
 $extraCSS = ['admin.css', 'dashboard.css'];
@@ -77,8 +77,19 @@ include __DIR__ . '/../includes/header.php';
 dashboard_open('admin', 'News & Events', $edit ? '<a class="btn btn-secondary" href="news">Cancel edit</a>' : '');
 render_alert($message, $messageType);
 ?>
+<div class="card" style="margin-bottom: 18px; border: 1px solid #dbeafe; background: #f8fafc;">
+    <div class="card-body" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 18px;">
+        <div style="font-size: 0.9rem; color: #334155;">
+            <strong style="color: #001440;"><i class="fas fa-newspaper"></i> Live Website Sync:</strong>
+            Published posts automatically appear in <strong>Latest News &amp; Events</strong> on the Home page and on the <strong>News &amp; Events</strong> page.
+        </div>
+        <a href="<?php echo e(BASE_URL); ?>/public/news" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
+            <i class="fas fa-external-link-alt"></i> View Public News Page
+        </a>
+    </div>
+</div>
 <div class="card"><div class="card-header"><h3><?php echo $edit ? 'Edit item' : 'Add news or event'; ?></h3></div><div class="card-body">
-<form method="POST" enctype="multipart/form-data">
+<form method="POST" enctype="multipart/form-data" id="newsPublishForm">
     <?php echo csrf_field(); ?><input type="hidden" name="action" value="save"><input type="hidden" name="id" value="<?php echo (int)($edit['id'] ?? 0); ?>">
     <div class="form-row">
         <div class="form-group" style="flex:2"><label for="title">Title *</label><input class="form-control" id="title" name="title" required maxlength="200" value="<?php echo e($edit['title'] ?? ''); ?>"></div>
@@ -90,7 +101,15 @@ render_alert($message, $messageType);
         <div class="form-group"><label for="venue">Venue</label><input class="form-control" id="venue" name="venue" maxlength="255" value="<?php echo e($edit['venue'] ?? ''); ?>"></div>
     </div>
     <div class="form-group"><label for="content">Content *</label><textarea class="form-control" id="content" name="content" rows="6" required><?php echo e($edit['content'] ?? ''); ?></textarea></div>
-    <div class="form-group"><label for="image">Image (JPG, PNG, GIF - max 5MB)</label><input type="file" class="form-control" id="image" name="image" accept="image/*"></div>
+    <div class="form-group">
+        <label for="image">Cover Image (JPG, PNG, GIF — large photos are automatically optimized)</label>
+        <?php if (!empty($edit['image_path']) && is_file($newsDir . basename($edit['image_path']))): ?>
+            <div style="margin-bottom: 8px;">
+                <img src="<?php echo e(BASE_URL . '/uploads/news/' . rawurlencode(basename($edit['image_path']))); ?>" alt="" style="max-width: 180px; max-height: 110px; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1;">
+            </div>
+        <?php endif; ?>
+        <input type="file" class="form-control" id="image" name="image" accept="image/*">
+    </div>
     <label class="checkbox-label"><input type="checkbox" name="is_published" <?php echo !$edit || $edit['is_published'] ? 'checked' : ''; ?>> Published</label>
     <label class="checkbox-label"><input type="checkbox" name="is_featured" <?php echo !empty($edit['is_featured']) ? 'checked' : ''; ?>> Featured</label>
     <div class="form-actions"><button class="btn btn-primary" type="submit"><i class="fas fa-save"></i> Save</button></div>
@@ -108,4 +127,61 @@ render_alert($message, $messageType);
 <?php endforeach; ?>
 <?php if (empty($newsItems)): ?><tr><td colspan="5" class="text-center text-muted">Nothing published yet.</td></tr><?php endif; ?>
 </tbody></table></div></div></div>
+<script nonce="<?php echo CSP_NONCE; ?>">
+(function () {
+    const form = document.getElementById('newsPublishForm');
+    const fileInput = document.getElementById('image');
+    if (!form || !fileInput || !window.DataTransfer) return;
+    let optimizing = false;
+    form.addEventListener('submit', function (e) {
+        if (optimizing) return;
+        const file = fileInput.files && fileInput.files[0];
+        if (!file || !file.type || file.type === 'image/gif' || !file.type.startsWith('image/') || file.size <= 1200 * 1024) {
+            return;
+        }
+        e.preventDefault();
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = function () {
+            URL.revokeObjectURL(url);
+            const maxDim = 1600;
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (w > maxDim || h > maxDim) {
+                const scale = Math.min(maxDim / w, maxDim / h);
+                w = Math.max(1, Math.round(w * scale));
+                h = Math.max(1, Math.round(h * scale));
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+                canvas.toBlob(function (blob) {
+                    if (blob && blob.size < file.size) {
+                        const dt = new DataTransfer();
+                        const base = file.name.replace(/\.[^.]+$/, '');
+                        dt.items.add(new File([blob], base + '.jpg', { type: 'image/jpeg' }));
+                        fileInput.files = dt.files;
+                    }
+                    optimizing = true;
+                    form.submit();
+                }, 'image/jpeg', 0.86);
+            } else {
+                optimizing = true;
+                form.submit();
+            }
+        };
+        img.onerror = function () {
+            URL.revokeObjectURL(url);
+            optimizing = true;
+            form.submit();
+        };
+        img.src = url;
+    });
+})();
+</script>
 <?php dashboard_close(); include __DIR__ . '/../includes/footer.php';

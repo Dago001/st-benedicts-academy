@@ -42,9 +42,14 @@ try {
         'years' => max(1, (int)date('Y') - (int)cms('school.founded_year'))
     ];
 
-    // Fetch latest news
+    // Fetch latest published news & events (both types reflect from Admin -> News & Events)
     $news = $db->getRows(
-        "SELECT * FROM news_events WHERE type = 'news' AND is_published = 1 ORDER BY created_at DESC LIMIT 3"
+        "SELECT n.*, u.first_name, u.last_name
+         FROM news_events n
+         LEFT JOIN users u ON n.created_by = u.id
+         WHERE n.is_published = 1
+         ORDER BY n.created_at DESC
+         LIMIT 3"
     );
 
     // Fetch upcoming events
@@ -1550,89 +1555,52 @@ try {
         <h2 class="section-title text-center"><?php echo cms_e('home.news_title'); ?></h2>
         <p class="section-subtitle text-center"><?php echo cms_e('home.news_subtitle'); ?></p>
 
+        <?php if (!empty($news)): ?>
         <div class="news-grid">
-            <?php if (!empty($news)): ?>
-                <?php foreach ($news as $item): ?>
-                <div class="news-card">
-                    <div class="news-image">
-                        <?php if (!empty($item['image_path']) && file_exists(__DIR__ . '/../uploads/news/' . $item['image_path'])): ?>
-                        <img src="<?php echo BASE_URL; ?>/uploads/news/<?php echo e($item['image_path']); ?>" alt="<?php echo htmlspecialchars($item['title']); ?>" onerror="this.onerror=null; this.src='<?php echo BASE_URL; ?>/assets/images/school-logo-share.jpg';">
+            <?php foreach ($news as $item):
+                $newsImgFile = !empty($item['image_path']) ? basename($item['image_path']) : '';
+                $hasNewsImg = ($newsImgFile !== '' && is_file(UPLOAD_PATH . 'news/' . $newsImgFile));
+                $displayDate = ($item['type'] === 'event' && !empty($item['event_date'])) ? $item['event_date'] : $item['created_at'];
+                $authorName = trim(($item['first_name'] ?? '') . ' ' . ($item['last_name'] ?? '')) ?: 'Admin';
+                $detailUrl = BASE_URL . '/public/news-detail?id=' . (int)$item['id'];
+            ?>
+            <div class="news-card">
+                <div class="news-image">
+                    <a href="<?php echo e($detailUrl); ?>">
+                        <?php if ($hasNewsImg): ?>
+                        <img src="<?php echo BASE_URL; ?>/uploads/news/<?php echo e(rawurlencode($newsImgFile)); ?>" alt="<?php echo e($item['title']); ?>" onerror="this.onerror=null; this.src='<?php echo BASE_URL; ?>/assets/images/school-logo-share.jpg';">
                         <?php else: ?>
-                        <img src="<?php echo BASE_URL; ?>/assets/images/school-logo-share.jpg" alt="News">
+                        <img src="<?php echo BASE_URL; ?>/assets/images/school-logo-share.jpg" alt="<?php echo e($item['title']); ?>">
                         <?php endif; ?>
-                        <div class="news-date">
-                            <span class="day"><?php echo date('d', strtotime($item['created_at'])); ?></span>
-                            <span class="month"><?php echo date('M', strtotime($item['created_at'])); ?></span>
-                        </div>
-                    </div>
-                    <div class="news-content">
-                        <h3><a href="<?php echo BASE_URL; ?>/public/news-detail?id=<?php echo e($item['id']); ?>"><?php echo htmlspecialchars($item['title']); ?></a></h3>
-                        <p><?php echo htmlspecialchars(mb_substr($item['content'], 0, 120)); ?>...</p>
-                        <div class="news-meta">
-                            <span class="news-author"><i class="far fa-user"></i> Admin</span>
-                            <a href="<?php echo BASE_URL; ?>/public/news-detail?id=<?php echo e($item['id']); ?>" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-                        </div>
+                    </a>
+                    <div class="news-date">
+                        <span class="day"><?php echo date('d', strtotime($displayDate)); ?></span>
+                        <span class="month"><?php echo date('M', strtotime($displayDate)); ?></span>
                     </div>
                 </div>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <!-- Fallback news items -->
-                <div class="news-card">
-                    <div class="news-image">
-                        <img src="<?php echo BASE_URL; ?>/assets/images/news-1.jpg" alt="News" onerror="this.onerror=null; this.src='<?php echo BASE_URL; ?>/assets/images/school-logo-share.jpg';">
-                        <div class="news-date">
-                            <span class="day">15</span>
-                            <span class="month">Jan</span>
-                        </div>
-                    </div>
-                    <div class="news-content">
-                        <h3><a href="#">New Academic Year Begins</a></h3>
-                        <p>We welcome all students to the 2024-2025 academic year. May it be a year of growth and achievement...</p>
-                        <div class="news-meta">
-                            <span class="news-author"><i class="far fa-user"></i> Admin</span>
-                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-                        </div>
+                <div class="news-content">
+                    <h3><a href="<?php echo e($detailUrl); ?>"><?php echo e($item['title']); ?></a></h3>
+                    <p><?php echo e(mb_substr(strip_tags((string)$item['content']), 0, 120)); ?><?php echo mb_strlen(strip_tags((string)$item['content'])) > 120 ? '...' : ''; ?></p>
+                    <div class="news-meta">
+                        <span class="news-author"><i class="far fa-user"></i> <?php echo e($authorName); ?></span>
+                        <a href="<?php echo e($detailUrl); ?>" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
-                <div class="news-card">
-                    <div class="news-image">
-                        <img src="<?php echo BASE_URL; ?>/assets/images/news-2.jpg" alt="News" onerror="this.onerror=null; this.src='<?php echo BASE_URL; ?>/assets/images/school-logo-share.jpg';">
-                        <div class="news-date">
-                            <span class="day">10</span>
-                            <span class="month">Jan</span>
-                        </div>
-                    </div>
-                    <div class="news-content">
-                        <h3><a href="#">Open Day Announcement</a></h3>
-                        <p>Join us for our Annual Open Day on January 20th. Meet our teachers and tour our facilities...</p>
-                        <div class="news-meta">
-                            <span class="news-author"><i class="far fa-user"></i> Admin</span>
-                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="news-card">
-                    <div class="news-image">
-                        <img src="<?php echo BASE_URL; ?>/assets/images/news-3.jpg" alt="News" onerror="this.onerror=null; this.src='<?php echo BASE_URL; ?>/assets/images/school-logo-share.jpg';">
-                        <div class="news-date">
-                            <span class="day">05</span>
-                            <span class="month">Jan</span>
-                        </div>
-                    </div>
-                    <div class="news-content">
-                        <h3><a href="#">Sports Day Success</a></h3>
-                        <p>Our annual Sports Day was a huge success with all children participating in various fun activities...</p>
-                        <div class="news-meta">
-                            <span class="news-author"><i class="far fa-user"></i> Admin</span>
-                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-            <?php endif; ?>
+            </div>
+            <?php endforeach; ?>
         </div>
+        <?php else: ?>
+        <div style="text-align: center; padding: 36px 24px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; max-width: 620px; margin: 0 auto;">
+            <div style="width: 44px; height: 44px; margin: 0 auto 12px; border-radius: 10px; background: rgba(0, 20, 64, 0.07); color: #001440; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem;">
+                <i class="fas fa-newspaper"></i>
+            </div>
+            <h3 style="margin: 0 0 8px; color: #001440; font-size: 1.2rem;">No News or Events Published Yet</h3>
+            <p style="margin: 0; color: #64748b; font-size: 0.94rem;">School news, announcements, and upcoming events will appear here as soon as they are published.</p>
+        </div>
+        <?php endif; ?>
 
         <div class="text-center mt-4">
-            <a href="<?php echo BASE_URL; ?>/public/news" class="btn btn-primary">View All News</a>
+            <a href="<?php echo BASE_URL; ?>/public/news" class="btn btn-primary">View All News &amp; Events</a>
         </div>
     </div>
 </section>
