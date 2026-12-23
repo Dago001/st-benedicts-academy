@@ -69,9 +69,15 @@ if (!function_exists('nav_sections')) {
             ];
 
             if ($isAdmin) {
+                $sections['WEBSITE & MEDIA'] = [
+                    ['news', 'News & Events', 'fa-newspaper', ''],
+                    ['gallery', 'Photo Gallery', 'fa-images', ''],
+                    ['popups', 'Website Pop-Ups', 'fa-window-restore', 'accent-orange'],
+                    ['slides', 'Home Slider', 'fa-photo-video', ''],
+                    ['site-content', 'Website & Settings', 'fa-cog', ''],
+                ];
                 $sections['ADMIN'] = [
                     ['administrators', 'Admin & System Roles', 'fa-user-shield', ''],
-                    ['site-content', 'Website & Settings', 'fa-cog', ''],
                     ['maintenance', 'Maintenance Mode', 'fa-tools', ''],
                     ['audit-logs', 'Audit Logs', 'fa-history', ''],
                 ];
@@ -285,6 +291,7 @@ if (!function_exists('render_sidebar')) {
                 'FINANCE' => 'fa-coins',
                 'STAFF / PAYROLL' => 'fa-user-tie',
                 'COMMUNICATION' => 'fa-bullhorn',
+                'WEBSITE & MEDIA' => 'fa-globe',
                 'ADMIN' => 'fa-sliders-h',
                 'ACCOUNT' => 'fa-user-cog',
             ];

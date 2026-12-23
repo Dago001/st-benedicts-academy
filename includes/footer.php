@@ -98,6 +98,7 @@ $isBackendPortal = !empty($inPortal) ||
     </div>
 
     <?php if (!Security::isLoggedIn() && !defined('NO_CHATBOT')) { include __DIR__ . '/chatbot_widget.php'; } ?>
+    <?php if (!$isBackendPortal && !Security::isLoggedIn() && !defined('NO_CHATBOT')) { include __DIR__ . '/popup_modal.php'; } ?>
     <?php if (!$isBackendPortal && !defined('NO_CHATBOT') && function_exists('school_whatsapp_url')): ?>
     <a href="<?php echo e(school_whatsapp_url()); ?>"
        class="stb-whatsapp-float"

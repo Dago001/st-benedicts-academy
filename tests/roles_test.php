@@ -899,6 +899,26 @@ test('student/dashboard.php enforces FeeBalanceHelper clearance gate and renders
     strpos($studentDashRedesign, "dashboard_open('student'") !== false
 );
 
+// Website Publishing Sidebar (News, Gallery, Pop-Ups, Slider) & Animated Public Pop-Up Modal
+$popupsAdminFile = __DIR__ . '/../admin/popups.php';
+$popupModalFile  = __DIR__ . '/../includes/popup_modal.php';
+$footerPopCheck  = file_get_contents(__DIR__ . '/../includes/footer.php');
+test('WEBSITE & MEDIA sidebar exposes News & Events, Photo Gallery, Website Pop-Ups, and Home Slider',
+    strpos($layoutCheck, "'WEBSITE & MEDIA'") !== false &&
+    strpos($layoutCheck, "'news'") !== false &&
+    strpos($layoutCheck, "'gallery'") !== false &&
+    strpos($layoutCheck, "'popups'") !== false &&
+    strpos($layoutCheck, "'slides'") !== false
+);
+test('admin/popups.php and includes/popup_modal.php implement animated image pop-ups with CSRF and upload validation',
+    is_file($popupsAdminFile) &&
+    is_file($popupModalFile) &&
+    strpos(file_get_contents($popupsAdminFile), 'verifyCSRFToken') !== false &&
+    strpos(file_get_contents($popupsAdminFile), 'validateFileUpload') !== false &&
+    strpos(file_get_contents($popupModalFile), 'stbPopZoomBounce') !== false &&
+    strpos($footerPopCheck, 'popup_modal.php') !== false
+);
+
 echo "\n==========================================\n";
 echo "$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

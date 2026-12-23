@@ -188,12 +188,34 @@ class SystemSchema
                 INDEX idx_exam_class (class_id)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
 
-            // 8. Ensure ApplicationHelper schema is also ensured
+            // 8. Ensure website_popups table for animated public announcement pop-ups
+            $db->exec("CREATE TABLE IF NOT EXISTS website_popups (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                title VARCHAR(180) NOT NULL,
+                badge_text VARCHAR(80) NULL,
+                message TEXT NULL,
+                image_path VARCHAR(255) NULL,
+                button_text VARCHAR(80) NULL,
+                button_url VARCHAR(255) NULL,
+                animation_style VARCHAR(30) NOT NULL DEFAULT 'zoom_bounce',
+                display_pages VARCHAR(20) NOT NULL DEFAULT 'home',
+                show_delay_ms INT NOT NULL DEFAULT 1200,
+                show_once_per_session TINYINT(1) NOT NULL DEFAULT 1,
+                starts_at DATE NULL,
+                ends_at DATE NULL,
+                is_active TINYINT(1) NOT NULL DEFAULT 1,
+                created_by INT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                INDEX idx_popup_active (is_active, starts_at, ends_at)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+            // 9. Ensure ApplicationHelper schema is also ensured
             if (class_exists('ApplicationHelper') && method_exists('ApplicationHelper', 'ensureSchema')) {
                 ApplicationHelper::ensureSchema();
             }
 
-            // 9. Backfill Student Official School Emails (@stbenedictsacademy.com)
+            // 10. Backfill Student Official School Emails (@stbenedictsacademy.com)
             self::backfillStudentOfficialEmails($db);
 
         } catch (Throwable $e) {

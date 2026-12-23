@@ -224,6 +224,7 @@ if (function_exists('enforce_maintenance_mode')) {
                         'FINANCE' => 'fa-coins',
                         'STAFF / PAYROLL' => 'fa-user-tie',
                         'COMMUNICATION' => 'fa-bullhorn',
+                        'WEBSITE & MEDIA' => 'fa-globe',
                         'ADMIN' => 'fa-sliders-h',
                         'ACCOUNT' => 'fa-user-cog',
                     ];
