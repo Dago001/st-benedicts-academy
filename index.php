@@ -156,50 +156,6 @@ try {
         min-width: 180px;
     }
 
-    /* Full-Background Adaptive Image Layers (keeps full subject visible for any aspect ratio) */
-    .hero-slide-has-image {
-        overflow: hidden;
-    }
-    .hero-slide-has-image > .container {
-        position: relative;
-        z-index: 3;
-    }
-    .hero-bg-blur {
-        position: absolute;
-        inset: -24px;
-        background-size: cover;
-        background-position: center;
-        filter: blur(22px) brightness(0.65);
-        transform: scale(1.08);
-        z-index: 0;
-        pointer-events: none;
-    }
-    .hero-bg-main {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        z-index: 1;
-        pointer-events: none;
-    }
-    .hero-bg-main.is-wide {
-        object-fit: cover;
-        object-position: center 20%;
-    }
-    .hero-bg-main.is-fit {
-        object-fit: contain;
-        object-position: center top;
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.92) 12%, rgba(0, 0, 0, 0.92) 88%, transparent 100%);
-        mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.92) 12%, rgba(0, 0, 0, 0.92) 88%, transparent 100%);
-    }
-    .hero-bg-overlay {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(135deg, rgba(0, 20, 64, 0.56) 0%, rgba(0, 12, 41, 0.48) 100%);
-        z-index: 2;
-        pointer-events: none;
-    }
-
     /* Slider Controls */
     .slider-controls {
         position: absolute;
@@ -1280,24 +1236,10 @@ try {
             'linear-gradient(135deg, rgba(255,215,0,0.85) 0%, rgba(0, 20, 64,0.85) 100%)']; ?>
         <?php foreach ($heroSlides as $i => $sl):
             $bg = $gradients[(int)$sl['grad'] % 3];
-            $slideImgUrl = null;
-            $isWidePhoto = true;
-            if (!empty($sl['image'])) {
-                $imgFile = UPLOAD_PATH . 'site/' . basename($sl['image']);
-                if (is_file($imgFile)) {
-                    $slideImgUrl = BASE_URL . '/uploads/site/' . rawurlencode(basename($sl['image']));
-                    $imgInfo = @getimagesize($imgFile);
-                    $isWidePhoto = ($imgInfo && !empty($imgInfo[0]) && !empty($imgInfo[1]) && ($imgInfo[0] / $imgInfo[1]) >= 1.35);
-                }
+            if (!empty($sl['image']) && is_file(UPLOAD_PATH . 'site/' . basename($sl['image']))) {
+                $bg = 'linear-gradient(135deg, rgba(0, 20, 64,0.58) 0%, rgba(0, 12, 41,0.50) 100%), url(\'' . BASE_URL . '/uploads/site/' . rawurlencode(basename($sl['image'])) . '\') center top/cover no-repeat';
             } ?>
-        <div class="hero-slide<?php echo $i === 0 ? ' active' : ''; ?><?php echo $slideImgUrl ? ' hero-slide-has-image' : ''; ?>"<?php echo !$slideImgUrl ? ' style="background: ' . e($bg) . ';"' : ''; ?>>
-            <?php if ($slideImgUrl): ?>
-                <?php if (!$isWidePhoto): ?>
-                    <div class="hero-bg-blur" style="background-image: url('<?php echo e($slideImgUrl); ?>');"></div>
-                <?php endif; ?>
-                <img class="hero-bg-main <?php echo $isWidePhoto ? 'is-wide' : 'is-fit'; ?>" src="<?php echo e($slideImgUrl); ?>" alt="" aria-hidden="true">
-                <div class="hero-bg-overlay"></div>
-            <?php endif; ?>
+        <div class="hero-slide<?php echo $i === 0 ? ' active' : ''; ?>" style="background: <?php echo e($bg); ?>;">
             <div class="container">
                 <div class="hero-content">
                     <?php if ($sl['subtitle'] !== '' && $sl['subtitle'] !== null): ?><span class="hero-subtitle"><?php echo e($sl['subtitle']); ?></span><?php endif; ?>
