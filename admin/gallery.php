@@ -9,8 +9,6 @@ $pageTitle = 'Gallery Management';
 $extraCSS = ['admin.css', 'dashboard.css'];
 $extraJS = ['gallery.js', 'dropzone.js'];
 
-include __DIR__ . '/../includes/header.php';
-
 $db = db();
 [$message, $messageType] = flash_get();
 
@@ -28,11 +26,29 @@ $removeFile = function ($name) use ($galleryDir) {
     }
 };
 
-// Handle form submissions
+$isAjaxUpload = ($_SERVER['REQUEST_METHOD'] === 'POST' && (($_POST['ajax'] ?? '') === '1' || ($_GET['ajax'] ?? '') === '1'));
+
+// Handle form submissions (before header.php so JSON responses & flash redirects work cleanly)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!Security::verifyCSRFToken($_POST['csrf_token'] ?? '')) {
-        $message = 'Invalid security token';
+    $contentLength = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
+    if (empty($_POST) && empty($_FILES) && $contentLength > 0) {
+        $maxPost = ini_get('post_max_size') ?: '8M';
+        $message = "The selected photo(s) exceeded the server upload size limit ({$maxPost}). Please choose smaller images or upload fewer at a time.";
         $messageType = 'error';
+        if ($isAjaxUpload) {
+            header('Content-Type: application/json');
+            echo json_encode(['ok' => false, 'message' => $message]);
+            exit;
+        }
+    } elseif (!Security::verifyCSRFToken($_POST['csrf_token'] ?? '')) {
+        $message = 'Your session security token expired. Please refresh the page and try again.';
+        $messageType = 'error';
+        if ($isAjaxUpload) {
+            header('Content-Type: application/json');
+            http_response_code(403);
+            echo json_encode(['ok' => false, 'message' => $message]);
+            exit;
+        }
     } else {
         $postAction = $_POST['action'] ?? '';
         $title = Security::sanitize($_POST['title'] ?? '');
@@ -75,6 +91,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $uploadedCount = 0;
                 $failedNames = [];
                 $totalSelected = count($fileList);
+                $batchTotal = max($totalSelected, (int)($_POST['batch_total'] ?? $totalSelected));
+                $batchIndex = max(1, (int)($_POST['batch_index'] ?? 1));
                 foreach ($fileList as $idx => $singleFile) {
                     $upload = Security::validateFileUpload($singleFile, ['jpg', 'jpeg', 'png', 'gif']);
                     if (!$upload['valid']) {
@@ -89,7 +107,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
                     @chmod($galleryDir . $filename, 0644);
                     Security::createThumbnail($galleryDir . $filename, $galleryDir . $thumbnail, 400);
-                    $itemTitle = $totalSelected > 1 ? ($title . ' (' . ($idx + 1) . ')') : $title;
+                    $seqNum = $totalSelected > 1 ? ($idx + 1) : $batchIndex;
+                    $itemTitle = $batchTotal > 1 ? ($title . ' (' . $seqNum . ')') : $title;
                     try {
                         $newId = $db->insert(
                             "INSERT INTO gallery (title, description, image_path, thumbnail_path, category, is_published, uploaded_by)
@@ -116,6 +135,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } else {
                     $message = 'Upload failed: ' . implode(', ', $failedNames);
                     $messageType = 'error';
+                }
+                if ($isAjaxUpload) {
+                    header('Content-Type: application/json');
+                    echo json_encode([
+                        'ok' => $uploadedCount > 0,
+                        'uploaded' => $uploadedCount,
+                        'failed' => $failedNames,
+                        'message' => $message,
+                    ]);
+                    exit;
                 }
                 break;
 
@@ -188,6 +217,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $messageType === 'success') {
     flash_redirect($message, 'success', BASE_URL . '/admin/gallery');
 }
 
+include __DIR__ . '/../includes/header.php';
+
 // Get gallery images with pagination
 $page = page_param('p');
 $limit = 20;
@@ -246,7 +277,7 @@ $categories = $db->getRows("SELECT DISTINCT category FROM gallery ORDER BY categ
                     <h3>Upload Images</h3>
                     <button type="button" class="close" onclick="closeModal('uploadModal')">&times;</button>
                 </div>
-                <form method="POST" enctype="multipart/form-data">
+                <form method="POST" enctype="multipart/form-data" id="galleryUploadForm">
                     <div class="modal-body">
                         <input type="hidden" name="csrf_token" value="<?php echo Security::generateCSRFToken(); ?>">
                         <input type="hidden" name="action" value="upload">
@@ -293,10 +324,17 @@ $categories = $db->getRows("SELECT DISTINCT category FROM gallery ORDER BY categ
                             <div id="previewCountBadge" style="font-size:0.8rem; font-weight:700; color:#001440; margin-bottom:8px;"></div>
                             <div id="previewGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(88px, 1fr)); gap:8px;"></div>
                         </div>
+
+                        <div id="uploadProgressWrap" style="display: none; margin-top: 14px; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
+                            <div id="uploadProgressText" style="font-size: 0.85rem; font-weight: 600; color: #001440; margin-bottom: 6px;">Uploading...</div>
+                            <div style="width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
+                                <div id="uploadProgressBar" style="width: 0%; height: 100%; background: #001440; transition: width 0.2s ease;"></div>
+                            </div>
+                        </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" onclick="closeModal('uploadModal')">Cancel</button>
-                        <button type="submit" class="btn btn-primary">Upload</button>
+                        <button type="button" class="btn btn-secondary" id="uploadCancelBtn" onclick="closeModal('uploadModal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="uploadSubmitBtn">Upload</button>
                     </div>
                 </form>
             </div>
@@ -768,6 +806,87 @@ window.onclick = function(event) {
     if (event.target === editModal) {
         editModal.style.display = 'none';
     }
+}
+
+// Sequential multi-image upload so large batches never exceed PHP post_max_size
+const galleryUploadForm = document.getElementById('galleryUploadForm');
+if (galleryUploadForm && window.fetch && window.FormData) {
+    galleryUploadForm.addEventListener('submit', async function (e) {
+        const fileInput = document.getElementById('image');
+        const files = fileInput && fileInput.files ? Array.from(fileInput.files) : [];
+        if (files.length === 0) return;
+
+        e.preventDefault();
+        const submitBtn = document.getElementById('uploadSubmitBtn');
+        const cancelBtn = document.getElementById('uploadCancelBtn');
+        const progressWrap = document.getElementById('uploadProgressWrap');
+        const progressText = document.getElementById('uploadProgressText');
+        const progressBar = document.getElementById('uploadProgressBar');
+
+        const csrfToken = galleryUploadForm.querySelector('input[name="csrf_token"]').value;
+        const title = document.getElementById('title').value.trim();
+        const description = document.getElementById('description').value.trim();
+        const category = document.getElementById('category').value;
+        const isPublished = galleryUploadForm.querySelector('input[name="is_published"]').checked;
+
+        if (!title) {
+            alert('Please enter a title before uploading.');
+            return;
+        }
+
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Uploading...'; }
+        if (cancelBtn) cancelBtn.disabled = true;
+        if (progressWrap) progressWrap.style.display = 'block';
+
+        let uploaded = 0;
+        const errors = [];
+        for (let i = 0; i < files.length; i++) {
+            const pct = Math.round(((i) / files.length) * 100);
+            if (progressText) progressText.textContent = `Uploading photo ${i + 1} of ${files.length}: ${files[i].name}`;
+            if (progressBar) progressBar.style.width = pct + '%';
+
+            const fd = new FormData();
+            fd.append('csrf_token', csrfToken);
+            fd.append('action', 'upload');
+            fd.append('ajax', '1');
+            fd.append('title', title);
+            fd.append('description', description);
+            fd.append('category', category);
+            if (isPublished) fd.append('is_published', '1');
+            fd.append('batch_total', String(files.length));
+            fd.append('batch_index', String(i + 1));
+            fd.append('images[]', files[i]);
+
+            try {
+                const resp = await fetch('<?php echo BASE_URL; ?>/admin/gallery?ajax=1', {
+                    method: 'POST',
+                    body: fd,
+                    credentials: 'same-origin'
+                });
+                const data = await resp.json();
+                if (data && data.ok) {
+                    uploaded += (data.uploaded || 1);
+                } else {
+                    errors.push((data && data.message) ? data.message : `${files[i].name} failed`);
+                }
+            } catch (err) {
+                errors.push(`${files[i].name} (network or file size error)`);
+            }
+        }
+
+        if (progressBar) progressBar.style.width = '100%';
+        if (errors.length === 0) {
+            if (progressText) progressText.textContent = `Done! ${uploaded} photo(s) uploaded successfully.`;
+            window.location.href = '<?php echo BASE_URL; ?>/admin/gallery';
+        } else {
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Upload'; }
+            if (cancelBtn) cancelBtn.disabled = false;
+            alert(`Uploaded ${uploaded} of ${files.length} photo(s).\n\nIssues:\n- ` + errors.join('\n- '));
+            if (uploaded > 0) {
+                window.location.href = '<?php echo BASE_URL; ?>/admin/gallery';
+            }
+        }
+    });
 }
 </script>
 
